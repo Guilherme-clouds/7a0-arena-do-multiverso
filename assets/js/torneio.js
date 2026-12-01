@@ -28,7 +28,8 @@
       if (p.squad) p.squad.ownerName = cleanName(p.squad.ownerName) || p.name;
       const prev = prevParts && prevParts[i];
       // Não deixa um snapshot atrasado apagar picks que este aparelho acabou de fazer
-      if (prev && prev.playerId === ctx.localSessionId && p.playerId === ctx.localSessionId) {
+      // (só durante o draft: ao voltar para o lobby em "Jogar novamente", os times zerados do dono valem)
+      if (t.phase === 'SIMULTANEOUS_DRAFT' && prev && prev.playerId === ctx.localSessionId && p.playerId === ctx.localSessionId) {
         const cPrev = ctx.getSquadTotals(prev.squad).count, cNew = ctx.getSquadTotals(p.squad).count;
         if (cPrev > cNew) { p.squad = prev.squad; p.draftProgress = prev.draftProgress; }
       }
@@ -352,6 +353,8 @@
   function renderBracket() {
     const t = ctx.state.tournament;
     const rounds = t.rounds || [];
+    const totalRounds = Math.max(rounds.length, Math.round(Math.log2(t.size || (rounds[0] ? rounds[0].length * 2 : 4))));
+    const cols = Array.from({ length: totalRounds }, (_, r) => rounds[r] || Array(Math.max(1, (t.size || 8) / 2 ** (r + 1))).fill(null));
     const final = rounds.length && rounds[rounds.length - 1].length === 1 ? rounds[rounds.length - 1][0] : null;
     const showChampion = t.champion && final && revealed(rounds.length - 1, 0);
     const roundName = (ms, r) => (ms.length === 1 ? 'Grande Final' : (ms.length === 2 ? 'Semifinais' : `Rodada ${r + 1}`));
@@ -362,7 +365,7 @@
           <div>
             <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-extrabold">Sala ${esc(t.roomCode)} • Chaveamento</span>
             <h2 class="font-display text-xl sm:text-2xl font-black text-white mt-1">Copa Mata-Mata do Multiverso</h2>
-            <p class="text-xs text-slate-400">Quando um confronto começa, todos na sala acompanham a batalha ao vivo, ato por ato. Confrontos só de bots vão direto ao resultado, selado até você revelar.</p>
+            <p class="text-xs text-slate-400">🎲 Chaveamento sorteado aleatoriamente. Quando um confronto começa, todos na sala acompanham a batalha ao vivo, ato por ato. Confrontos só de bots vão direto ao resultado, selado até você revelar.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             ${sealedCount ? `<button onclick="ArenaTorneio.revealAllBots()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 border border-slate-700">👁️ Revelar resultados dos bots (${sealedCount})</button>` : ''}
@@ -378,11 +381,15 @@
               : `<p class="text-xs text-slate-400 pt-1">⏳ Aguardando o dono da sala reiniciar para jogar novamente…</p>`}
           </div>` : ''}
         ${renderLivePanel()}
-        <div class="grid grid-cols-1 md:grid-cols-${Math.max(1, rounds.length)} gap-5">
-          ${rounds.map((ms, r) => `
-            <div class="space-y-3">
-              <div class="text-xs font-display font-bold uppercase text-slate-400 text-center">${roundName(ms, r)}</div>
+        <div class="bk-scroll"><div class="bk-tree">
+          ${cols.map((ms, r) => `
+            <div class="bk-round">
+              <div class="bk-title font-display">${roundName(ms, r)}</div>
+              <div class="bk-col">
               ${ms.map((m, i) => {
+                const hasPrev = r > 0, hasNext = true;
+                const slot = inner => `<div class="bk-slot ${hasPrev ? 'bk-prev' : ''} bk-next ${ms.length > 1 ? (i % 2 === 0 ? 'bk-top' : 'bk-bot') : ''}">${inner}</div>`;
+                if (!m) return slot(`<div class="bk-card bk-empty bk-has-next ${hasPrev ? 'bk-has-prev' : ''}"><div class="bk-name">A definir</div><div class="bk-vs">VS</div><div class="bk-name">A definir</div></div>`);
                 const l1 = sideLabel(r, i, 1), l2 = sideLabel(r, i, 2);
                 const playing = isPlaying(m.id);
                 const shownWinner = revealed(r, i);
@@ -416,14 +423,18 @@
                 } else {
                   body = `<button onclick="simulateTournamentMatch(${r}, ${i})" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">⚔️ Iniciar confronto ao vivo</button>`;
                 }
-                return `
-                  <div class="rounded-2xl bg-surface border ${playing ? 'border-rose-500/60' : 'border-slate-800'} p-4 space-y-2.5 shadow-lg">
-                    ${row(m.p1, l1)}${row(m.p2, l2)}
+                return slot(`<div class="bk-card ${playing ? 'bk-live' : ''} ${hasNext ? 'bk-has-next' : ''} ${hasPrev ? 'bk-has-prev' : ''}">
+                    ${row(m.p1, l1)}<div class="bk-vs">VS</div>${row(m.p2, l2)}
                     ${body}
-                  </div>`;
+                  </div>`);
               }).join('')}
+              </div>
             </div>`).join('')}
-        </div>
+          <div class="bk-round">
+            <div class="bk-title font-display">Campeão</div>
+            <div class="bk-col"><div class="bk-slot bk-prev"><div class="bk-card bk-trophy bk-has-prev">🏆<div class="text-xs font-display font-black text-amber-300 mt-1">${showChampion ? esc(t.champion.name) : '???'}</div></div></div></div>
+          </div>
+        </div></div>
       </div>`;
   }
 

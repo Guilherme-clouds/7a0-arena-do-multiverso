@@ -2,6 +2,21 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.7.0] - 2026-12-01
+
+### Adicionado
+- O chaveamento da Copa agora é sorteado aleatoriamente (antes seguia a ordem das vagas, então os jogadores se enfrentavam logo na primeira rodada). Todos os aparelhos chegam à mesma ordem.
+- Nova interface do chaveamento estilo arcade: árvore com linhas ligando os confrontos, "VS" entre os times, brilho neon no confronto ao vivo, rodadas futuras já visíveis ("A definir") e o troféu do campeão no final.
+
+## [1.6.1] - 2026-12-01
+
+### Corrigido
+- "Jogar novamente" na Copa: o jogador que não era o dono continuava com o time antigo (7/7) e não conseguia draftar de novo. Agora o time zera para todos.
+- O aviso "Zebra!" aparecia sempre que o time com menos pontos vencia o ato, mesmo em atos 48% x 52%. Agora só aparece quando o vencedor tinha menos de 25% de chance.
+
+### Alterado
+- Probabilidade calibrada: a escala dos atos passou de 25 para 20, então o time melhor no papel vence um pouco mais vezes (mediana do favorito: 68% → 72%).
+
 ## [1.6.0] - 2026-12-01
 
 ### Adicionado
