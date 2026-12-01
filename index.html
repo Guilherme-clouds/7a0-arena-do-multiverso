@@ -142,6 +142,7 @@
     .animate-enter {
       animation: fadeSlide 0.35s ease-out forwards;
     }
+    #app.no-anim .animate-enter { animation: none; }
 
     @keyframes spinGlow {
       0%, 100% { transform: scale(1); filter: brightness(1); }
@@ -565,7 +566,10 @@
     // =========================================================================
     // 3. STATE & IMAGE STORAGE
     // =========================================================================
-    const localSessionId = 'USR-' + Math.random().toString(36).slice(2, 9).toUpperCase();
+    const localSessionId = (() => {
+      const novo = () => 'USR-' + Math.random().toString(36).slice(2, 9).toUpperCase();
+      try { let id = sessionStorage.getItem('7a0_sid'); if (!id) { id = novo(); sessionStorage.setItem('7a0_sid', id); } return id; } catch (e) { return novo(); }
+    })();
 
     const state = {
       screen: 'HOME',
@@ -2119,6 +2123,10 @@
                     class="px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 font-display font-bold text-xs text-white">
                     📋 Copiar Código do Meu Time
                   </button>
+                  <button onclick="playAgain()"
+                    class="px-6 py-3 rounded-2xl bg-amber-600 hover:bg-amber-500 font-display font-bold text-xs text-white">
+                    🔁 Jogar Novamente
+                  </button>
                   <button onclick="goHome()"
                     class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 font-display font-bold text-xs text-white">
                     🏠 Voltar ao Início
@@ -2194,12 +2202,12 @@
         updatedAt: Date.now()
       };
       try {
-        await setDoc(ref, { ...base, settings: state.tournament.settings || { pickSeconds: 20 } }, { merge: true });
+        await setDoc(ref, { ...base, settings: state.tournament.settings || { pickSeconds: 20 }, ...(state.tournament.hostId ? { hostId: state.tournament.hostId } : {}) }, { merge: true });
       } catch (e) {
         if (e && e.code === 'permission-denied') {
           // As regras do Firebase ainda não aceitam o campo "settings": grava sem ele para a sala continuar funcionando.
           try { await setDoc(ref, base, { merge: true }); } catch (e2) { console.warn('Room sync skipped:', e2); }
-          if (!rulesWarned && state.tournament.isOnlineHost) {
+          if (!rulesWarned && isRoomHost()) {
             rulesWarned = true;
             showToast('Regras do Firebase desatualizadas: publique o firestore.rules novo para sincronizar o tempo de escolha.', 'warning');
           }
@@ -2218,6 +2226,21 @@
       }
     }
 
+    // ---- Sala: dono, assinatura de estado e redesenho sem pisca ----
+    function getRoomHostId(t) {
+      const players = (t.participants || []).filter(p => p.occupantType === 'PLAYER');
+      if (t.hostId && players.some(p => p.playerId === t.hostId)) return t.hostId;
+      return players.length ? players[0].playerId : null; // se o dono saiu da vaga, o primeiro jogador assume
+    }
+    const isRoomHost = (t = state.tournament) => !!t && getRoomHostId(t) === localSessionId;
+    let pendingRemoteRender = false;
+    const tournamentSig = () => { const t = state.tournament; return JSON.stringify([t.size, t.settings, t.phase, t.hostId, t.participants, t.rounds, t.champion]); };
+    const isTypingInApp = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !!a.closest('#app'); };
+    document.addEventListener('focusout', () => {
+      if (!pendingRemoteRender) return;
+      setTimeout(() => { if (pendingRemoteRender && !isTypingInApp()) { pendingRemoteRender = false; render(); } }, 150);
+    });
+
     function subscribeToTournamentRoom(roomCode) {
       if (roomUnsubscribe) {
         roomUnsubscribe();
@@ -2230,6 +2253,8 @@
           const data = snap.data();
           const prevPhase = state.tournament.phase;
           const prevParts = state.tournament.participants;
+          const before = tournamentSig();
+          if (data.hostId) state.tournament.hostId = data.hostId;
           state.tournament.size = data.size || state.tournament.size;
           if (data.settings) state.tournament.settings = data.settings;
           state.tournament.phase = data.phase || state.tournament.phase;
@@ -2253,9 +2278,11 @@
             checkAndAdvanceTournamentIfAllDrafted();
           }
 
-          if (state.screen === 'TOURNAMENT' || state.mode === 'TOURNAMENT_DRAFT') {
-            render();
-          }
+          if (state.screen !== 'TOURNAMENT' && state.mode !== 'TOURNAMENT_DRAFT') return;
+          if (tournamentSig() === before) return; // eco da minha própria gravação ou nada mudou: não redesenha
+          if (state.screen === 'DRAFT' && prevPhase === state.tournament.phase) return; // no meu draft, o andamento dos outros não muda minha tela
+          if (isTypingInApp()) { pendingRemoteRender = true; return; } // não tira o foco de quem está digitando
+          render();
         }
       });
     }
@@ -2277,6 +2304,7 @@
         size,
         roomCode: code,
         isOnlineHost: true,
+        hostId: localSessionId,
         settings: { pickSeconds: 20 },
         phase: 'LOBBY',
         participants,
@@ -2303,6 +2331,7 @@
               size: data.size || 8,
               roomCode: code,
               isOnlineHost: false,
+              hostId: data.hostId || null,
               settings: data.settings || { pickSeconds: 20 },
               phase: data.phase || 'LOBBY',
               participants: data.participants || [],
@@ -2479,7 +2508,32 @@
       render();
     }
 
+    async function restartTournamentLobby() {
+      const t = state.tournament;
+      if (!isRoomHost(t)) { showToast('Só o dono da sala pode reiniciar.', 'warning'); return; }
+      t.participants = t.participants.map((p, i) => p.occupantType === 'PLAYER'
+        ? { ...p, ready: false, squad: null, draftProgress: 0 }
+        : { occupantType: 'EMPTY', playerId: null, name: `Vaga #${i + 1} (Aberta)`, formationKey: '3-2-2', ready: false, squad: null, draftProgress: 0, isAI: false });
+      t.rounds = []; t.champion = null; t.phase = 'LOBBY';
+      state.screen = 'TOURNAMENT';
+      await syncTournamentRoomToCloud();
+      render();
+    }
+
+    function playAgain() {
+      const f1 = (state.squads[1] && state.squads[1].formationKey) || '3-2-2';
+      const f2 = (state.squads[2] && state.squads[2].formationKey) || '2-3-2';
+      state.squads[1] = createEmptySquad(state.player1Name, f1);
+      if (state.mode === 'PASS_PLAY') state.squads[2] = createEmptySquad(state.player2Name, f2);
+      else if (state.mode !== 'CODE_CHALLENGE') state.squads[2] = generateAISquad(state.player2Name, state.difficulty);
+      state.activeDraftPlayer = 1;
+      initDraftState();
+      state.screen = 'DRAFT';
+      render();
+    }
+
     async function launchSimultaneousTournamentDrafts() {
+      if (!isRoomHost()) { showToast('Só o dono da sala pode iniciar o draft.', 'warning'); return; }
       if (window.ArenaTorneio) {
         const st = window.ArenaTorneio.lobbyStatus(state.tournament);
         if (!st.canStart) { showToast(st.reason, 'warning'); return; }
@@ -2611,7 +2665,7 @@
                   <span class="text-xs text-slate-400">${players.length} Player(s) na Sala</span>
                 </div>
                 <h2 class="font-display text-xl sm:text-2xl font-black text-white mt-1">Lobby do Mata-Mata (${t.size} Times)</h2>
-                <p class="text-xs text-slate-400">Escolha sua formação e clique em <strong>Pronto</strong>. Quando todos estiverem prontos, os drafts começam simultaneamente!</p>
+                <p class="text-xs text-slate-400">Escolha sua formação e clique em <strong>Pronto</strong>. Quando todos estiverem prontos, o dono da sala inicia os drafts.</p>
                 ${lobbyInfo ? lobbyInfo.html : ''}
               </div>
               <div class="flex flex-wrap gap-2">
@@ -2623,10 +2677,10 @@
                   class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 border border-slate-700">
                   🤖 Completar Vagas Vazias c/ Bots
                 </button>
-                <button onclick="launchSimultaneousTournamentDrafts()" ${!allPlayersReady ? 'disabled' : ''}
+                ${isRoomHost(t) ? `<button onclick="launchSimultaneousTournamentDrafts()" ${!allPlayersReady ? 'disabled' : ''}
                   class="px-5 py-2.5 rounded-xl font-display font-bold text-xs transition shadow-lg ${allPlayersReady ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
                   🚀 Iniciar Drafts Simultâneos
-                </button>
+                </button>` : `<span class="px-4 py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-400">⏳ Só o dono da sala inicia o draft</span>`}
               </div>
             </div>
 
@@ -2993,10 +3047,14 @@
     // =========================================================================
     // 13. MAIN RENDER ROUTER & GLOBAL WINDOW BINDINGS
     // =========================================================================
+    let lastRenderKey = '';
     function render() {
       const app = document.getElementById('app');
       if (!app) return;
       updatePhotoCountPill();
+      const renderKey = state.screen + '|' + (state.tournament && state.tournament.phase);
+      app.classList.toggle('no-anim', renderKey === lastRenderKey); // só anima ao trocar de tela/fase
+      lastRenderKey = renderKey;
 
       if (state.screen === 'HOME') app.innerHTML = renderHome();
       else if (state.screen === 'DRAFT') app.innerHTML = renderDraft();
@@ -3006,10 +3064,12 @@
       if (window.ArenaTorneio) window.ArenaTorneio.afterRender();
     }
 
-    if (window.ArenaTorneio) window.ArenaTorneio.init({ state, render, showToast, localSessionId, CHAR_MAP, ERAS, getSquadTotals, computeSlotEffectiveStats, getCardLockReason, dealDraftOptionsForEra, spinEraRoulette, assignSelectedCardToSlot, simulateFullBattleActs, analyzeMatchup, renderSquareSquadCard, simulateTournamentMatch, syncRoom: syncTournamentRoomToCloud, launchDrafts: launchSimultaneousTournamentDrafts });
+    if (window.ArenaTorneio) window.ArenaTorneio.init({ state, render, showToast, localSessionId, CHAR_MAP, ERAS, getSquadTotals, computeSlotEffectiveStats, getCardLockReason, dealDraftOptionsForEra, spinEraRoulette, assignSelectedCardToSlot, simulateFullBattleActs, analyzeMatchup, renderSquareSquadCard, simulateTournamentMatch, isRoomHost, syncRoom: syncTournamentRoomToCloud, launchDrafts: launchSimultaneousTournamentDrafts });
 
     Object.assign(window, {
       goHome,
+      playAgain,
+      restartTournamentLobby,
       openShareLinkModal,
       closeShareLinkModal,
       updateCustomSiteBaseUrl,

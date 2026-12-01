@@ -47,7 +47,7 @@
     else if (ready < players.length) reason = `Aguardando ${players.length - ready} jogador(es) marcar(em) Pronto.`;
     const canStart = !reason;
     const html = `<div class="mt-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-bold ${canStart ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/10 text-amber-300 border border-amber-500/30'}">
-      ${canStart ? '✅ Todos prontos! Os drafts começam automaticamente…' : `⏳ ${ready}/${players.length} prontos • ${esc(reason)}`}
+      ${canStart ? '✅ Todos prontos! O dono da sala já pode iniciar o draft.' : `⏳ ${ready}/${players.length} prontos • ${esc(reason)}`}
     </div>`;
     return { canStart, reason, html, ready, total: players.length };
   }
@@ -58,19 +58,8 @@
   }
 
   function handleAutoStart() {
-    const s = ctx.state, t = s.tournament;
-    const onLobby = s.screen === 'TOURNAMENT' && t && t.phase === 'LOBBY';
-    if (!onLobby || !lobbyStatus(t).canStart || !isLeader(t)) {
-      if (T.autoStartTimer) { clearTimeout(T.autoStartTimer); T.autoStartTimer = null; }
-      return;
-    }
-    if (T.autoStartTimer) return;
-    ctx.showToast('Todos prontos! Drafts começam em 3 segundos…', 'success');
-    T.autoStartTimer = setTimeout(() => {
-      T.autoStartTimer = null;
-      const t2 = ctx.state.tournament;
-      if (ctx.state.screen === 'TOURNAMENT' && t2.phase === 'LOBBY' && lobbyStatus(t2).canStart) ctx.launchDrafts();
-    }, 3000);
+    // v1.6.0: não há início automático; só o dono da sala inicia o draft clicando em Iniciar.
+    if (T.autoStartTimer) { clearTimeout(T.autoStartTimer); T.autoStartTimer = null; }
   }
 
   // ---------- Timer de escolha no draft ----------
@@ -343,7 +332,7 @@
   function settingsBox(t) {
     const st = t.settings && t.settings.pickSeconds;
     const secs = (st === 0 || st === 20 || st === 30) ? st : PICK_SECONDS;
-    const host = !!t.isOnlineHost;
+    const host = !!ctx.isRoomHost(t);
     const opts = [[20, '20s'], [30, '30s'], [0, '∞ Ilimitado']];
     return `<div class="rounded-2xl bg-surface border border-slate-800 p-4 flex flex-wrap items-center gap-3">
       <span class="font-display text-xs font-black uppercase tracking-widest text-slate-400">⏱️ Tempo por escolha no draft</span>
@@ -354,7 +343,7 @@
 
   function setPickSeconds(v) {
     const t = ctx.state.tournament;
-    if (!t.isOnlineHost || (v !== 0 && v !== 20 && v !== 30)) return;
+    if (!ctx.isRoomHost(t) || (v !== 0 && v !== 20 && v !== 30)) return;
     t.settings = { pickSeconds: v };
     ctx.syncRoom();
     ctx.render();
@@ -384,6 +373,9 @@
           <div class="rounded-3xl bg-gradient-to-r from-amber-950/90 via-surface to-emerald-950/90 border-2 border-amber-400 p-6 text-center space-y-2 shadow-2xl">
             <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300">👑 Grande Campeão do Torneio 👑</div>
             <h3 class="font-display text-2xl sm:text-4xl font-black text-white">${esc(t.champion.name)}</h3>
+            ${ctx.isRoomHost(t)
+              ? `<button onclick="restartTournamentLobby()" class="mt-2 px-6 py-3 rounded-2xl bg-amber-600 hover:bg-amber-500 font-display font-bold text-xs text-white">🔁 Jogar novamente (mesma sala)</button>`
+              : `<p class="text-xs text-slate-400 pt-1">⏳ Aguardando o dono da sala reiniciar para jogar novamente…</p>`}
           </div>` : ''}
         ${renderLivePanel()}
         <div class="grid grid-cols-1 md:grid-cols-${Math.max(1, rounds.length)} gap-5">

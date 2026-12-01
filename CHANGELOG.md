@@ -2,6 +2,19 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.6.0] - 2026-12-01
+
+### Adicionado
+- Só o dono da sala inicia o draft da Copa (botão "Iniciar"); os demais veem "Só o dono da sala inicia o draft". Se o dono sair da vaga, o primeiro jogador assume.
+- O jogo guarda a identidade do jogador na aba: recarregar a página não faz perder a vaga nem o posto de dono ao voltar para a sala.
+- Botão "Jogar novamente": na Copa, o dono reinicia a mesma sala (jogadores mantidos, vagas de bots reabertas); nos modos solo, local e desafio, reinicia o draft direto.
+
+### Corrigido
+- A tela piscava para todos quando alguém mudava o nome ou fazia o draft. Agora o jogo só redesenha quando algo muda de verdade, não repete a animação de entrada e não tira o foco de quem está digitando.
+
+### Alterado
+- Removido o início automático do draft quando todos ficam prontos.
+
 ## [1.5.0] - 2026-11-30
 
 ### Adicionado
