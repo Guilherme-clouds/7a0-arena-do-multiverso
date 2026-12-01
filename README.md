@@ -33,7 +33,7 @@ Para chamar amigos, use o botão **🔗 Convidar Amigos** no topo do jogo — el
 | Duelo Rápido contra a IA | Você contra um esquadrão montado pela IA |
 | Duelo Local (1v1) | Dois jogadores no mesmo dispositivo |
 | Desafiar Esquadrão de Amigo | Cole o código `MRV2-...` que um amigo gerou e enfrente o time dele |
-| Copa do Multiverso | Mata-mata de 4 ou 8 times: lobby (só o dono da sala inicia, quando todos estiverem prontos; botão de jogar novamente na mesma sala), drafts simultâneos com tempo por escolha de **20 s, 30 s ou ilimitado** (o dono da sala define; o reroll reinicia o tempo) e batalhas **ao vivo** que todos na sala acompanham. Confrontos só de bots vão direto ao resultado, selado até cada jogador revelar |
+| Copa do Multiverso | Mata-mata de 4 ou 8 times: lobby (só o dono da sala inicia, quando todos estiverem prontos; botão de jogar novamente na mesma sala), chaveamento sorteado em árvore estilo arcade, drafts simultâneos com tempo por escolha de **20 s, 30 s ou ilimitado** (o dono da sala define; o reroll reinicia o tempo) e batalhas **ao vivo** que todos na sala acompanham. Confrontos só de bots vão direto ao resultado, selado até cada jogador revelar |
 
 **Regras de draft entre players:** um card já escolhido por outro player fica bloqueado para os demais, e um mesmo personagem não pode aparecer em duas versões no mesmo time (ex.: dois Homens de Ferro).
 

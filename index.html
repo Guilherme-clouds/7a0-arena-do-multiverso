@@ -143,6 +143,27 @@
       animation: fadeSlide 0.35s ease-out forwards;
     }
     #app.no-anim .animate-enter { animation: none; }
+    /* ---- Chaveamento estilo arcade (v1.7.0) ---- */
+    .bk-scroll { overflow-x: auto; padding: 8px 4px 18px; }
+    .bk-tree { display: flex; align-items: stretch; min-width: max-content; }
+    .bk-round { display: flex; flex-direction: column; width: 260px; flex-shrink: 0; }
+    .bk-title { text-align: center; font-size: 11px; font-weight: 900; letter-spacing: .25em; text-transform: uppercase; color: #fbbf24; text-shadow: 0 0 10px rgba(251,191,36,.55); padding-bottom: 6px; }
+    .bk-col { flex: 1; display: flex; flex-direction: column; }
+    .bk-slot { flex: 1; display: flex; align-items: center; position: relative; padding: 8px 0; }
+    .bk-slot.bk-prev { padding-left: 28px; }
+    .bk-slot.bk-next { padding-right: 28px; }
+    .bk-card { position: relative; width: 100%; background: #0b1020; border: 2px solid #334155; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 0 14px rgba(56,189,248,.12); }
+    .bk-card.bk-live { border-color: #f43f5e; animation: bkPulse 1.2s ease-in-out infinite; }
+    .bk-card.bk-empty { opacity: .55; border-style: dashed; }
+    .bk-card.bk-trophy { text-align: center; font-size: 30px; border-color: #f59e0b; box-shadow: 0 0 24px rgba(245,158,11,.4); }
+    .bk-has-next::after { content: ''; position: absolute; left: 100%; top: 50%; width: 14px; border-top: 2px solid #38bdf8; }
+    .bk-has-prev::before { content: ''; position: absolute; right: 100%; top: 50%; width: 42px; border-top: 2px solid #38bdf8; }
+    .bk-slot.bk-top::after, .bk-slot.bk-bot::after { content: ''; position: absolute; right: 14px; border-right: 2px solid #38bdf8; }
+    .bk-slot.bk-top::after { top: 50%; bottom: 0; }
+    .bk-slot.bk-bot::after { top: 0; bottom: 50%; }
+    .bk-vs { text-align: center; font-size: 9px; font-weight: 900; letter-spacing: .35em; color: #f59e0b; }
+    .bk-name { font-size: 12px; color: #64748b; text-align: center; }
+    @keyframes bkPulse { 0%, 100% { box-shadow: 0 0 10px rgba(244,63,94,.35); } 50% { box-shadow: 0 0 24px rgba(244,63,94,.8); } }
 
     @keyframes spinGlow {
       0%, 100% { transform: scale(1); filter: brightness(1); }
@@ -1700,7 +1721,9 @@
       { key: 'ovr', title: 'Ato IV • Clímax Overall Geral (OVR)', pts: 3 }
     ];
     // Quanto menor a escala, mais o favorito domina. Valores calibrados com times sorteados dos 51 cards.
-    const ACT_SCALE = { est: 25, sup: 25, ofe: 25, ovr: 21 };
+    const ACT_SCALE = { est: 20, sup: 20, ofe: 20, ovr: 17 };
+    // "Zebra" só quando o vencedor do ato tinha menos de 25% de chance (não basta ter menos pontos: com times parecidos isso é cara ou coroa)
+    const ZEBRA_LIMIT = 0.25;
 
     function actWinProb(v1, v2, key) {
       const p = 1 / (1 + Math.exp(-(v1 - v2) / ACT_SCALE[key]));
@@ -1982,7 +2005,7 @@
         const v2 = t2[def.key];
         const p1 = actWinProb(v1, v2, def.key);
         const winner = rng() < p1 ? 1 : 2;
-        const upset = winner === 1 ? v1 < v2 : v2 < v1;
+        const upset = (winner === 1 ? p1 : 1 - p1) < ZEBRA_LIMIT;
         const mvp1 = getTopContributorName(s1, def.key);
         const mvp2 = getTopContributorName(s2, def.key);
         if (winner === 1) score1 += def.pts; else score2 += def.pts;
@@ -2586,7 +2609,14 @@
     }
 
     function buildTournamentBracketFromParticipants() {
-      const parts = state.tournament.participants;
+      const parts = state.tournament.participants.slice();
+      // Sorteio do chaveamento: embaralha de forma determinística (todo aparelho chega à mesma ordem)
+      const seedStr = state.tournament.roomCode + '|' + parts.map(p => `${p.name}:${p.squad ? getSquadTotals(p.squad).ovr : 0}`).join('|');
+      const rng = makeRng(hashSeed(seedStr));
+      for (let i = parts.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [parts[i], parts[j]] = [parts[j], parts[i]];
+      }
       const matches = [];
       for (let i = 0; i < parts.length; i += 2) {
         matches.push({
