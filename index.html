@@ -275,7 +275,7 @@
         <p><strong class="text-white">1. Formação Tática (7 Vagas):</strong> Escolha entre <code>3-2-2</code>, <code>2-3-2</code> ou <code>2-2-3</code> para definir quantas vagas você terá de <span class="text-rose-300 font-bold">Ofensivo (OFE)</span>, <span class="text-sky-300 font-bold">Estratégico (EST)</span> e <span class="text-emerald-300 font-bold">Suporte (SUP)</span>.</p>
         <p><strong class="text-white">2. Roleta do Multiverso (7 Rodadas):</strong> Em cada rodada, clique em <em>Sortear Filme / Série</em> para girar a roleta por 1,5s e revelar uma das 5 sagas junto com 3 personagens. Você possui <strong>2 rerolls</strong> por draft.</p>
         <p><strong class="text-white">3. Encaixe de Posição:</strong> Escalar na posição primária rende <strong>100%</strong> dos atributos; na secundária rende <strong>90%</strong>; e fora de posição rende <strong>70%</strong>.</p>
-        <p><strong class="text-white">4. Pré-Duelo & Batalha em 4 Atos:</strong> Antes de duelar, veja a barra de probabilidade, o log de favoritismo e clique em <strong>Pronto</strong>. A batalha ocorre em 4 Atos: Estratégia (2 pts), Suporte (2 pts), Ofensivo (2 pts) e Overall Geral (3 pts). Em caso de empate, ocorre Morte Súbita.</p>
+        <p><strong class="text-white">4. Pré-Duelo & Batalha em 4 Atos:</strong> Antes de duelar, veja a barra de probabilidade, o log de favoritismo e clique em <strong>Pronto</strong>. A batalha ocorre em 4 Atos: Estratégia (2 pts), Suporte (2 pts), Ofensivo (2 pts) e Overall Geral (3 pts). Cada ato é <strong>sorteado</strong>: quanto maior a vantagem do seu esquadrão, maior a chance de vencer o ato, mas zebras acontecem! A barra de probabilidade mostra a chance real de vitória no duelo.</p>
       </div>
       <div class="flex justify-end pt-2 border-t border-slate-800">
         <button onclick="closeRulesModal()" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-bold text-white">Entendi</button>
@@ -591,6 +591,7 @@
         size: 8,
         roomCode: null,
         isOnlineHost: false,
+        settings: { pickSeconds: 20 }, // tempo por escolha no draft: 20, 30 ou 0 (ilimitado)
         phase: 'LOBBY', // LOBBY | SIMULTANEOUS_DRAFT | BRACKET
         participants: [],
         rounds: [],
@@ -1683,17 +1684,68 @@
     // 9. PRE-BATTLE SCREEN (WIN % BAR, FAVORITISM LOG & READY BUTTONS)
     // =========================================================================
     const toLogRows = sq => ((sq && sq.slots) || []).filter(sl => sl.charId && CHAR_MAP[sl.charId]).map(sl => { const ch = CHAR_MAP[sl.charId]; const e = computeSlotEffectiveStats(ch, sl.role); return { name: ch.name, feat: ch.feat, ofe: e.ofe, est: e.est, sup: e.sup, ovr: e.ovr, mult: e.mult }; });
+    // =========================================================================
+    // DUELO POR PROBABILIDADE (v1.5.0)
+    // Cada ato é sorteado com chance baseada na diferença entre os esquadrões.
+    // O sorteio usa uma "semente": mesma semente = mesmo duelo em todos os aparelhos.
+    // =========================================================================
+    const ACT_DEFS = [
+      { key: 'est', title: 'Ato I • Domínio Estratégico (EST)', pts: 2 },
+      { key: 'sup', title: 'Ato II • Suporte & Controle (SUP)', pts: 2 },
+      { key: 'ofe', title: 'Ato III • Impacto Ofensivo (OFE)', pts: 2 },
+      { key: 'ovr', title: 'Ato IV • Clímax Overall Geral (OVR)', pts: 3 }
+    ];
+    // Quanto menor a escala, mais o favorito domina. Valores calibrados com times sorteados dos 51 cards.
+    const ACT_SCALE = { est: 25, sup: 25, ofe: 25, ovr: 21 };
+
+    function actWinProb(v1, v2, key) {
+      const p = 1 / (1 + Math.exp(-(v1 - v2) / ACT_SCALE[key]));
+      return Math.max(0.06, Math.min(0.94, p));
+    }
+
+    // Chance real de o time 1 vencer o duelo: soma todas as combinações possíveis dos 4 atos (16).
+    // Os pontos somam 9, então nunca há empate.
+    function exactMatchProb(actProbs) {
+      let win1 = 0;
+      for (let mask = 0; mask < (1 << ACT_DEFS.length); mask++) {
+        let pr = 1, s1 = 0, s2 = 0;
+        ACT_DEFS.forEach((d, i) => {
+          if (mask & (1 << i)) { pr *= actProbs[i]; s1 += d.pts; }
+          else { pr *= 1 - actProbs[i]; s2 += d.pts; }
+        });
+        if (s1 > s2) win1 += pr;
+      }
+      return win1;
+    }
+
+    function makeRng(seed) {
+      let a = seed | 0;
+      return function () {
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0) || 1;
+    }
+
+    function newBattleSeed() {
+      return Math.floor(Math.random() * 2147483646) + 1;
+    }
+
     function analyzeMatchup(s1, s2) {
       const t1 = getSquadTotals(s1);
       const t2 = getSquadTotals(s2);
 
-      const score1 = t1.ovr * 1.35 + t1.ofe * 0.9 + t1.est * 0.9 + t1.sup * 0.9;
-      const score2 = t2.ovr * 1.35 + t2.ofe * 0.9 + t2.est * 0.9 + t2.sup * 0.9;
-      const diff = score1 - score2;
-
-      // Logistic curve for realistic win probability between 12% and 88%
-      const rawProb1 = 1 / (1 + Math.exp(-diff / 42));
-      const prob1 = Math.max(12, Math.min(88, Math.round(rawProb1 * 100)));
+      // Chance real de vitória: a mesma usada para sortear os atos do duelo
+      const actProbs = ACT_DEFS.map(d => actWinProb(t1[d.key], t2[d.key], d.key));
+      const rawProb1 = exactMatchProb(actProbs);
+      const prob1 = Math.max(3, Math.min(97, Math.round(rawProb1 * 100)));
       const prob2 = 100 - prob1;
 
       const absDiff = Math.abs(prob1 - prob2);
@@ -1720,11 +1772,11 @@
       }
 
       if (window.ArenaNarrador) {
-        const nar = window.ArenaNarrador.preDuel({ s1, s2, t1, t2, prob1, prob2, rows1: toLogRows(s1), rows2: toLogRows(s2) });
+        const nar = window.ArenaNarrador.preDuel({ s1, s2, t1, t2, prob1, prob2, actProbs, rows1: toLogRows(s1), rows2: toLogRows(s2) });
         verdictTitle = nar.title;
         verdictLog = nar.html;
       }
-      return { t1, t2, prob1, prob2, verdictTitle, verdictLog };
+      return { t1, t2, prob1, prob2, actProbs, verdictTitle, verdictLog };
     }
 
     function preparePreBattle() {
@@ -1913,63 +1965,32 @@
       return bestName;
     }
 
-    function simulateFullBattleActs(s1, s2) {
+    function simulateFullBattleActs(s1, s2, seed) {
       const t1 = getSquadTotals(s1);
       const t2 = getSquadTotals(s2);
-
-      const actsDef = [
-        { key: 'est', title: 'Ato I • Domínio Estratégico (EST)', pts: 2, v1: t1.est, v2: t2.est },
-        { key: 'sup', title: 'Ato II • Suporte & Controle (SUP)', pts: 2, v1: t1.sup, v2: t2.sup },
-        { key: 'ofe', title: 'Ato III • Impacto Ofensivo (OFE)', pts: 2, v1: t1.ofe, v2: t2.ofe },
-        { key: 'ovr', title: 'Ato IV • Clímax Overall Geral (OVR)', pts: 3, v1: t1.ovr, v2: t2.ovr }
-      ];
+      const battleSeed = seed || newBattleSeed();
+      const rng = makeRng(battleSeed);
 
       let score1 = 0;
       let score2 = 0;
-      const acts = actsDef.map(a => {
-        const mvp1 = getTopContributorName(s1, a.key);
-        const mvp2 = getTopContributorName(s2, a.key);
-        let winner = 0;
-        let narrative = '';
-
-        if (a.v1 > a.v2) {
-          winner = 1;
-          score1 += a.pts;
-          narrative = `${mvp1} comandou a superioridade de ${s1.ownerName} (${a.v1} vs ${a.v2}), garantindo +${a.pts} pontos!`;
-        } else if (a.v2 > a.v1) {
-          winner = 2;
-          score2 += a.pts;
-          narrative = `${mvp2} desequilibrou a favor de ${s2.ownerName} (${a.v2} vs ${a.v1}), somando +${a.pts} pontos!`;
-        } else {
-          winner = 0;
-          score1 += a.pts / 2;
-          score2 += a.pts / 2;
-          narrative = `Empate técnico entre ${mvp1} e ${mvp2} (${a.v1} vs ${a.v2})! Cada lado recebe +${a.pts / 2} pts.`;
-        }
-
-        return { ...a, winner, narrative, mvp1, mvp2 };
+      const acts = ACT_DEFS.map(def => {
+        const v1 = t1[def.key];
+        const v2 = t2[def.key];
+        const p1 = actWinProb(v1, v2, def.key);
+        const winner = rng() < p1 ? 1 : 2;
+        const upset = winner === 1 ? v1 < v2 : v2 < v1;
+        const mvp1 = getTopContributorName(s1, def.key);
+        const mvp2 = getTopContributorName(s2, def.key);
+        if (winner === 1) score1 += def.pts; else score2 += def.pts;
+        const winOwner = winner === 1 ? s1.ownerName : s2.ownerName;
+        const winMvp = winner === 1 ? mvp1 : mvp2;
+        const narrative = `${winMvp} garantiu +${def.pts} pontos para ${winOwner}${upset ? ' numa zebra!' : '!'} (${v1} vs ${v2})`;
+        return { key: def.key, title: def.title, pts: def.pts, v1, v2, winner, upset, p1: Math.round(p1 * 100), narrative, mvp1, mvp2 };
       });
 
       if (window.ArenaNarrador) {
         const r1 = toLogRows(s1), r2 = toLogRows(s2), usedFeats = new Set();
         acts.forEach(a => { a.narrative = window.ArenaNarrador.act({ act: a, s1, s2, rows1: r1, rows2: r2, usedFeats }) || a.narrative; });
-      }
-
-      if (score1 === score2) {
-        const tie1 = t1.ovr + t1.est;
-        const tie2 = t2.ovr + t2.est;
-        const winner = tie1 >= tie2 ? 1 : 2;
-        if (winner === 1) score1 += 1;
-        else score2 += 1;
-        acts.push({
-          key: 'sudden',
-          title: 'Ato Extra • Morte Súbita do Multiverso',
-          pts: 1,
-          v1: tie1,
-          v2: tie2,
-          winner,
-          narrative: `Após empate nos 4 atos, ${winner === 1 ? s1.ownerName : s2.ownerName} vence no critério de sinergia OVR+EST (+1 pt)!`
-        });
       }
 
       const is7a0Sweep = (score1 === 9 && score2 === 0) || (score2 === 9 && score1 === 0);
@@ -1978,7 +1999,8 @@
         score1,
         score2,
         winner: score1 > score2 ? 1 : 2,
-        is7a0Sweep
+        is7a0Sweep,
+        seed: battleSeed
       };
     }
 
@@ -2062,6 +2084,7 @@
                   <span>${s1.ownerName}: <strong class="text-white">${act.v1}</strong></span>
                   <span>${s2.ownerName}: <strong class="text-white">${act.v2}</strong></span>
                 </div>
+                <div class="text-[11px] text-slate-500">🎲 Chance no ato: ${s1.ownerName} ${act.p1}% • ${s2.ownerName} ${100 - act.p1}%${act.upset ? ' • <span class="text-amber-300 font-bold">🦓 Zebra!</span>' : ''}</div>
                 <p class="text-xs sm:text-sm text-slate-200">${act.narrative}</p>
               </div>
             `).join('')}
@@ -2158,20 +2181,31 @@
       return 'SL-' + Math.floor(1000 + Math.random() * 9000);
     }
 
+    let rulesWarned = false;
     async function syncTournamentRoomToCloud() {
       if (!cloudOnline || !db || !state.tournament.roomCode) return;
+      const ref = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.tournament.roomCode);
+      const base = {
+        size: state.tournament.size,
+        phase: state.tournament.phase,
+        participants: JSON.parse(JSON.stringify(state.tournament.participants || [])),
+        rounds: JSON.parse(JSON.stringify((state.tournament.rounds || []).map(ms => ({ matches: ms })))),
+        champion: state.tournament.champion,
+        updatedAt: Date.now()
+      };
       try {
-        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.tournament.roomCode);
-        await setDoc(ref, {
-          size: state.tournament.size,
-          phase: state.tournament.phase,
-          participants: JSON.parse(JSON.stringify(state.tournament.participants || [])),
-          rounds: JSON.parse(JSON.stringify((state.tournament.rounds || []).map(ms => ({ matches: ms })))),
-          champion: state.tournament.champion,
-          updatedAt: Date.now()
-        }, { merge: true });
+        await setDoc(ref, { ...base, settings: state.tournament.settings || { pickSeconds: 20 } }, { merge: true });
       } catch (e) {
-        console.warn('Room sync skipped:', e);
+        if (e && e.code === 'permission-denied') {
+          // As regras do Firebase ainda não aceitam o campo "settings": grava sem ele para a sala continuar funcionando.
+          try { await setDoc(ref, base, { merge: true }); } catch (e2) { console.warn('Room sync skipped:', e2); }
+          if (!rulesWarned && state.tournament.isOnlineHost) {
+            rulesWarned = true;
+            showToast('Regras do Firebase desatualizadas: publique o firestore.rules novo para sincronizar o tempo de escolha.', 'warning');
+          }
+        } else {
+          console.warn('Room sync skipped:', e);
+        }
       }
     }
 
@@ -2197,6 +2231,7 @@
           const prevPhase = state.tournament.phase;
           const prevParts = state.tournament.participants;
           state.tournament.size = data.size || state.tournament.size;
+          if (data.settings) state.tournament.settings = data.settings;
           state.tournament.phase = data.phase || state.tournament.phase;
           state.tournament.participants = data.participants || state.tournament.participants;
           state.tournament.rounds = data.rounds ? data.rounds.map(r => (Array.isArray(r) ? r : (r.matches || []))) : state.tournament.rounds;
@@ -2242,6 +2277,7 @@
         size,
         roomCode: code,
         isOnlineHost: true,
+        settings: { pickSeconds: 20 },
         phase: 'LOBBY',
         participants,
         rounds: [],
@@ -2267,6 +2303,7 @@
               size: data.size || 8,
               roomCode: code,
               isOnlineHost: false,
+              settings: data.settings || { pickSeconds: 20 },
               phase: data.phase || 'LOBBY',
               participants: data.participants || [],
               rounds: (data.rounds || []).map(r => (Array.isArray(r) ? r : (r.matches || []))),
@@ -2515,11 +2552,23 @@
       const match = state.tournament.rounds[roundIdx]?.[matchIdx];
       if (!match || match.winner || !match.p1?.squad || !match.p2?.squad) return;
 
-      const res = simulateFullBattleActs(match.p1.squad, match.p2.squad);
+      const isBot = p => !!p && (p.occupantType === 'BOT' || p.isAI);
+      const botOnly = isBot(match.p1) && isBot(match.p2);
+      // Confronto só de bots: semente fixa (todo aparelho chega ao mesmo resultado).
+      // Os demais usam semente sorteada, gravada no confronto para todos verem a mesma batalha.
+      const seed = botOnly
+        ? hashSeed(`${state.tournament.roomCode}|${match.id}|${getSquadTotals(match.p1.squad).ovr}|${getSquadTotals(match.p2.squad).ovr}`)
+        : newBattleSeed();
+      const res = simulateFullBattleActs(match.p1.squad, match.p2.squad, seed);
       match.winner = res.winner === 1 ? match.p1 : match.p2;
       match.scoreText = `${res.score1} x ${res.score2}`;
-      match.startedAt = Date.now();
-      if (window.ArenaTorneio) window.ArenaTorneio.watch(match.id);
+      match.seed = seed;
+      if (botOnly) {
+        match.botOnly = true; // resultado direto, sem logs; fica "selado" até cada jogador revelar
+      } else {
+        match.startedAt = Date.now();
+        if (window.ArenaTorneio) window.ArenaTorneio.watch(match.id);
+      }
 
       const curRound = state.tournament.rounds[roundIdx];
       if (curRound.every(m => !!m.winner)) {
@@ -2580,6 +2629,8 @@
                 </button>
               </div>
             </div>
+
+            ${window.ArenaTorneio ? window.ArenaTorneio.settingsBox(t) : ''}
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               ${t.participants.map((p, idx) => {
@@ -2955,7 +3006,7 @@
       if (window.ArenaTorneio) window.ArenaTorneio.afterRender();
     }
 
-    if (window.ArenaTorneio) window.ArenaTorneio.init({ state, render, showToast, localSessionId, CHAR_MAP, ERAS, getSquadTotals, computeSlotEffectiveStats, getCardLockReason, dealDraftOptionsForEra, spinEraRoulette, assignSelectedCardToSlot, simulateFullBattleActs, analyzeMatchup, renderSquareSquadCard, launchDrafts: launchSimultaneousTournamentDrafts });
+    if (window.ArenaTorneio) window.ArenaTorneio.init({ state, render, showToast, localSessionId, CHAR_MAP, ERAS, getSquadTotals, computeSlotEffectiveStats, getCardLockReason, dealDraftOptionsForEra, spinEraRoulette, assignSelectedCardToSlot, simulateFullBattleActs, analyzeMatchup, renderSquareSquadCard, simulateTournamentMatch, syncRoom: syncTournamentRoomToCloud, launchDrafts: launchSimultaneousTournamentDrafts });
 
     Object.assign(window, {
       goHome,

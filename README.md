@@ -24,7 +24,7 @@ Para chamar amigos, use o botão **🔗 Convidar Amigos** no topo do jogo — el
 2. **Draft** — escolha 1 entre 3 cards em cada rodada até completar 7 integrantes.
 3. **Formação** — 3-2-2, 2-3-2 ou 2-2-3.
 4. **Pré-duelo** — veja os dois esquadrões, a barra de % de vitória e a análise de favoritismo; os dois lados marcam **Pronto**.
-5. **Duelo em 4 atos** — no final, os dois times completos aparecem na tela de vitória/derrota.
+5. **Duelo em 4 atos sorteados** — cada ato é decidido por probabilidade: quem tem mais atributos nele é favorito, mas zebras acontecem. A barra de % do pré-duelo mostra a chance real de vitória. No final, os dois times completos aparecem na tela de vitória/derrota.
 
 ## 🕹️ Modos
 
@@ -33,7 +33,7 @@ Para chamar amigos, use o botão **🔗 Convidar Amigos** no topo do jogo — el
 | Duelo Rápido contra a IA | Você contra um esquadrão montado pela IA |
 | Duelo Local (1v1) | Dois jogadores no mesmo dispositivo |
 | Desafiar Esquadrão de Amigo | Cole o código `MRV2-...` que um amigo gerou e enfrente o time dele |
-| Copa do Multiverso | Mata-mata de 4 ou 8 times: lobby (começa só com todos prontos), drafts simultâneos com **20 s por escolha** e batalhas **ao vivo** que todos na sala acompanham |
+| Copa do Multiverso | Mata-mata de 4 ou 8 times: lobby (começa só com todos prontos), drafts simultâneos com tempo por escolha de **20 s, 30 s ou ilimitado** (o dono da sala define; o reroll reinicia o tempo) e batalhas **ao vivo** que todos na sala acompanham. Confrontos só de bots vão direto ao resultado, selado até cada jogador revelar |
 
 **Regras de draft entre players:** um card já escolhido por outro player fica bloqueado para os demais, e um mesmo personagem não pode aparecer em duas versões no mesmo time (ex.: dois Homens de Ferro).
 
@@ -76,6 +76,8 @@ As **salas online em tempo real** (Copa do Multiverso) já estão ativas no site
 - **Login anônimo** — ninguém precisa criar conta para jogar.
 - **Firestore (São Paulo)** — guarda só as salas do mata-mata.
 - **Regras de segurança** em [`firestore.rules`](firestore.rules): só é possível ler/gravar salas com código `SL-0000` e no formato do jogo; todo o resto é bloqueado e salas não podem ser apagadas por jogadores.
+
+Ao atualizar o jogo, publique também o `firestore.rules` no console do Firebase (Firestore Database → Regras → Publicar). A versão 1.5.0 passou a aceitar os campos `settings` e `hostId`.
 
 A configuração fica em `firebase-config.js`. Os valores ali são públicos por natureza no Firebase Web — a segurança vem das regras. Para usar outro projeto Firebase, edite esse arquivo seguindo o modelo `firebase-config.example.js`.
 
