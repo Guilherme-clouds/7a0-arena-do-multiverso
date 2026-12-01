@@ -7,7 +7,9 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && appId == '7a0-arena-multiverso'
         && roomId.matches('^SL-[0-9]{4}$')
-        && request.resource.data.keys().hasOnly(['size', 'phase', 'participants', 'rounds', 'champion', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['size', 'phase', 'participants', 'rounds', 'champion', 'updatedAt', 'hostId', 'settings'])
+        && (!('hostId' in request.resource.data) || request.resource.data.hostId is string)
+        && (!('settings' in request.resource.data) || (request.resource.data.settings is map && request.resource.data.settings.pickSeconds in [0, 20, 30]))
         && request.resource.data['size'] in [4, 8]
         && request.resource.data['phase'] in ['LOBBY', 'SIMULTANEOUS_DRAFT', 'BRACKET']
         && request.resource.data['participants'] is list

@@ -23,7 +23,7 @@
     return 'rout';
   }
 
-  function preDuel({ s1, s2, t1, t2, prob1, prob2, rows1, rows2 }) {
+  function preDuel({ s1, s2, t1, t2, prob1, prob2, actProbs, rows1, rows2 }) {
     const n1 = esc(s1.ownerName), n2 = esc(s2.ownerName);
     const fav = prob1 === prob2 ? 0 : (prob1 > prob2 ? 1 : 2);
     const gap = Math.abs(prob1 - prob2);
@@ -59,6 +59,11 @@
       lines.push(`🚨 Alerta de 7 a 0: ${b(lead1.length === 4 ? n1 : n2)} lidera todos os atos no papel!`);
     }
 
+    if (actProbs && actProbs.length === 4) {
+      const nomes = ['Estratégia', 'Suporte', 'Ataque', 'Overall'];
+      lines.push(`🎲 Cada ato é sorteado. Chance de ${b(n1)} em cada um: ${actProbs.map((p, i) => `${nomes[i]} ${Math.round(p * 100)}%`).join(' • ')}.`);
+    }
+
     const html = `<ul class="space-y-1.5 list-none">${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
     return { title, html };
   }
@@ -84,17 +89,22 @@
       solid: ['O conjunto de {owner} pesou no fim, com {mvp} como referência.', 'Na soma de tudo, {owner} foi mais time — e {mvp} brilhou.'],
       close: ['Clímax de tirar o fôlego: {owner} venceu por um fio, com {mvp} decisivo e {mvpL} lutando até o fim.', 'Decisão no limite! O elenco de {owner} passou na frente por detalhes.']
     },
-    tie: ['Empate perfeito: {mvp1} e {mvp2} se anularam. Pontos divididos.', 'Ninguém cedeu! {mvp1} e {mvp2} terminaram o ato lado a lado.']
+    tie: ['Empate perfeito: {mvp1} e {mvp2} se anularam. Pontos divididos.', 'Ninguém cedeu! {mvp1} e {mvp2} terminaram o ato lado a lado.'],
+    // Zebra: venceu o ato quem tinha o menor total no papel
+    upset: {
+      est: ['Zebra! {mvp} improvisou uma jogada genial e {owner} virou o ato mesmo em desvantagem no papel.', 'Contra todas as previsões, {mvp} enganou {rival} e levou a Estratégia para {owner}.'],
+      sup: ['Ninguém esperava: {mvp} segurou a linha e {owner} surpreendeu {rival} no controle.', 'Zebra no suporte! {mvp} fez o impossível e {owner} saiu na frente.'],
+      ofe: ['Azarão no ataque! {mvp} achou o golpe certo e {owner} derrubou o favorito {rival}.', 'Contra as probabilidades, {mvp} acertou em cheio e {owner} levou o ato.'],
+      ovr: ['Que virada! No clímax, {mvp} carregou {owner} e calou o favorito {rival}.', 'Zebra no clímax: {owner} superou {rival} nas últimas cartadas, com {mvp} decisivo.']
+    }
   };
 
   function act({ act: a, s1, s2, rows1, rows2, usedFeats }) {
     if (!TPL[a.key]) return null;
-    const lv = level(a.v1, a.v2);
+    let lv = level(a.v1, a.v2);
+    if (lv === 'tie') lv = 'close';
     const seed = `${a.key}|${s1.ownerName}|${s2.ownerName}|${a.v1}|${a.v2}`;
     const score = `(${a.v1} x ${a.v2})`;
-    if (lv === 'tie') {
-      return `${fill(pick(TPL.tie, seed), { mvp1: b(esc(a.mvp1)), mvp2: b(esc(a.mvp2)) })} ${score} +${a.pts / 2} pt para cada lado.`;
-    }
     const w = a.winner === 1;
     const owner = esc(w ? s1.ownerName : s2.ownerName);
     const rival = esc(w ? s2.ownerName : s1.ownerName);
@@ -103,6 +113,10 @@
     const mvpL = esc(w ? a.mvp2 : a.mvp1);
     const rows = w ? rows1 : rows2;
     const star = rows.find(r => r.name === mvpRaw);
+    if (a.upset && TPL.upset[a.key]) {
+      const ztxt = fill(pick(TPL.upset[a.key], seed), { mvp: b(mvp), mvpL, owner: b(owner), rival });
+      return `${ztxt} ${score} → +${a.pts} pts para ${owner}.`;
+    }
     let txt = fill(pick(TPL[a.key][lv], seed), { mvp: b(mvp), mvpL, owner: b(owner), rival });
     if (lv === 'rout' && star && star.feat && !(usedFeats && usedFeats.has(mvpRaw))) {
       if (usedFeats) usedFeats.add(mvpRaw);

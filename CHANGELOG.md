@@ -2,6 +2,21 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.5.0] - 2026-11-30
+
+### Adicionado
+- Duelo por probabilidade: cada ato agora é sorteado, com chance baseada na diferença entre os esquadrões. O favorito vence mais vezes, mas zebras acontecem (🦓).
+- A barra de % de vitória passou a mostrar a chance real de vencer o duelo (calculada com as mesmas probabilidades do sorteio). O pré-duelo também mostra a chance de cada ato.
+- Cada ato mostra a chance de cada lado e avisa quando a zebra acontece.
+- Opção de tempo por escolha no draft da Copa: 20 s, 30 s ou ilimitado (o dono da sala escolhe no lobby).
+- Reroll no draft da Copa reinicia o tempo da escolha.
+- Confrontos só de bots na Copa são resolvidos na hora, sem logs. O resultado aparece "selado" e cada jogador revela no próprio aparelho (evita spoiler). Também há o botão "Revelar resultados dos bots".
+- `firestore.rules` aceita os campos `settings` e `hostId`. **Publique as regras novas no console do Firebase.**
+
+### Alterado
+- Não existe mais Morte Súbita: como os pontos somam 9 e os atos nunca empatam, sempre há vencedor.
+- As batalhas da Copa guardam uma semente no confronto, para todos na sala verem exatamente a mesma batalha.
+
 ## [1.4.0] - 2026-11-27
 
 ### Adicionado
