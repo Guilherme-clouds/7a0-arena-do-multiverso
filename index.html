@@ -197,7 +197,7 @@
             7 A 0 <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-amber-300 to-emerald-400">ARENA MULTIVERSO</span>
           </h1>
           <div class="flex items-center gap-2 mt-1">
-            <span class="text-[10px] text-slate-400 font-medium">80 Cards • 6 Obras</span>
+            <span class="text-[10px] text-slate-400 font-medium"><span class="js-n-chars">80</span> Cards • 6 Obras</span>
             <span id="photo-count-pill" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/40">
               🖼️ Fotos: 0/80
             </span>
@@ -216,7 +216,7 @@
           <span>⚙️</span> Dev / Imagens
         </button>
         <button onclick="openCatalogModal()" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1.5">
-          <span>🃏</span> Catálogo (80)
+          <span>🃏</span> Catálogo (<span class="js-n-chars">80</span>)
         </button>
         <button onclick="openRulesModal()" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1.5">
           <span>📘</span> Regras
@@ -316,7 +316,7 @@
     <div class="max-w-7xl mx-auto bg-surface border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 my-4">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <h2 class="font-display text-lg sm:text-2xl font-bold text-white">Catálogo Oficial • 80 Personagens • 21 Combos</h2>
+          <h2 class="font-display text-lg sm:text-2xl font-bold text-white">Catálogo Oficial • <span class="js-n-chars">80</span> Personagens • <span class="js-n-combos">21</span> Combos</h2>
           <p class="text-xs text-slate-400">Explore os atributos calibrados das 6 obras do Multiverso e os combos entre personagens.</p>
         </div>
         <button onclick="closeCatalogModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">✕ Fechar</button>
@@ -324,14 +324,14 @@
 
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-1.5">
-          <button data-era="ALL" onclick="renderCatalog('ALL')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-white">Todos (80)</button>
+          <button data-era="ALL" onclick="renderCatalog('ALL')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-white">Todos (<span class="js-n-chars">80</span>)</button>
           <button data-era="INFINITY" onclick="renderCatalog('INFINITY')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-bold">🧤 Guerra Infinita</button>
           <button data-era="ENDGAME" onclick="renderCatalog('ENDGAME')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold">⏳ Ultimato</button>
           <button data-era="ULTRON" onclick="renderCatalog('ULTRON')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-red-500/20 text-red-300 border border-red-500/40 text-xs font-bold">🤖 Era de Ultron</button>
           <button data-era="XMEN" onclick="renderCatalog('XMEN')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-blue-500/20 text-yellow-300 border border-yellow-400/40 text-xs font-bold">❌ X-Men '97</button>
           <button data-era="DOOMSDAY" onclick="renderCatalog('DOOMSDAY')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">🎭 Doomsday</button>
           <button data-era="MULTIVERSO" onclick="renderCatalog('MULTIVERSO')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40 text-xs font-bold">🌀 Saga do Multiverso</button>
-          <button data-era="COMBOS" onclick="renderCatalog('COMBOS')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-400/50 text-xs font-bold">🔗 Combos (21)</button>
+          <button data-era="COMBOS" onclick="renderCatalog('COMBOS')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-400/50 text-xs font-bold">🔗 Combos (<span class="js-n-combos">21</span>)</button>
         </div>
         <input id="catalog-search" type="text" placeholder="Buscar personagem..." oninput="renderCatalog(currentCatalogEra)"
           class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-purple-400 w-full sm:w-64" />
@@ -368,7 +368,7 @@
 
       <div class="flex flex-col sm:flex-row gap-2">
         <select id="dev-era-filter" onchange="renderDevList()" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-white">
-          <option value="ALL">Todas as Obras (80)</option>
+          <option value="ALL">Todas as Obras</option>
           <option value="INFINITY">Guerra Infinita (2018)</option>
           <option value="ENDGAME">Ultimato (2019)</option>
           <option value="ULTRON">Era de Ultron (2015)</option>
@@ -456,7 +456,7 @@
     }
 
     // =========================================================================
-    // 2. COMPLETE DATABASE: 6 ERAS & 80 CALIBRATED CHARACTERS (+ COMBOS na seção 2b)
+    // 2. COMPLETE DATABASE: 6 ERAS & CALIBRATED CHARACTERS (+ COMBOS na seção 2b)
     // =========================================================================
     const ERAS = {
       INFINITY: {
@@ -573,7 +573,7 @@
       { id: 'warmachine_eg', baseHero: 'WAR_MACHINE', baseName: 'Máquina de Combate', name: 'Máquina de Combate (Patriot)', era: 'ENDGAME', ovr: 82, primary: 'OFE', secondary: 'SUP', stats: { ofe: 85, est: 78, sup: 81 }, mono: 'IP', emblem: 'target', colors: ['#1e3a8a', '#ef4444'], wikiTitle: 'James Rhodes (Marvel Cinematic Universe)', imgUrl: '', feat: 'Artilharia pesada de saturação na batalha final pelo universo.' },
       { id: 'rocketgroot_eg', baseHero: 'ROCKET_GROOT', baseName: 'Rocket & Groot', name: 'Rocket & Groot (Dupla)', era: 'ENDGAME', ovr: 80, primary: 'EST', secondary: 'SUP', stats: { ofe: 77, est: 84, sup: 83 }, mono: 'RG', emblem: 'tech', colors: ['#78350f', '#4ade80'], wikiTitle: 'Rocket Raccoon', imgUrl: '', feat: 'Rocket engenheiro tático do túnel quântico + Groot segurando a linha de frente.' },
 
-      // --- 3. ERA DE ULTRON (2015) - 10 PERSONAGENS ---
+      // --- 3. ERA DE ULTRON (2015) - 13 PERSONAGENS ---
       { id: 'vision_aou', baseHero: 'VISION', baseName: 'Visão', name: 'Visão (Joia da Mente)', era: 'ULTRON', ovr: 91, primary: 'EST', secondary: 'SUP', stats: { ofe: 89, est: 93, sup: 92 }, mono: 'VS', emblem: 'mind', colors: ['#881337', '#facc15'], wikiTitle: 'Vision (Marvel Cinematic Universe)', imgUrl: '', feat: 'Digno do Mjolnir, queimou Ultron da internet e salvou Wanda no núcleo de Sokovia.' },
       { id: 'ultron_aou', baseHero: 'ULTRON', baseName: 'Ultron', name: 'Ultron (Vibranium Supremo)', era: 'ULTRON', ovr: 89, primary: 'EST', secondary: 'OFE', stats: { ofe: 88, est: 94, sup: 82 }, mono: 'UL', emblem: 'bot', colors: ['#27272a', '#ef4444'], wikiTitle: 'Ultron', imgUrl: '', feat: 'Controlou centenas de drones e quase extinguiu a humanidade elevando Sokovia.' },
       { id: 'hulk_aou', baseHero: 'HULK', baseName: 'Hulk', name: 'Hulk (Fúria de Joanesburgo)', era: 'ULTRON', ovr: 89, primary: 'OFE', secondary: 'SUP', stats: { ofe: 94, est: 65, sup: 81 }, mono: 'HK', emblem: 'fist', colors: ['#14532d', '#4ade80'], wikiTitle: 'Hulk', imgUrl: '', feat: 'Força física imparável; precisou da Hulkbuster inteira para ser contido.' },
@@ -584,8 +584,11 @@
       { id: 'quicksilver_aou', baseHero: 'QUICKSILVER', baseName: 'Mercúrio', name: 'Mercúrio (Pietro)', era: 'ULTRON', ovr: 80, primary: 'SUP', secondary: 'OFE', stats: { ofe: 79, est: 74, sup: 85 }, mono: 'PM', emblem: 'bolt', colors: ['#0c4a6e', '#38bdf8'], wikiTitle: 'Quicksilver (Marvel Comics)', imgUrl: '', feat: 'Evacuação em supervelocidade de Sokovia e ataques relâmpago nos drones.' },
       { id: 'hawkeye_aou', baseHero: 'HAWKEYE', baseName: 'Gavião Arqueiro', name: 'Gavião Arqueiro (Clint)', era: 'ULTRON', ovr: 79, primary: 'EST', secondary: 'SUP', stats: { ofe: 76, est: 83, sup: 82 }, mono: 'GA', emblem: 'arrow', colors: ['#31102f', '#c084fc'], wikiTitle: 'Hawkeye (Clint Barton)', imgUrl: '', feat: 'Manteve o moral da equipe, resistiu ao controle mental e orientou Wanda.' },
       { id: 'widow_aou', baseHero: 'NATASHA', baseName: 'Viúva Negra', name: 'Viúva Negra (Ultron)', era: 'ULTRON', ovr: 78, primary: 'SUP', secondary: 'EST', stats: { ofe: 75, est: 80, sup: 83 }, mono: 'VN', emblem: 'hourglass', colors: ['#18181b', '#f87171'], wikiTitle: 'Natasha Romanoff (Marvel Cinematic Universe)', imgUrl: '', feat: 'Acalmou o Hulk com a canção de ninar, rastreou o cetro e pilotou o Quinjet.' },
+      { id: 'fury_aou', baseHero: 'NICK_FURY', baseName: 'Nick Fury', name: 'Nick Fury (Helicarrier)', era: 'ULTRON', ovr: 80, primary: 'EST', secondary: 'SUP', stats: { ofe: 72, est: 88, sup: 84 }, mono: 'NF', emblem: 'target', colors: ['#18181b', '#64748b'], wikiTitle: 'Nick Fury', imgUrl: '', feat: 'Trouxe o Helicarrier de volta no momento exato para evacuar Sokovia.' },
+      { id: 'falcon_aou', baseHero: 'SAM_WILSON', baseName: 'Falcão (Sam Wilson)', name: 'Falcão (Sam Wilson)', era: 'ULTRON', ovr: 79, primary: 'SUP', secondary: 'EST', stats: { ofe: 77, est: 80, sup: 83 }, mono: 'FL', emblem: 'wings', colors: ['#7f1d1d', '#94a3b8'], wikiTitle: 'Sam Wilson (Marvel Cinematic Universe)', imgUrl: '', feat: 'Asas táticas e reconhecimento aéreo; entrou para a nova formação dos Vingadores.' },
+      { id: 'warmachine_aou', baseHero: 'WAR_MACHINE', baseName: 'Máquina de Combate', name: 'Máquina de Combate (Mk II)', era: 'ULTRON', ovr: 79, primary: 'OFE', secondary: 'SUP', stats: { ofe: 82, est: 75, sup: 79 }, mono: 'MC', emblem: 'target', colors: ['#334155', '#94a3b8'], wikiTitle: 'War Machine', imgUrl: '', feat: 'Chegou com artilharia pesada na batalha final de Sokovia contra os drones de Ultron.' },
 
-      // --- 4. X-MEN (CLÁSSICOS / '97) - 8 PERSONAGENS ---
+      // --- 4. X-MEN (CLÁSSICOS / '97) - 12 PERSONAGENS ---
       { id: 'phoenix_xm', baseHero: 'JEAN_GREY', baseName: 'Fênix Negra', name: 'Fênix Negra (Jean Grey)', era: 'XMEN', ovr: 97, primary: 'OFE', secondary: 'SUP', stats: { ofe: 99, est: 74, sup: 90 }, mono: 'FN', emblem: 'phoenix', colors: ['#9a3412', '#facc15'], wikiTitle: 'Jean Grey', imgUrl: '', feat: 'Poder cósmico destrutivo quase incontrolável, baixa disciplina tática.' },
       { id: 'magneto_xm', baseHero: 'MAGNETO', baseName: 'Magneto', name: 'Magneto', era: 'XMEN', ovr: 92, primary: 'OFE', secondary: 'EST', stats: { ofe: 94, est: 90, sup: 85 }, mono: 'MG', emblem: 'magnet', colors: ['#7f1d1d', '#c084fc'], wikiTitle: 'Magneto (Marvel Comics)', imgUrl: '', feat: 'Manipulação eletromagnética massiva e mente estrategista de líder.' },
       { id: 'xavier_xm', baseHero: 'PROFESSOR_X', baseName: 'Professor Xavier', name: 'Professor Xavier', era: 'XMEN', ovr: 91, primary: 'EST', secondary: 'SUP', stats: { ofe: 65, est: 97, sup: 94 }, mono: 'PX', emblem: 'psi', colors: ['#1e3a8a', '#facc15'], wikiTitle: 'Professor X', imgUrl: '', feat: 'Maior mente telepática e tática; vulnerável fisicamente no ataque direto.' },
@@ -594,8 +597,12 @@
       { id: 'cyclops_xm', baseHero: 'CYCLOPS', baseName: 'Ciclope', name: 'Ciclope', era: 'XMEN', ovr: 84, primary: 'EST', secondary: 'OFE', stats: { ofe: 84, est: 89, sup: 78 }, mono: 'CC', emblem: 'visor', colors: ['#1d4ed8', '#ef4444'], wikiTitle: 'Cyclops (Marvel Comics)', imgUrl: '', feat: 'Líder de campo nato dos X-Men e rajadas ópticas de precisão.' },
       { id: 'mystique_xm', baseHero: 'MYSTIQUE', baseName: 'Mística', name: 'Mística', era: 'XMEN', ovr: 80, primary: 'EST', secondary: 'SUP', stats: { ofe: 75, est: 85, sup: 82 }, mono: 'MS', emblem: 'mask', colors: ['#1e40af', '#facc15'], wikiTitle: 'Mystique (character)', imgUrl: '', feat: 'Infiltração, espionagem e sabotagem de operações inimigas.' },
       { id: 'nightcrawler_xm', baseHero: 'NIGHTCRAWLER', baseName: 'Noturno', name: 'Noturno', era: 'XMEN', ovr: 79, primary: 'SUP', secondary: 'EST', stats: { ofe: 74, est: 77, sup: 85 }, mono: 'NT', emblem: 'bamf', colors: ['#312e81', '#f43f5e'], wikiTitle: 'Nightcrawler (character)', imgUrl: '', feat: 'Teletransporte tático para resgate e reposicionamento instantâneo.' },
+      { id: 'rogue_xm', baseHero: 'ROGUE', baseName: 'Vampira', name: 'Vampira (Rogue)', era: 'XMEN', ovr: 86, primary: 'OFE', secondary: 'SUP', stats: { ofe: 89, est: 78, sup: 85 }, mono: 'VP', emblem: 'fist', colors: ['#14532d', '#facc15'], wikiTitle: 'Rogue (Marvel Comics)', imgUrl: '', feat: 'Absorve poderes ao toque; voo e superforça herdados da Miss Marvel.' },
+      { id: 'gambit_xm', baseHero: 'GAMBIT', baseName: 'Gambit', name: 'Gambit', era: 'XMEN', ovr: 83, primary: 'OFE', secondary: 'EST', stats: { ofe: 86, est: 84, sup: 77 }, mono: 'GB', emblem: 'star', colors: ['#4a044e', '#f472b6'], wikiTitle: 'Gambit (Marvel Comics)', imgUrl: '', feat: 'Cartas com carga cinética e um bastão; ladino de Nova Orleans que sempre tem uma jogada guardada.' },
+      { id: 'beast_xm', baseHero: 'BEAST', baseName: 'Fera', name: 'Fera (Hank McCoy)', era: 'XMEN', ovr: 82, primary: 'EST', secondary: 'SUP', stats: { ofe: 79, est: 87, sup: 83 }, mono: 'FR', emblem: 'tech', colors: ['#1e3a8a', '#60a5fa'], wikiTitle: 'Beast (Marvel Comics)', imgUrl: '', feat: 'Gênio científico dos X-Men com força e agilidade felinas.' },
+      { id: 'colossus_xm', baseHero: 'COLOSSUS', baseName: 'Colossus', name: 'Colossus', era: 'XMEN', ovr: 83, primary: 'SUP', secondary: 'OFE', stats: { ofe: 84, est: 72, sup: 88 }, mono: 'CL', emblem: 'shield', colors: ['#475569', '#ef4444'], wikiTitle: 'Colossus (comics)', imgUrl: '', feat: 'Pele de aço orgânico: o tanque que segura a linha de frente dos X-Men.' },
 
-      // --- 5. DOOMSDAY (2026) - 8 PERSONAGENS ---
+      // --- 5. DOOMSDAY (2026) - 15 PERSONAGENS (Thunderbolts*, Quarteto e Shuri Pantera Negra) ---
       { id: 'doom_dd', baseHero: 'DOCTOR_DOOM', baseName: 'Doutor Destino', name: 'Doutor Destino (Von Doom)', era: 'DOOMSDAY', ovr: 95, primary: 'OFE', secondary: 'EST', stats: { ofe: 97, est: 95, sup: 86 }, mono: 'DD', emblem: 'doom', colors: ['#064e3b', '#34d399'], wikiTitle: 'Doctor Doom', imgUrl: '', feat: 'Ameaça multiversal central; combina feitiçaria sombria e intelecto supremo.' },
       { id: 'loki_dd', baseHero: 'LOKI', baseName: 'Loki', name: 'Loki (Guardião Multiversal)', era: 'DOOMSDAY', ovr: 94, primary: 'SUP', secondary: 'EST', stats: { ofe: 84, est: 93, sup: 97 }, mono: 'LK', emblem: 'horns', colors: ['#065f46', '#facc15'], wikiTitle: 'Loki (Marvel Cinematic Universe)', imgUrl: '', feat: 'Sustenta as linhas do tempo e manipula o tabuleiro multiversal.' },
       { id: 'sentry_dd', baseHero: 'SENTRY', baseName: 'Sentinela', name: 'Sentinela (Bob Reynolds)', era: 'DOOMSDAY', ovr: 93, primary: 'OFE', secondary: 'SUP', stats: { ofe: 98, est: 70, sup: 84 }, mono: 'ST', emblem: 'sun', colors: ['#78350f', '#fde047'], wikiTitle: 'Sentry (Robert Reynolds)', imgUrl: '', feat: 'Poder bruto de um milhão de sóis explodindo, mas instável estrategicamente.' },
@@ -604,23 +611,29 @@
       { id: 'shangchi_dd', baseHero: 'SHANG_CHI', baseName: 'Shang-Chi', name: 'Shang-Chi (Dez Anéis)', era: 'DOOMSDAY', ovr: 86, primary: 'OFE', secondary: 'SUP', stats: { ofe: 89, est: 80, sup: 83 }, mono: 'SC', emblem: 'rings', colors: ['#991b1b', '#fbbf24'], wikiTitle: 'Shang-Chi', imgUrl: '', feat: 'Mestre em artes marciais amplificado pela energia mística dos Dez Anéis.' },
       { id: 'sam_dd', baseHero: 'SAM_WILSON', baseName: 'Capitão América (Sam)', name: 'Capitão América (Sam)', era: 'DOOMSDAY', ovr: 83, primary: 'EST', secondary: 'SUP', stats: { ofe: 79, est: 87, sup: 84 }, mono: 'SW', emblem: 'wings', colors: ['#1e3a8a', '#ef4444'], wikiTitle: 'Sam Wilson (Marvel Cinematic Universe)', imgUrl: '', feat: 'Líder da nova formação dos Vingadores e articulador em campo.' },
       { id: 'yelena_dd', baseHero: 'YELENA', baseName: 'Yelena Belova', name: 'Yelena Belova', era: 'DOOMSDAY', ovr: 80, primary: 'SUP', secondary: 'EST', stats: { ofe: 78, est: 81, sup: 83 }, mono: 'YB', emblem: 'hourglass', colors: ['#1f2937', '#34d399'], wikiTitle: 'Yelena Belova', imgUrl: '', feat: 'Operações furtivas, reconhecimento e apoio tático dos Novos Vingadores.' },
+      { id: 'torch_ff', baseHero: 'HUMAN_TORCH', baseName: "Tocha Humana", name: "Johnny Storm / Tocha Humana", era: 'DOOMSDAY', ovr: 82, primary: 'OFE', secondary: 'SUP', stats: { ofe: 88, est: 80, sup: 82 }, mono: 'TH', emblem: 'phoenix', colors: ['#c2410c', '#fde047'], wikiTitle: "Human Torch", imgUrl: '', feat: "Chamas em supernova e voo veloz na linha de frente do Quarteto." },
+      { id: 'thing_ff', baseHero: 'THING', baseName: "Coisa", name: "Ben Grimm / Coisa", era: 'DOOMSDAY', ovr: 82, primary: 'SUP', secondary: 'OFE', stats: { ofe: 86, est: 71, sup: 88 }, mono: 'BG', emblem: 'fist', colors: ['#9a3412', '#fdba74'], wikiTitle: "Thing (comics)", imgUrl: '', feat: "Pele de rocha que segura qualquer impacto: é hora do pau!" },
+      { id: 'shuri_dd', baseHero: 'SHURI', baseName: 'Shuri', name: 'Shuri (Pantera Negra)', era: 'DOOMSDAY', ovr: 88, primary: 'EST', secondary: 'OFE', stats: { ofe: 87, est: 91, sup: 86 }, mono: 'SP', emblem: 'claw', colors: ['#1e1b4b', '#c084fc'], wikiTitle: 'Shuri (Marvel Cinematic Universe)', imgUrl: '', feat: 'Herdou o manto do irmão com a erva sintética e lidera Wakanda como a nova Pantera Negra.' },
+      // Thunderbolts*
+      { id: 'bucky_dd', baseHero: 'BUCKY', baseName: 'Soldado Invernal', name: 'Soldado Invernal (Bucky)', era: 'DOOMSDAY', ovr: 84, primary: 'OFE', secondary: 'EST', stats: { ofe: 88, est: 83, sup: 79 }, mono: 'SI', emblem: 'fist', colors: ['#1f2937', '#94a3b8'], wikiTitle: 'Bucky Barnes', imgUrl: '', feat: 'Braço de vibranium e décadas de experiência; agora o elo dos Thunderbolts com o governo.' },
+      { id: 'usagent_dd', baseHero: 'US_AGENT', baseName: 'Agente Americano', name: 'Agente Americano (John Walker)', era: 'DOOMSDAY', ovr: 81, primary: 'OFE', secondary: 'SUP', stats: { ofe: 85, est: 76, sup: 80 }, mono: 'AA', emblem: 'shield', colors: ['#1e3a8a', '#dc2626'], wikiTitle: 'John Walker (Marvel Cinematic Universe)', imgUrl: '', feat: 'Soro do supersoldado e escudo na mão; força bruta sem limites morais.' },
+      { id: 'ghost_dd', baseHero: 'GHOST', baseName: 'Fantasma', name: 'Fantasma (Ava Starr)', era: 'DOOMSDAY', ovr: 80, primary: 'EST', secondary: 'SUP', stats: { ofe: 78, est: 85, sup: 81 }, mono: 'FA', emblem: 'mask', colors: ['#334155', '#e2e8f0'], wikiTitle: 'Ghost (Marvel Cinematic Universe)', imgUrl: '', feat: 'Atravessa paredes por fase quântica; infiltração e sabotagem impossíveis de rastrear.' },
+      { id: 'redguardian_dd', baseHero: 'RED_GUARDIAN', baseName: 'Guardião Vermelho', name: 'Guardião Vermelho (Alexei)', era: 'DOOMSDAY', ovr: 80, primary: 'SUP', secondary: 'OFE', stats: { ofe: 82, est: 74, sup: 85 }, mono: 'GV', emblem: 'star', colors: ['#7f1d1d', '#fbbf24'], wikiTitle: 'Red Guardian', imgUrl: '', feat: 'O supersoldado soviético que segura a linha e levanta o moral do time (ao seu jeito).' },
 
-      // --- 6. SAGA DO MULTIVERSO (2021-2026) - 25 PERSONAGENS (tag = filme) ---
+      // --- 6. SAGA DO MULTIVERSO (2021-2026) - 24 PERSONAGENS (tag = filme) ---
       { id: 'wanda_mom', baseHero: 'WANDA', baseName: "Wanda Maximoff", name: "Feiticeira Escarlate (Darkhold)", era: 'MULTIVERSO', ovr: 94, primary: 'OFE', secondary: 'SUP', stats: { ofe: 97, est: 78, sup: 87 }, mono: 'FE', emblem: 'chaos', colors: ['#4c0519', '#f43f5e'], wikiTitle: "Wanda Maximoff (Marvel Cinematic Universe)", imgUrl: '', tag: 'Multiverso da Loucura', feat: "Auge do poder: dizimou os Illuminati e caçou América Chavez através do multiverso." },
       { id: 'strange_mom', baseHero: 'STRANGE', baseName: "Doutor Estranho", name: "Doutor Estranho (Darkhold)", era: 'MULTIVERSO', ovr: 89, primary: 'EST', secondary: 'OFE', stats: { ofe: 91, est: 88, sup: 84 }, mono: 'DS', emblem: 'mandala', colors: ['#3b0764', '#f59e0b'], wikiTitle: "Doctor Strange", imgUrl: '', tag: 'Multiverso da Loucura', feat: "Possuiu o próprio cadáver de outro universo com o Darkhold para enfrentar a Feiticeira." },
       { id: 'chavez_mom', baseHero: 'AMERICA_CHAVEZ', baseName: "América Chavez", name: "América Chavez", era: 'MULTIVERSO', ovr: 84, primary: 'SUP', secondary: 'OFE', stats: { ofe: 82, est: 77, sup: 90 }, mono: 'AC', emblem: 'star', colors: ['#1d4ed8', '#f43f5e'], wikiTitle: "America Chavez", imgUrl: '', tag: 'Multiverso da Loucura', feat: "Abre portais estrelados entre universos e tirou a equipe do Darkhold." },
       { id: 'deadpool_dw', baseHero: 'DEADPOOL', baseName: "Deadpool", name: "Deadpool", era: 'MULTIVERSO', ovr: 86, primary: 'OFE', secondary: 'SUP', stats: { ofe: 93, est: 78, sup: 82 }, mono: 'DP', emblem: 'blade', colors: ['#7f1d1d', '#18181b'], wikiTitle: "Deadpool", imgUrl: '', tag: 'Deadpool & Wolverine', feat: "Fator de cura quase imortal, katanas e zero respeito pela quarta parede." },
       { id: 'wolverine_dw', baseHero: 'WOLVERINE', baseName: "Wolverine", name: "Wolverine (Jaqueta Amarela)", era: 'MULTIVERSO', ovr: 88, primary: 'OFE', secondary: 'SUP', stats: { ofe: 93, est: 78, sup: 85 }, mono: 'WV', emblem: 'claw', colors: ['#ca8a04', '#1e3a8a'], wikiTitle: "Wolverine (character)", imgUrl: '', tag: 'Deadpool & Wolverine', feat: "O pior Wolverine de todos, no seu melhor uniforme; garras de adamantium sem freio." },
-      { id: 'torch_ff', baseHero: 'HUMAN_TORCH', baseName: "Tocha Humana", name: "Johnny Storm / Tocha Humana", era: 'MULTIVERSO', ovr: 82, primary: 'OFE', secondary: 'SUP', stats: { ofe: 88, est: 80, sup: 82 }, mono: 'TH', emblem: 'phoenix', colors: ['#c2410c', '#fde047'], wikiTitle: "Human Torch", imgUrl: '', tag: 'Quarteto Fantástico', feat: "Chamas em supernova e voo veloz na linha de frente do Quarteto." },
-      { id: 'thing_ff', baseHero: 'THING', baseName: "Coisa", name: "Ben Grimm / Coisa", era: 'MULTIVERSO', ovr: 82, primary: 'SUP', secondary: 'OFE', stats: { ofe: 86, est: 71, sup: 88 }, mono: 'BG', emblem: 'fist', colors: ['#9a3412', '#fdba74'], wikiTitle: "Thing (comics)", imgUrl: '', tag: 'Quarteto Fantástico', feat: "Pele de rocha que segura qualquer impacto: é hora do pau!" },
       { id: 'antman_qm', baseHero: 'ANT_MAN', baseName: "Homem-Formiga", name: "Homem-Formiga (Quantumania)", era: 'MULTIVERSO', ovr: 78, primary: 'SUP', secondary: 'EST', stats: { ofe: 73, est: 80, sup: 82 }, mono: 'HF', emblem: 'quantum', colors: ['#991b1b', '#94a3b8'], wikiTitle: "Ant-Man (Scott Lang)", imgUrl: '', tag: 'Quantumania', feat: "Encarou Kang no Reino Quântico e liderou o levante com um exército de formigas." },
       { id: 'wasp_qm', baseHero: 'WASP', baseName: "Vespa", name: "Vespa", era: 'MULTIVERSO', ovr: 78, primary: 'SUP', secondary: 'OFE', stats: { ofe: 82, est: 77, sup: 80 }, mono: 'VP', emblem: 'wings', colors: ['#a16207', '#fde047'], wikiTitle: "Wasp (Hope van Dyne)", imgUrl: '', tag: 'Quantumania', feat: "Agilidade e rajadas de precisão; pilotou o resgate no Reino Quântico." },
       { id: 'kang_qm', baseHero: 'KANG', baseName: "Kang", name: "Kang, o Conquistador", era: 'MULTIVERSO', ovr: 91, primary: 'EST', secondary: 'SUP', stats: { ofe: 85, est: 89, sup: 87 }, mono: 'KG', emblem: 'doom', colors: ['#312e81', '#22d3ee'], wikiTitle: "Kang the Conqueror", imgUrl: '', tag: 'Quantumania', feat: "Variante exilada que conquistou impérios inteiros no Reino Quântico." },
       { id: 'namor_wf', baseHero: 'NAMOR', baseName: "Namor", name: "Namor", era: 'MULTIVERSO', ovr: 88, primary: 'OFE', secondary: 'SUP', stats: { ofe: 90, est: 82, sup: 87 }, mono: 'NM', emblem: 'spear', colors: ['#155e75', '#34d399'], wikiTitle: "Namor", imgUrl: '', tag: 'Wakanda para Sempre', feat: "Rei de Talokan; derrubou Wakanda com um exército submarino invisível." },
       { id: 'riri_wf', baseHero: 'RIRI', baseName: "Coração de Ferro", name: "Riri Williams / Coração de Ferro", era: 'MULTIVERSO', ovr: 79, primary: 'EST', secondary: 'OFE', stats: { ofe: 78, est: 84, sup: 78 }, mono: 'RW', emblem: 'arc', colors: ['#991b1b', '#fbbf24'], wikiTitle: "Ironheart", imgUrl: '', tag: 'Wakanda para Sempre', feat: "Gênia do MIT que construiu a própria armadura e um detector de vibranium." },
-      { id: 'tobey_sm', baseHero: 'SPIDER_TOBEY', baseName: "Homem-Aranha (Tobey)", name: "Homem-Aranha (Tobey)", era: 'MULTIVERSO', ovr: 84, primary: 'SUP', secondary: 'OFE', stats: { ofe: 83, est: 78, sup: 88 }, mono: 'HA', emblem: 'web', colors: ['#991b1b', '#1d4ed8'], wikiTitle: "Spider-Man (Sam Raimi film series)", imgUrl: '', tag: 'Homem-Aranha 2002-07', feat: "Parou um trem com as próprias teias: com grandes poderes..." },
-      { id: 'andrew_asm', baseHero: 'SPIDER_ANDREW', baseName: "Homem-Aranha (Andrew)", name: "O Espetacular Homem-Aranha (Andrew)", era: 'MULTIVERSO', ovr: 83, primary: 'SUP', secondary: 'EST', stats: { ofe: 80, est: 82, sup: 85 }, mono: 'HA', emblem: 'web', colors: ['#b91c1c', '#2563eb'], wikiTitle: "The Amazing Spider-Man (film series)", imgUrl: '', tag: 'Espetacular 2012-14', feat: "Cientista inventivo com lança-teias caseiro; redenção salvando a MJ no ar." },
-      { id: 'tom_bnd', baseHero: 'SPIDER_MAN', baseName: "Homem-Aranha", name: "Homem-Aranha (Despertar Aranha)", era: 'MULTIVERSO', ovr: 86, primary: 'SUP', secondary: 'OFE', stats: { ofe: 85, est: 82, sup: 86 }, mono: 'HA', emblem: 'web', colors: ['#991b1b', '#1e3a8a'], wikiTitle: "Spider-Man", imgUrl: '', tag: 'Sem Volta p/ Casa → Brand New Day', feat: "Depois de ser esquecido por todos, despertou de vez como o Aranha da vizinhança." },
+      { id: 'tobey_sm', baseHero: 'SPIDER_TOBEY', baseName: "Homem-Aranha (Tobey)", name: "Homem-Aranha (Tobey)", era: 'MULTIVERSO', ovr: 85, primary: 'SUP', secondary: 'OFE', stats: { ofe: 84, est: 79, sup: 89 }, mono: 'HA', emblem: 'web', colors: ['#991b1b', '#1d4ed8'], wikiTitle: "Spider-Man (Sam Raimi film series)", imgUrl: '', tag: 'Homem-Aranha 2002-07', feat: "Parou um trem com as próprias teias: com grandes poderes..." },
+      { id: 'andrew_asm', baseHero: 'SPIDER_ANDREW', baseName: "Homem-Aranha (Andrew)", name: "O Espetacular Homem-Aranha (Andrew)", era: 'MULTIVERSO', ovr: 85, primary: 'EST', secondary: 'SUP', stats: { ofe: 81, est: 87, sup: 85 }, mono: 'HA', emblem: 'web', colors: ['#b91c1c', '#2563eb'], wikiTitle: "The Amazing Spider-Man (film series)", imgUrl: '', tag: 'Espetacular 2012-14', feat: "Cientista inventivo com lança-teias caseiro; redenção salvando a MJ no ar." },
+      { id: 'tom_bnd', baseHero: 'SPIDER_MAN', baseName: "Homem-Aranha", name: "Homem-Aranha (Despertar Aranha)", era: 'MULTIVERSO', ovr: 87, primary: 'OFE', secondary: 'EST', stats: { ofe: 89, est: 86, sup: 84 }, mono: 'HA', emblem: 'web', colors: ['#991b1b', '#1e3a8a'], wikiTitle: "Spider-Man", imgUrl: '', tag: 'Sem Volta p/ Casa → Brand New Day', feat: "Depois de ser esquecido por todos, despertou de vez como o Aranha da vizinhança." },
       { id: 'goblin_nwh', baseHero: 'GREEN_GOBLIN', baseName: "Duende Verde", name: "Duende Verde", era: 'MULTIVERSO', ovr: 82, primary: 'EST', secondary: 'OFE', stats: { ofe: 87, est: 80, sup: 78 }, mono: 'DV', emblem: 'mask', colors: ['#14532d', '#a855f7'], wikiTitle: "Green Goblin", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Gênio insano de bombas-abóbora e planador; o vilão que mais feriu Peter." },
       { id: 'ock_nwh', baseHero: 'DOC_OCK', baseName: "Doutor Octopus", name: "Doutor Octopus", era: 'MULTIVERSO', ovr: 84, primary: 'EST', secondary: 'OFE', stats: { ofe: 88, est: 83, sup: 78 }, mono: 'DO', emblem: 'tech', colors: ['#3f3f46', '#f59e0b'], wikiTitle: "Doctor Octopus", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Quatro braços mecânicos guiados por uma das mentes mais brilhantes da ciência." },
       { id: 'electro_nwh', baseHero: 'ELECTRO', baseName: "Electro", name: "Electro", era: 'MULTIVERSO', ovr: 80, primary: 'OFE', secondary: 'SUP', stats: { ofe: 90, est: 77, sup: 82 }, mono: 'EL', emblem: 'bolt', colors: ['#1e3a8a', '#facc15'], wikiTitle: "Electro (Marvel Comics)", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Descarga elétrica capaz de drenar a energia de uma cidade inteira." },
@@ -630,7 +643,8 @@
       { id: 'carnage_v2', baseHero: 'CARNAGE', baseName: "Carnificina", name: "Carnificina", era: 'MULTIVERSO', ovr: 84, primary: 'OFE', secondary: 'SUP', stats: { ofe: 94, est: 79, sup: 84 }, mono: 'CF', emblem: 'blade', colors: ['#7f1d1d', '#f87171'], wikiTitle: "Carnage (character)", imgUrl: '', tag: 'Venom: Tempo de Carnificina', feat: "Simbionte vermelho mais violento e instável que o próprio Venom." },
       { id: 'jean_bnd', baseHero: 'JEAN_GREY', baseName: "Jean Grey", name: "Jean Grey (Brand New Day)", era: 'MULTIVERSO', ovr: 88, primary: 'OFE', secondary: 'SUP', stats: { ofe: 92, est: 80, sup: 90 }, mono: 'JG', emblem: 'phoenix', colors: ['#9a3412', '#22c55e'], wikiTitle: "Jean Grey", imgUrl: '', tag: 'Brand New Day', feat: "Telepatia e telecinese em escala multiversal no novo dia do Aranha." },
       { id: 'hulk_bnd', baseHero: 'HULK', baseName: "Hulk", name: "Hulk (Brand New Day)", era: 'MULTIVERSO', ovr: 89, primary: 'OFE', secondary: 'SUP', stats: { ofe: 95, est: 74, sup: 89 }, mono: 'HK', emblem: 'fist', colors: ['#14532d', '#4ade80'], wikiTitle: "Hulk", imgUrl: '', tag: 'Brand New Day', feat: "Força máxima de volta às ruas em Brand New Day." },
-      { id: 'symbiote_sm3', baseHero: 'SPIDER_TOBEY', baseName: "Homem-Aranha (Tobey)", name: "Homem-Aranha Simbionte (Tobey)", era: 'MULTIVERSO', ovr: 90, primary: 'OFE', secondary: 'SUP', stats: { ofe: 92, est: 78, sup: 90 }, mono: 'HS', emblem: 'web', colors: ['#09090b', '#94a3b8'], wikiTitle: "Spider-Man 3", imgUrl: '', tag: 'Homem-Aranha 3 (bônus)', feat: "O traje negro amplificou força e agressividade de Peter ao limite." }
+      { id: 'symbiote_sm3', baseHero: 'SPIDER_TOBEY', baseName: "Homem-Aranha (Tobey)", name: "Homem-Aranha Simbionte (Tobey)", era: 'MULTIVERSO', ovr: 90, primary: 'OFE', secondary: 'SUP', stats: { ofe: 92, est: 78, sup: 90 }, mono: 'HS', emblem: 'web', colors: ['#09090b', '#94a3b8'], wikiTitle: "Spider-Man 3", imgUrl: '', tag: 'Homem-Aranha 3 (bônus)', feat: "O traje negro amplificou força e agressividade de Peter ao limite." },
+      { id: 'surfer_ff', baseHero: 'SILVER_SURFER', baseName: "Surfista Prateada", name: "Surfista Prateada (Shalla-Bal)", era: 'MULTIVERSO', ovr: 91, primary: 'OFE', secondary: 'SUP', stats: { ofe: 94, est: 85, sup: 90 }, mono: 'SS', emblem: 'comet', colors: ['#475569', '#e2e8f0'], wikiTitle: "Shalla-Bal", imgUrl: '', tag: 'Quarteto Fantástico', feat: "Arauto de Galactus que chegou à Terra-828: Poder Cósmico, velocidade acima da luz e a prancha que cruza galáxias." }
     ];
 
     const CHAR_MAP = Object.fromEntries(CHARACTERS.map(c => [c.id, c]));
@@ -668,8 +682,11 @@
         members: [{ hero: 'STAR_LORD' }, { hero: 'GAMORA' }, { hero: 'DRAX' }, { hero: 'MANTIS' }, { hero: 'ROCKET_GROOT' }],
         levels: [{ n: 3, cards: 1, team: ALL(2) }, { n: 4, cards: 1, team: ALL(3) }, { n: 5, cards: 1, team: ALL(4) }] },
       { id: 'xmen_classicos', name: 'X-Men Clássicos', icon: '❌',
-        members: [{ hero: 'CYCLOPS' }, { hero: 'STORM' }, { hero: 'WOLVERINE' }, { hero: 'NIGHTCRAWLER' }, { hero: 'JEAN_GREY', label: 'Jean Grey' }],
-        levels: [{ n: 3, cards: 1, team: { ofe: 1, sup: 1 } }, { n: 4, cards: 1, team: { ofe: 2, est: 2, sup: 2, ovr: 1 } }] },
+        members: [{ hero: 'CYCLOPS' }, { hero: 'STORM' }, { hero: 'WOLVERINE' }, { hero: 'NIGHTCRAWLER' }, { hero: 'JEAN_GREY', label: 'Jean Grey' }, { hero: 'ROGUE' }, { hero: 'GAMBIT' }, { hero: 'BEAST' }, { hero: 'COLOSSUS' }],
+        levels: [{ n: 3, cards: 1, team: { ofe: 1, sup: 1 } }, { n: 4, cards: 1, team: { ofe: 2, est: 2, sup: 2, ovr: 1 } }, { n: 5, cards: 2, team: { ofe: 3, est: 2, sup: 3, ovr: 2 } }] },
+      { id: 'vampira_gambit', name: 'Vampira e Gambit', icon: '🃏',
+        members: [{ hero: 'ROGUE' }, { hero: 'GAMBIT' }],
+        levels: [{ n: 2, cards: 2, team: { ofe: 2, sup: 2 } }] },
       { id: 'escola_professor', name: 'Escola do Professor', icon: '🎓',
         members: [{ hero: 'PROFESSOR_X' }, { hero: 'CYCLOPS' }, { hero: 'STORM' }],
         levels: [{ n: 2, cards: 1, team: { est: 1, sup: 1 } }, { n: 3, cards: 1, team: { est: 2, sup: 2 } }] },
@@ -704,11 +721,14 @@
         members: [{ hero: 'AMERICA_CHAVEZ' }, { hero: 'STRANGE' }],
         levels: [{ n: 2, cards: 2, team: { est: 1, sup: 2 } }] },
       { id: 'mentes_wakanda', name: 'Mentes de Wakanda', icon: '🐾',
-        members: [{ hero: 'SHURI' }, { hero: 'RIRI' }, { hero: 'BLACK_PANTHER' }],
+        members: [{ hero: 'SHURI', label: 'Shuri (qualquer versão, inclusive Pantera Negra)' }, { hero: 'RIRI' }, { hero: 'BLACK_PANTHER' }],
         levels: [{ n: 2, cards: 2, team: { est: 2, sup: 1 } }, { n: 3, cards: 2, team: { ofe: 1, est: 2, sup: 2, ovr: 1 } }] },
       { id: 'irmas_romanoff', name: 'Irmãs Romanoff', icon: '⏳',
         members: [{ hero: 'NATASHA' }, { hero: 'YELENA' }],
-        levels: [{ n: 2, cards: 2, team: { est: 1, sup: 2 } }] }
+        levels: [{ n: 2, cards: 2, team: { est: 1, sup: 2 } }] },
+      { id: 'thunderbolts', name: 'Thunderbolts*', icon: '⚡',
+        members: [{ hero: 'YELENA' }, { hero: 'BUCKY' }, { hero: 'US_AGENT' }, { hero: 'GHOST' }, { hero: 'RED_GUARDIAN' }, { hero: 'SENTRY' }],
+        levels: [{ n: 2, cards: 1, team: { est: 1, sup: 1 } }, { n: 3, cards: 1, team: ALL(2) }, { n: 4, cards: 1, team: ALL(3) }, { n: 5, cards: 2, team: ALL(4) }, { n: 6, cards: 2, team: ALL(5) }] }
     ];
 
     function matchComboMember(char, m) {
@@ -880,7 +900,10 @@
 
     const state = {
       screen: 'HOME',
-      mode: 'SOLO', // SOLO | PASS_PLAY | CODE_CHALLENGE | TOURNAMENT_DRAFT
+      mode: 'SOLO', // SOLO | PASS_PLAY | ONLINE_DUEL | TOURNAMENT_DRAFT (CODE_CHALLENGE só para links antigos ?challenge=)
+      draftStyle: 'SEQ', // 1v1 local: SEQ (um time de cada vez) | ALT (escolha alternada, vez a vez)
+      altRerolls: { 1: 2, 2: 2 }, // rerolls guardados de cada jogador no draft alternado
+      duel: null, // Duelo Online 1v1: { code, role: 'host' | 'guest', data, battleKey }
       difficulty: 'CLASSIC',
       exclusivePlayerCards: true, // Blocks exact card already picked by another human player
       player1Name: 'Jogador 1',
@@ -1025,7 +1048,11 @@
 
       let shareUrl = customUrl;
       if (!shareUrl) {
-        if (state.screen === 'TOURNAMENT' && state.tournament.roomCode) {
+        if (state.mode === 'ONLINE_DUEL' && state.duel && state.duel.code) {
+          shareUrl = buildShareableGameURL({ duel: state.duel.code });
+          extraLabel = 'Código do Duelo Online';
+          extraValue = state.duel.code;
+        } else if (state.screen === 'TOURNAMENT' && state.tournament.roomCode) {
           shareUrl = buildShareableGameURL({ room: state.tournament.roomCode });
           extraLabel = 'Código da Sala Mata-Mata';
           extraValue = state.tournament.roomCode;
@@ -1108,7 +1135,10 @@
         const params = new URLSearchParams(window.location.search);
         const roomParam = params.get('room');
         const challengeParam = params.get('challenge');
-        if (roomParam) {
+        const duelParam = params.get('duel');
+        if (duelParam) {
+          joinOnlineDuel(duelParam.trim().toUpperCase());
+        } else if (roomParam) {
           joinTournamentRoomByCode(roomParam.trim().toUpperCase());
         } else if (challengeParam) {
           const decoded = decodeSquadCode(challengeParam.trim());
@@ -1437,6 +1467,7 @@
         clearInterval(rouletteTimerId);
         rouletteTimerId = null;
       }
+      if (state.mode === 'ONLINE_DUEL') leaveOnlineDuel();
       state.screen = 'HOME';
       render();
     }
@@ -1460,7 +1491,7 @@
           <section class="relative rounded-3xl border border-slate-800 bg-gradient-to-br from-surface via-slate-900 to-void p-6 sm:p-10 overflow-hidden shadow-2xl">
             <div class="max-w-3xl space-y-4 relative z-10">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/40 text-purple-300 text-xs font-bold">
-                <span>⚡</span> Draft Tático • 80 Personagens • 6 Obras
+                <span>⚡</span> Draft Tático • ${CHARACTERS.length} Personagens • 6 Obras
               </div>
               <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
                 7 a 0: <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-amber-300 to-emerald-400">Arena Multiverso</span>
@@ -1542,6 +1573,13 @@
                   </select>
                 </div>
               </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Ordem do Draft</label>
+                <select id="pvp-style" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white">
+                  <option value="ALT" ${state.draftStyle === 'ALT' ? 'selected' : ''}>🔁 Alternada (vez a vez, cada um com sua roleta)</option>
+                  <option value="SEQ" ${state.draftStyle !== 'ALT' ? 'selected' : ''}>Um time de cada vez (J1 completo, depois J2)</option>
+                </select>
+              </div>
               <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none pt-1">
                 <input type="checkbox" ${state.exclusivePlayerCards ? 'checked' : ''} onchange="toggleExclusivePlayerCards(this.checked)"
                   class="rounded border-slate-600 bg-slate-900 text-amber-500 focus:ring-0" />
@@ -1552,19 +1590,37 @@
               </button>
             </div>
 
-            <!-- Mode 3: Challenge Friend Code -->
+            <!-- Mode 3: Duelo Online 1v1 -->
             <div class="rounded-3xl bg-surface border border-slate-800 p-6 space-y-4 shadow-xl">
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-bold">🧬 Desafio por Código</span>
-                <span class="text-xs text-slate-400">Funciona Online e Offline</span>
+                <span class="px-2.5 py-1 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-bold">🌐 Duelo Online</span>
+                <span class="text-xs text-slate-400">1v1 • Cada um no seu aparelho</span>
               </div>
-              <h3 class="font-display text-xl font-bold text-white">Desafiar Esquadrão de Amigo</h3>
-              <p class="text-xs text-slate-400">Cole o código <code>MRV2-...</code> que um amigo gerou ao terminar o draft dele, monte o seu time e duelem!</p>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="home-challenge-code" type="text" placeholder="Cole o código MRV2-... aqui"
-                  class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-white" />
-                <button onclick="startCodeChallengeFromInput()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 font-display font-bold text-xs text-white shrink-0">
-                  Desafiar Time
+              <h3 class="font-display text-xl font-bold text-white">Duelo Online 1v1</h3>
+              <p class="text-xs text-slate-400">Crie um duelo, mande o código <code>DL-...</code> (ou o link) para um amigo, façam o draft ao mesmo tempo e assistam juntos ao mesmo duelo.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Seu Nome</label>
+                  <input id="duel-name" type="text" maxlength="24" value="${escHtml(state.player1Name)}"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Formação</label>
+                  <select id="duel-form" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white">
+                    <option value="3-2-2">3-2-2 (Agressiva)</option>
+                    <option value="2-3-2">2-3-2 (Mente Mestra)</option>
+                    <option value="2-2-3">2-2-3 (Fortaleza)</option>
+                  </select>
+                </div>
+              </div>
+              <button onclick="createOnlineDuel()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 font-display font-bold text-sm text-white shadow-lg transition">
+                🌐 Criar Duelo Online
+              </button>
+              <div class="flex gap-2">
+                <input id="duel-join-code" type="text" placeholder="Código do duelo (ex: DL-4821)"
+                  class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-white uppercase" />
+                <button onclick="joinOnlineDuelFromInput()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-sky-300 border border-slate-700">
+                  Entrar no Duelo
                 </button>
               </div>
             </div>
@@ -1655,6 +1711,8 @@
       const f2 = document.getElementById('pvp-p2-form')?.value || '2-3-2';
 
       state.mode = 'PASS_PLAY';
+      state.draftStyle = document.getElementById('pvp-style')?.value === 'ALT' ? 'ALT' : 'SEQ';
+      state.altRerolls = { 1: 2, 2: 2 };
       state.player1Name = p1Name;
       state.player2Name = p2Name;
       state.squads[1] = createEmptySquad(p1Name, f1);
@@ -1700,12 +1758,16 @@
     // Returns a Map of charId -> ownerName for cards already picked by OTHER human players
     function getOtherHumanPlayersTakenCardsMap() {
       const takenMap = new Map();
-      if (!state.exclusivePlayerCards) return takenMap;
+      if (!state.exclusivePlayerCards && state.mode !== 'ONLINE_DUEL') return takenMap; // no duelo online o bloqueio é sempre ativo
 
-      if (state.mode === 'PASS_PLAY' && state.activeDraftPlayer === 2 && state.squads[1]) {
-        state.squads[1].slots.forEach(sl => {
-          if (sl.charId) takenMap.set(sl.charId, state.squads[1].ownerName);
+      if (state.mode === 'PASS_PLAY' && state.squads[3 - state.activeDraftPlayer]) {
+        const other = state.squads[3 - state.activeDraftPlayer];
+        other.slots.forEach(sl => {
+          if (sl.charId) takenMap.set(sl.charId, other.ownerName);
         });
+      } else if (state.mode === 'ONLINE_DUEL') {
+        const opp = duelOpp();
+        if (opp && opp.squad) opp.squad.slots.forEach(sl => { if (sl.charId) takenMap.set(sl.charId, opp.name); });
       } else if (state.mode === 'CODE_CHALLENGE' && state.squads[2]) {
         state.squads[2].slots.forEach(sl => {
           if (sl.charId) takenMap.set(sl.charId, state.squads[2].ownerName);
@@ -1853,6 +1915,47 @@
         }
       }
 
+      // 1v1 local alternado: depois de cada escolha passa a vez (cada um com a própria roleta e rerolls)
+      if (state.mode === 'PASS_PLAY' && state.draftStyle === 'ALT') {
+        const cur = state.activeDraftPlayer, other = 3 - cur;
+        state.altRerolls[cur] = state.draft.rerolls;
+        const doneCur = getSquadTotals(state.squads[cur]).count >= 7;
+        const doneOther = getSquadTotals(state.squads[other]).count >= 7;
+        if (doneCur && doneOther) { preparePreBattle(); return; }
+        const next = doneOther ? cur : other;
+        state.activeDraftPlayer = next;
+        initDraftState();
+        state.draft.rerolls = state.altRerolls[next];
+        state.draft.round = getSquadTotals(state.squads[next]).count + 1;
+        if (next !== cur) showToast(`🔁 Vez de ${state.squads[next].ownerName} escolher!`, 'info');
+        render();
+        return;
+      }
+
+      if (state.mode === 'ONLINE_DUEL') {
+        const prog = getSquadTotals(squad).count;
+        const role = state.duel.role;
+        const alt = state.duel.data && state.duel.data.style === 'ALT';
+        const fields = { [`${role}.squad`]: JSON.parse(JSON.stringify(squad)), [`${role}.progress`]: prog };
+        if (alt) {
+          const opp = duelOpp();
+          state.duel.rerolls = state.draft.rerolls;
+          fields.turn = (opp && opp.progress < 7 && !opp.left) ? duelOther(role) : role; // passa a vez (se o rival já terminou, segue comigo)
+        }
+        duelUpdate(fields);
+        if (prog >= 7) {
+          state.screen = 'DUEL';
+          showToast('Seu esquadrão está pronto! Aguardando o rival terminar o draft.', 'success');
+          render();
+          return;
+        }
+        if (alt && fields.turn !== role) {
+          state.screen = 'DUEL';
+          render();
+          return;
+        }
+      }
+
       if (state.draft.round < 7) {
         state.draft.round++;
         state.draft.awaitingSpin = true;
@@ -1899,6 +2002,22 @@
       preparePreBattle();
     }
 
+    // Draft alternado (local ou online): o time do rival fica à vista durante as escolhas
+    function renderAltRivalPanel() {
+      let rival = null;
+      if (state.mode === 'PASS_PLAY' && state.draftStyle === 'ALT') rival = state.squads[3 - state.activeDraftPlayer];
+      else if (state.mode === 'ONLINE_DUEL' && state.duel && state.duel.data && state.duel.data.style === 'ALT' && duelOpp()) rival = duelOpp().squad || createEmptySquad(duelOpp().name, duelOpp().formationKey);
+      if (!rival) return '';
+      const t = getSquadTotals(rival);
+      return `
+        <div class="rounded-3xl bg-surface/80 border border-amber-500/25 p-5 space-y-3 shadow-xl">
+          <h4 class="font-display text-sm sm:text-base font-bold text-amber-200">Time do rival: ${escHtml(rival.ownerName)} (${t.count}/7) • ${rival.formationKey}</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 opacity-90">
+            ${rival.slots.map((sl, i) => renderSquareSquadCard(sl, i, false, null, t.combos.cardBonus[i])).join('')}
+          </div>
+        </div>`;
+    }
+
     function renderDraft() {
       const activeSquad = state.squads[state.activeDraftPlayer];
       const totals = getSquadTotals(activeSquad);
@@ -1917,7 +2036,17 @@
                   Rodada ${state.draft.round} de 7
                 </span>
                 <span class="text-xs text-slate-400">Formação: <strong class="text-white">${activeSquad.formationKey}</strong></span>
-                ${state.exclusivePlayerCards && state.mode !== 'SOLO' ? `
+                ${state.mode === 'PASS_PLAY' && state.draftStyle === 'ALT' ? `
+                  <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold">
+                    🔁 Draft alternado • ${escHtml(state.squads[3 - state.activeDraftPlayer].ownerName)}: ${getSquadTotals(state.squads[3 - state.activeDraftPlayer]).count}/7
+                  </span>
+                ` : ''}
+                ${state.mode === 'ONLINE_DUEL' && duelOpp() ? `
+                  <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold">
+                    🌐 ${escHtml(duelOpp().name)}: ${duelOpp().progress}/7
+                  </span>
+                ` : ''}
+                ${(state.exclusivePlayerCards || state.mode === 'ONLINE_DUEL') && state.mode !== 'SOLO' ? `
                   <span class="px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[10px] font-bold">
                     🔒 Exclusividade entre Players Ativa
                   </span>
@@ -2001,6 +2130,7 @@
             </div>
             ${renderComboPanel(activeSquad, { suggestions: true })}
           </div>
+          ${renderAltRivalPanel()}
         </div>
       `;
     }
@@ -2124,6 +2254,10 @@
 
     function togglePlayerReady(playerNum) {
       if (!state.preBattle) return;
+      if (state.preBattle.isOnline) { // no duelo online cada um marca só o próprio lado
+        if (playerNum === 1) { state.preBattle.p1Ready = !state.preBattle.p1Ready; duelMyUpdate({ ready: state.preBattle.p1Ready }); render(); }
+        return;
+      }
       if (playerNum === 1) {
         state.preBattle.p1Ready = !state.preBattle.p1Ready;
       } else if (playerNum === 2 && !state.preBattle.isP2AI) {
@@ -2206,10 +2340,14 @@
                 <div>
                   <div class="text-[11px] font-bold text-slate-400 uppercase">Lado 2 • ${s2.ownerName}</div>
                   <div class="text-xs font-bold ${pb.p2Ready ? 'text-emerald-300' : 'text-amber-300'} mt-0.5">
-                    ${pb.isP2AI ? '🤖 IA Pronta Automaticamente' : (pb.p2Ready ? '✅ Pronto para o Duelo!' : '⏳ Aguardando confirmação...')}
+                    ${pb.isP2AI ? '🤖 IA Pronta Automaticamente' : (pb.oppLeft ? '⚠️ O rival saiu do duelo' : (pb.p2Ready ? '✅ Pronto para o Duelo!' : (pb.isOnline ? '⏳ Aguardando o rival marcar Pronto...' : '⏳ Aguardando confirmação...')))}
                   </div>
                 </div>
-                ${pb.isP2AI ? `
+                ${pb.isOnline ? `
+                  <span class="px-4 py-2 rounded-xl border text-xs font-extrabold ${pb.p2Ready ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-400'}">
+                    🌐 ${pb.p2Ready ? '✓ Pronto' : 'Online'}
+                  </span>
+                ` : pb.isP2AI ? `
                   <span class="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-xs font-extrabold text-emerald-300">
                     ✓ IA Pronta
                   </span>
@@ -2222,7 +2360,10 @@
               </div>
             </div>
 
-            ${(pb.p1Ready && pb.p2Ready) ? `
+            ${(pb.p1Ready && pb.p2Ready && pb.isOnline) ? `
+              <div class="pt-2 text-center text-xs font-bold text-emerald-300 animate-pulse">⚔️ Os dois prontos! Iniciando o duelo…</div>
+            ` : ''}
+            ${(pb.p1Ready && pb.p2Ready && !pb.isOnline) ? `
               <div class="pt-2">
                 <button onclick="startBattleFromPreBattle()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-600 font-display font-black text-base text-white shadow-2xl">
                   ⚔️ INICIAR BATALHA AGORA
@@ -2450,7 +2591,7 @@
                   </button>
                   <button onclick="playAgain()"
                     class="px-6 py-3 rounded-2xl bg-amber-600 hover:bg-amber-500 font-display font-bold text-xs text-white">
-                    🔁 Jogar Novamente
+                    🔁 ${state.mode === 'ONLINE_DUEL' ? 'Revanche (mesma sala)' : 'Jogar Novamente'}
                   </button>
                   <button onclick="goHome()"
                     class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 font-display font-bold text-xs text-white">
@@ -2846,10 +2987,11 @@
     }
 
     function playAgain() {
+      if (state.mode === 'ONLINE_DUEL') { requestDuelRematch(); return; }
       const f1 = (state.squads[1] && state.squads[1].formationKey) || '3-2-2';
       const f2 = (state.squads[2] && state.squads[2].formationKey) || '2-3-2';
       state.squads[1] = createEmptySquad(state.player1Name, f1);
-      if (state.mode === 'PASS_PLAY') state.squads[2] = createEmptySquad(state.player2Name, f2);
+      if (state.mode === 'PASS_PLAY') { state.squads[2] = createEmptySquad(state.player2Name, f2); state.altRerolls = { 1: 2, 2: 2 }; }
       else if (state.mode !== 'CODE_CHALLENGE') state.squads[2] = generateAISquad(state.player2Name, state.difficulty);
       state.activeDraftPlayer = 1;
       initDraftState();
@@ -3190,6 +3332,434 @@
     }
 
     // =========================================================================
+    // 11b. DUELO ONLINE 1v1 (v1.9.0) — substitui o antigo "Desafio por Código"
+    // Sala DL-0000 no Firestore: o dono (host) e o convidado (guest) gravam só o próprio lado.
+    // Fases: LOBBY (entrar + Pronto) → DRAFT (simultâneo, card do rival bloqueado)
+    //        → PRE (pré-duelo, os dois marcam Pronto) → BATTLE (mesma semente = mesmo duelo nos dois aparelhos)
+    // =========================================================================
+    let duelUnsubscribe = null;
+    let duelRulesWarned = false;
+    const DUEL_STALE_MS = 6 * 60 * 60 * 1000; // sala parada há 6h pode ser reaproveitada
+
+    const duelRef = code => doc(db, 'artifacts', appId, 'public', 'data', 'duels', code);
+    const duelOther = role => (role === 'host' ? 'guest' : 'host');
+    const duelMe = () => (state.duel && state.duel.data ? state.duel.data[state.duel.role] : null);
+    const duelOpp = () => (state.duel && state.duel.data ? state.duel.data[duelOther(state.duel.role)] : null);
+    const cleanDuelName = n => (window.ArenaTorneio ? window.ArenaTorneio.cleanName(n) : String(n || '').trim().slice(0, 24));
+    const escHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function sanitizeDuelSquad(sq, fallbackName) {
+      if (!sq || !Array.isArray(sq.slots) || sq.slots.length !== 7) return null;
+      return {
+        ownerName: cleanDuelName(sq.ownerName) || fallbackName,
+        formationKey: FORMATIONS[sq.formationKey] ? sq.formationKey : '3-2-2',
+        slots: sq.slots.map(sl => ({ role: ROLE_META[sl && sl.role] ? sl.role : 'OFE', charId: sl && CHAR_MAP[sl.charId] ? sl.charId : null }))
+      };
+    }
+
+    function sanitizeDuelPlayer(p) {
+      if (!p || typeof p !== 'object') return null;
+      const name = cleanDuelName(p.name) || 'Rival';
+      return {
+        id: String(p.id || ''),
+        name,
+        formationKey: FORMATIONS[p.formationKey] ? p.formationKey : '3-2-2',
+        ready: !!p.ready,
+        left: !!p.left,
+        progress: Math.max(0, Math.min(7, p.progress | 0)),
+        squad: sanitizeDuelSquad(p.squad, name)
+      };
+    }
+
+    function newDuelPlayer(name, formationKey) {
+      return { id: localSessionId, name: cleanDuelName(name) || 'Jogador', formationKey: FORMATIONS[formationKey] ? formationKey : '3-2-2', ready: false, left: false, progress: 0, squad: null };
+    }
+
+    function duelErrorToast(e) {
+      if (e && e.code === 'permission-denied') {
+        if (!duelRulesWarned) {
+          duelRulesWarned = true;
+          showToast('As regras do Firebase ainda não aceitam o Duelo Online: publique o firestore.rules novo (v1.9.0).', 'error');
+        }
+      } else {
+        console.warn('Duel sync error:', e);
+        showToast('Falha de conexão com o duelo online. Tente novamente.', 'error');
+      }
+    }
+
+    // Grava só os campos informados (ex.: { 'guest.ready': true }) para não atropelar o lado do rival
+    async function duelUpdate(fields) {
+      if (!cloudOnline || !db || !state.duel || !state.duel.code) return;
+      try {
+        await updateDoc(duelRef(state.duel.code), { ...fields, updatedAt: Date.now() });
+      } catch (e) { duelErrorToast(e); }
+    }
+    const duelMyUpdate = fields => {
+      const out = {};
+      Object.entries(fields).forEach(([k, v]) => { out[`${state.duel.role}.${k}`] = v; });
+      return duelUpdate(out);
+    };
+
+    function readDuelForm(prefix) {
+      const name = document.getElementById(`${prefix}-name`)?.value.trim() || state.player1Name || 'Jogador';
+      const form = document.getElementById(`${prefix}-form`)?.value || '3-2-2';
+      state.player1Name = cleanDuelName(name) || 'Jogador';
+      return { name: state.player1Name, form };
+    }
+
+    async function createOnlineDuel() {
+      if (!cloudOnline || !db) { showToast('O Duelo Online precisa de conexão (Online Sync Ativo). Recarregue a página e tente de novo.', 'warning'); return; }
+      const { name, form } = readDuelForm('duel');
+      let code = null;
+      try {
+        for (let i = 0; i < 6 && !code; i++) {
+          const c = 'DL-' + Math.floor(1000 + Math.random() * 9000);
+          const snap = await getDoc(duelRef(c));
+          if (!snap.exists() || Date.now() - (snap.data().updatedAt || 0) > DUEL_STALE_MS) code = c;
+        }
+        if (!code) { showToast('Não foi possível gerar um código livre. Tente de novo.', 'warning'); return; }
+        await setDoc(duelRef(code), { phase: 'LOBBY', style: 'ALT', turn: 'host', host: newDuelPlayer(name, form), guest: null, seed: 0, round: 1, updatedAt: Date.now() });
+      } catch (e) { duelErrorToast(e); return; }
+      enterDuelRoom(code, 'host');
+      showToast(`Duelo ${code} criado! Mande o código ou o link para o seu amigo.`, 'success');
+    }
+
+    async function joinOnlineDuel(rawCode) {
+      const code = String(rawCode || '').trim().toUpperCase();
+      if (!/^DL-[0-9]{4}$/.test(code)) { showToast('Código de duelo inválido (ex.: DL-4821).', 'warning'); return; }
+      if (!cloudOnline || !db) { showToast('O Duelo Online precisa de conexão (Online Sync Ativo). Recarregue a página e tente de novo.', 'warning'); return; }
+      const { name, form } = readDuelForm('duel');
+      try {
+        const snap = await getDoc(duelRef(code));
+        if (!snap.exists()) { showToast(`Duelo ${code} não encontrado.`, 'error'); return; }
+        const data = snap.data();
+        if (data.host && data.host.id === localSessionId) { enterDuelRoom(code, 'host'); return; }
+        if (data.guest && data.guest.id === localSessionId) {
+          if (data.guest.left) await updateDoc(duelRef(code), { 'guest.left': false, updatedAt: Date.now() });
+          enterDuelRoom(code, 'guest'); return;
+        }
+        if (data.guest && !data.guest.left) { showToast(`O duelo ${code} já tem dois jogadores.`, 'warning'); return; }
+        if (data.phase !== 'LOBBY') { showToast(`O duelo ${code} já começou.`, 'warning'); return; }
+        await updateDoc(duelRef(code), { guest: newDuelPlayer(name, form), updatedAt: Date.now() });
+      } catch (e) { duelErrorToast(e); return; }
+      enterDuelRoom(code, 'guest');
+      showToast(`Você entrou no duelo ${code}!`, 'success');
+    }
+
+    function joinOnlineDuelFromInput() {
+      joinOnlineDuel(document.getElementById('duel-join-code')?.value || '');
+    }
+
+    function enterDuelRoom(code, role) {
+      state.mode = 'ONLINE_DUEL';
+      state.duel = { code, role, data: null, battleKey: null, rerolls: 2 };
+      state.battle = null;
+      state.preBattle = null;
+      state.screen = 'DUEL';
+      subscribeToDuel(code);
+      render();
+    }
+
+    function subscribeToDuel(code) {
+      if (duelUnsubscribe) { duelUnsubscribe(); duelUnsubscribe = null; }
+      duelUnsubscribe = onSnapshot(duelRef(code), snap => {
+        if (!snap.exists() || !state.duel || state.duel.code !== code) return;
+        const raw = snap.data();
+        state.duel.data = {
+          phase: ['LOBBY', 'DRAFT', 'PRE', 'BATTLE'].includes(raw.phase) ? raw.phase : 'LOBBY',
+          host: sanitizeDuelPlayer(raw.host),
+          guest: sanitizeDuelPlayer(raw.guest),
+          seed: raw.seed | 0,
+          round: raw.round | 0,
+          style: raw.style === 'SIM' ? 'SIM' : 'ALT',
+          turn: raw.turn === 'guest' ? 'guest' : 'host'
+        };
+        onDuelSnapshot();
+      }, e => duelErrorToast(e));
+    }
+
+    function leaveOnlineDuel() {
+      if (state.duel && state.duel.code && cloudOnline) {
+        duelMyUpdate({ left: true, ready: false });
+      }
+      if (duelUnsubscribe) { duelUnsubscribe(); duelUnsubscribe = null; }
+      state.duel = null;
+      state.mode = 'SOLO';
+      state.squads = { 1: null, 2: null };
+    }
+
+    // Reage a cada mudança da sala: avança fases (só o dono) e leva cada jogador à tela certa
+    function onDuelSnapshot() {
+      const d = state.duel.data;
+      const me = duelMe();
+      const opp = duelOpp();
+      if (!me) return;
+      const isHost = state.duel.role === 'host';
+      const full = !!(d.host && d.guest && !d.guest.left && !d.host.left);
+      const done = p => !!(p && p.squad && getSquadTotals(p.squad).count === 7);
+
+      // ---- Transições de fase (o dono da sala decide; as gravações são idempotentes) ----
+      if (isHost) {
+        if (d.phase === 'LOBBY' && full && d.host.ready && d.guest.ready) {
+          duelUpdate({ phase: 'DRAFT', turn: 'host', 'host.ready': false, 'guest.ready': false, 'host.squad': null, 'guest.squad': null, 'host.progress': 0, 'guest.progress': 0 });
+          return;
+        }
+        if (d.phase === 'DRAFT' && done(d.host) && done(d.guest)) {
+          duelUpdate({ phase: 'PRE', 'host.ready': false, 'guest.ready': false });
+          return;
+        }
+        if (d.phase === 'PRE' && full && d.host.ready && d.guest.ready && !d.seed) {
+          duelUpdate({ phase: 'BATTLE', seed: newBattleSeed() });
+          return;
+        }
+      }
+
+      // ---- Tela de cada fase ----
+      if (d.phase === 'LOBBY') {
+        state.duel.rerolls = 2;
+        if (state.screen === 'DRAFT' || state.screen === 'PRE_BATTLE' || state.screen === 'BATTLE') state.screen = 'DUEL';
+        if (state.screen !== 'DUEL') return;
+        if (isTypingInApp()) { pendingRemoteRender = true; return; }
+        render();
+        return;
+      }
+
+      if (d.phase === 'DRAFT') {
+        if (!done(me)) {
+          const alt = d.style === 'ALT';
+          const myTurn = !alt || d.turn === state.duel.role || done(opp) || !opp || opp.left;
+          if (!myTurn) { // draft alternado: vez do rival, fico na sala acompanhando as escolhas
+            state.screen = 'DUEL';
+            if (isTypingInApp()) { pendingRemoteRender = true; return; }
+            render();
+            return;
+          }
+          if (state.screen !== 'DRAFT') {
+            state.mode = 'ONLINE_DUEL';
+            state.activeDraftPlayer = 1;
+            state.squads[1] = (me.squad && getSquadTotals(me.squad).count > 0) ? me.squad : createEmptySquad(me.name, me.formationKey);
+            state.squads[1].ownerName = me.name;
+            state.squads[2] = null;
+            initDraftState();
+            state.draft.round = getSquadTotals(state.squads[1]).count + 1;
+            if (alt) state.draft.rerolls = state.duel.rerolls == null ? 2 : state.duel.rerolls;
+            state.screen = 'DRAFT';
+            showToast(alt ? '🔁 Sua vez de escolher!' : 'Draft simultâneo iniciado! Cards já escolhidos pelo rival ficam bloqueados.', 'info');
+            render();
+          } else if (!state.draft.spinning) {
+            render(); // atualiza bloqueios e o andamento do rival
+          }
+          return;
+        }
+        if (state.screen === 'DRAFT' || state.screen === 'DUEL') { state.screen = 'DUEL'; render(); }
+        return;
+      }
+
+      if (d.phase === 'PRE' || d.phase === 'BATTLE') {
+        if (!done(d.host) || !done(d.guest)) return;
+        state.squads[1] = me.squad;
+        state.squads[2] = opp.squad;
+        state.player1Name = me.name;
+        state.player2Name = opp.name;
+      }
+
+      if (d.phase === 'PRE') {
+        state.preBattle = {
+          p1Ready: me.ready,
+          p2Ready: opp.ready,
+          isP2AI: false,
+          isOnline: true,
+          oppLeft: opp.left,
+          analysis: analyzeMatchup(state.squads[1], state.squads[2])
+        };
+        state.screen = 'PRE_BATTLE';
+        render();
+        return;
+      }
+
+      if (d.phase === 'BATTLE') {
+        const key = `${d.round}|${d.seed}`;
+        if (state.duel.battleKey === key) { if (state.screen === 'BATTLE') render(); return; }
+        state.duel.battleKey = key;
+        // O duelo é sempre simulado na ordem dono x convidado (mesmo resultado nos dois aparelhos);
+        // quem é convidado vê o resultado espelhado, com o próprio time do lado 1.
+        const res = simulateFullBattleActs(d.host.squad, d.guest.squad, d.seed);
+        state.battle = { ...(isHost ? res : mirrorBattleResult(res, d.guest.squad, d.host.squad)), revealedCount: 1 };
+        state.screen = 'BATTLE';
+        render();
+      }
+    }
+
+    function mirrorBattleResult(res, mySquad, oppSquad) {
+      const acts = res.acts.map(a => ({ ...a, v1: a.v2, v2: a.v1, winner: a.winner === 1 ? 2 : (a.winner === 2 ? 1 : a.winner), p1: 100 - a.p1, mvp1: a.mvp2, mvp2: a.mvp1 }));
+      if (window.ArenaNarrador) { // refaz a narração com o meu time do lado 1 (placar dos atos na ordem certa)
+        const r1 = toLogRows(mySquad), r2 = toLogRows(oppSquad), usedFeats = new Set();
+        acts.forEach(a => { a.narrative = window.ArenaNarrador.act({ act: a, s1: mySquad, s2: oppSquad, rows1: r1, rows2: r2, usedFeats }) || a.narrative; });
+      }
+      return {
+        ...res,
+        acts,
+        score1: res.score2,
+        score2: res.score1,
+        winner: res.winner === 1 ? 2 : 1
+      };
+    }
+
+    function setDuelName(val) {
+      const name = cleanDuelName(val);
+      if (!name) return;
+      state.player1Name = name;
+      duelMyUpdate({ name });
+    }
+
+    function setDuelFormation(val) {
+      if (!FORMATIONS[val]) return;
+      duelMyUpdate({ formationKey: val });
+    }
+
+    function setDuelStyle(val) {
+      if (!state.duel || state.duel.role !== 'host' || (val !== 'ALT' && val !== 'SIM')) return;
+      duelUpdate({ style: val });
+    }
+
+    function toggleDuelReady() {
+      const me = duelMe();
+      if (!me) return;
+      duelMyUpdate({ ready: !me.ready });
+    }
+
+    // Revanche: volta ao lobby da mesma sala com os times zerados
+    function requestDuelRematch() {
+      const d = state.duel && state.duel.data;
+      if (!d) return;
+      state.battle = null;
+      state.preBattle = null;
+      state.screen = 'DUEL';
+      duelUpdate({
+        phase: 'LOBBY', seed: 0, round: (d.round | 0) + 1,
+        'host.ready': false, 'host.squad': null, 'host.progress': 0,
+        ...(d.guest ? { 'guest.ready': false, 'guest.squad': null, 'guest.progress': 0 } : {})
+      });
+      render();
+    }
+
+    function renderDuelPlayerCard(p, isMe, phase) {
+      if (!p || p.left) {
+        return `
+          <div class="rounded-2xl border border-dashed border-slate-700 bg-slate-950/50 p-5 flex flex-col items-center justify-center text-center gap-2 min-h-[150px]">
+            <div class="text-3xl animate-pulse">⏳</div>
+            <div class="text-xs font-bold text-slate-300">${p && p.left ? `${escHtml(p.name)} saiu do duelo` : 'Aguardando o rival entrar…'}</div>
+            <div class="text-[11px] text-slate-500">Mande o código ou o link do duelo para o seu amigo.</div>
+          </div>`;
+      }
+      const editable = isMe && phase === 'LOBBY';
+      const drafting = phase === 'DRAFT';
+      return `
+        <div class="rounded-2xl border ${p.ready && phase === 'LOBBY' ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-slate-700 bg-slate-950/60'} p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold uppercase ${isMe ? 'bg-purple-500/20 text-purple-300' : 'bg-amber-500/20 text-amber-300'}">${isMe ? 'Você' : 'Rival'}</span>
+            ${drafting
+              ? `<span class="text-[11px] font-bold ${p.progress >= 7 ? 'text-emerald-300' : 'text-sky-300'}">${p.progress >= 7 ? '✅ Time pronto' : `🎰 Draftando… ${p.progress}/7`}</span>`
+              : `<span class="text-[11px] font-bold ${p.ready ? 'text-emerald-300' : 'text-amber-300'}">${p.ready ? '✅ Pronto' : '⏳ Não está pronto'}</span>`}
+          </div>
+          ${editable ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" value="${escHtml(p.name)}" maxlength="24" onchange="setDuelName(this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white" />
+              <select onchange="setDuelFormation(this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-semibold text-white">
+                ${Object.values(FORMATIONS).map(f => `<option value="${f.id}" ${p.formationKey === f.id ? 'selected' : ''}>${f.name}</option>`).join('')}
+              </select>
+            </div>
+            <button onclick="toggleDuelReady()" class="w-full py-2.5 rounded-xl font-display font-bold text-xs text-white transition ${p.ready ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-purple-600 hover:bg-purple-500'}">
+              ${p.ready ? '✓ Pronto (clique para desmarcar)' : 'Marcar Pronto'}
+            </button>
+          ` : `
+            <div>
+              <div class="font-display text-base font-bold text-white truncate">${escHtml(p.name)}</div>
+              <div class="text-xs text-slate-400">Formação ${p.formationKey}</div>
+            </div>
+          `}
+        </div>`;
+    }
+
+    function renderDuelRoom() {
+      const duel = state.duel;
+      if (!duel) return renderHome();
+      const d = duel.data;
+      const shareUrl = buildShareableGameURL({ duel: duel.code });
+      if (!d) {
+        return `<div class="rounded-3xl bg-surface border border-slate-800 p-8 text-center text-sm text-slate-300 animate-pulse">Conectando ao duelo ${escHtml(duel.code)}…</div>`;
+      }
+      const me = duelMe();
+      const opp = duelOpp();
+      const oppHere = !!(opp && !opp.left);
+      let status = '';
+      if (d.phase === 'LOBBY') {
+        status = !oppHere ? '⏳ Aguardando o rival entrar na sala.'
+          : (me.ready && opp.ready ? '🚀 Os dois prontos! Iniciando o draft…'
+            : `⏳ ${[me, opp].filter(p => p.ready).length}/2 prontos • o draft começa quando os dois marcarem Pronto.`);
+      } else if (d.phase === 'DRAFT') {
+        if (!oppHere) status = '⚠️ O rival saiu do duelo.';
+        else if (me.progress >= 7) status = `✅ Seu time está pronto! Aguardando ${escHtml(opp.name)} terminar o draft (${opp.progress}/7)…`;
+        else if (d.style === 'ALT') status = `🔁 Vez de <strong class="text-amber-300">${escHtml(opp.name)}</strong> girar a roleta e escolher (${opp.progress}/7). A sua vez vem logo depois.`;
+        else status = `🎰 Draft simultâneo em andamento…`;
+      } else {
+        status = '⚔️ Duelo em andamento…';
+      }
+      const mySquad = d.phase === 'DRAFT' && me.squad ? me.squad : null;
+      const oppSquad = d.phase === 'DRAFT' && d.style === 'ALT' && opp && opp.squad ? opp.squad : null; // no alternado as escolhas do rival ficam à vista
+      const isHost = duel.role === 'host';
+      const styleBox = d.phase === 'LOBBY' ? `
+            <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-3 flex flex-wrap items-center gap-3">
+              <span class="font-display text-xs font-black uppercase tracking-widest text-slate-400">Ordem do draft</span>
+              <div class="flex flex-wrap gap-2">
+                ${[['ALT', '🔁 Alternada (vez a vez)'], ['SIM', '⚡ Simultânea']].map(([v, l]) => `<button ${isHost ? `onclick="setDuelStyle('${v}')"` : 'disabled'} class="px-3 py-1.5 rounded-xl text-xs font-bold border ${d.style === v ? 'bg-sky-600 text-white border-sky-400' : 'bg-slate-800 text-slate-300 border-slate-700'} ${isHost ? 'hover:bg-sky-500/80' : 'cursor-not-allowed opacity-80'}">${l}</button>`).join('')}
+              </div>
+              <span class="text-[11px] text-slate-500">${d.style === 'ALT' ? 'Cada um gira a própria roleta na sua vez; o rival vê suas escolhas.' : 'Os dois escolhem ao mesmo tempo, sem ver o time do rival.'}${isHost ? '' : ' Só o dono da sala altera.'}</span>
+            </div>` : '';
+
+      return `
+        <div class="space-y-6 animate-enter">
+          <div class="rounded-3xl bg-surface border border-slate-800 p-5 sm:p-6 space-y-4 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-extrabold uppercase">🌐 Duelo Online 1v1</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-black text-white mt-1 tracking-widest">${escHtml(duel.code)}</h2>
+                <p class="text-xs text-slate-400">${duel.role === 'host' ? 'Você criou este duelo.' : 'Você entrou neste duelo.'} Rodada ${d.round || 1}.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="copyTextValue('${duel.code}', 'Código do duelo copiado!')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200">📋 Copiar código</button>
+                <button onclick="openShareLinkModal('${shareUrl}', 'Código do Duelo Online', '${duel.code}')" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">🔗 Convidar com link</button>
+                <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-900/60 border border-slate-700 text-xs font-bold text-rose-200">Sair</button>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-200">${status}</div>
+            ${styleBox}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${renderDuelPlayerCard(me, true, d.phase)}
+              ${renderDuelPlayerCard(opp, false, d.phase)}
+            </div>
+            <p class="text-[11px] text-slate-500">🔒 No draft online, um card escolhido pelo rival fica bloqueado para você (e vice-versa). Os dois veem o mesmo duelo, ato por ato.</p>
+          </div>
+          ${mySquad ? `
+            <div class="rounded-3xl bg-surface border border-purple-500/30 p-5 space-y-4 shadow-xl">
+              <h3 class="font-display text-base sm:text-lg font-bold text-white">Seu Esquadrão • ${mySquad.formationKey} • OVR ${getSquadTotals(mySquad).ovr}</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+                ${mySquad.slots.map((sl, i) => renderSquareSquadCard(sl, i, false, null, getSquadCombos(mySquad).cardBonus[i])).join('')}
+              </div>
+              ${renderComboPanel(mySquad, { suggestions: false })}
+            </div>` : ''}
+          ${oppSquad ? `
+            <div class="rounded-3xl bg-surface border border-amber-500/30 p-5 space-y-4 shadow-xl">
+              <h3 class="font-display text-base sm:text-lg font-bold text-white">Time de ${escHtml(opp.name)} • ${oppSquad.formationKey} • ${getSquadTotals(oppSquad).count}/7</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+                ${oppSquad.slots.map((sl, i) => renderSquareSquadCard(sl, i, false, null, getSquadCombos(oppSquad).cardBonus[i])).join('')}
+              </div>
+            </div>` : ''}
+        </div>`;
+    }
+
+    // =========================================================================
     // 12. MODALS: RULES, CATALOG & DEV IMAGES MANAGER
     // =========================================================================
     function openRulesModal() {
@@ -3397,6 +3967,7 @@
       else if (state.screen === 'PRE_BATTLE') app.innerHTML = renderPreBattle();
       else if (state.screen === 'BATTLE') app.innerHTML = renderBattle();
       else if (state.screen === 'TOURNAMENT') app.innerHTML = renderTournament();
+      else if (state.screen === 'DUEL') app.innerHTML = renderDuelRoom();
       if (window.ArenaTorneio) window.ArenaTorneio.afterRender();
     }
 
@@ -3452,12 +4023,24 @@
       startTournamentDraftForSlot,
       fillEmptyTournamentSlotsWithAI,
       startTournamentBracket: launchSimultaneousTournamentDrafts,
+      createOnlineDuel,
+      joinOnlineDuelFromInput,
+      setDuelName,
+      setDuelFormation,
+      toggleDuelReady,
+      setDuelStyle,
+      requestDuelRematch,
       simulateTournamentMatch,
       toggleExclusivePlayerCards,
       showLockedCardToast,
       dealDraftOptionsForEra,
       render
     });
+
+    // Contadores de personagens/combos no cabeçalho e no catálogo
+    document.querySelectorAll('.js-n-chars').forEach(el => { el.textContent = CHARACTERS.length; });
+    document.querySelectorAll('.js-n-combos').forEach(el => { el.textContent = COMBOS.length; });
+    updatePhotoCountPill();
 
     // Boot application
     initCloud();
