@@ -291,7 +291,7 @@
             ${[[f.m.p1, n1, res.winner === 1], [f.m.p2, n2, res.winner === 2]].map(([pp, nm, won]) => `
               <div class="rounded-2xl bg-slate-950/60 border ${won ? 'border-emerald-500/50' : 'border-slate-800'} p-3 space-y-2">
                 <div class="text-xs font-bold ${won ? 'text-emerald-300' : 'text-slate-400'}">${won ? '🏆' : '💀'} ${nm}</div>
-                <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">${pp.squad.slots.map((sl, i) => ctx.renderSquareSquadCard(sl, i, false)).join('')}</div>
+                <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">${pp.squad.slots.map((sl, i) => ctx.renderSquareSquadCard(sl, i, false, null, ctx.getSquadCombos ? ctx.getSquadCombos(pp.squad).cardBonus[i] : 0)).join('')}</div>
               </div>`).join('')}
           </div>` : ''}
       </div>`;

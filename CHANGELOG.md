@@ -2,6 +2,23 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.8.0] - 2026-12-02
+
+### Adicionado
+- **29 personagens novos (80 no total).** 4 entram em Guerra Infinita (Senhor das Estrelas, Gamora, Drax e Mantis) e 25 na nova obra da roleta, **🌀 Saga do Multiverso**. Cada card da Saga mostra o filme de origem como tag (Multiverso da Loucura, Deadpool & Wolverine, Quarteto Fantástico, Quantumania, Wakanda para Sempre, Sem Volta p/ Casa, Venom, Brand New Day etc.).
+- **21 combos entre personagens.** Times com personagens que lutaram juntos ganham bônus nos cards do combo e/ou no total do time, com teto de +4 por card e +12 por atributo. Os combos contam o herói, não a versão. Combos de trio também ativam um nível menor com 2 de 3 cards.
+- **Draft de combos.** Quando você já tem um membro de um combo, os parceiros aparecem 3x mais entre as 3 opções (9x com 2 ou mais membros). Os cards mostram os combos de que fazem parte e destacam quando ativam ou sobem o nível de um combo.
+- **Painel de combos.** No draft aparecem os combos ativos e as sugestões do que falta; no pré-duelo, os combos ativos de cada lado e o bônus total. Os cards do time mostram o bônus de combo (🔗+N).
+- Aba **🔗 Combos** no Catálogo, com os membros e os níveis de cada combo, e filtro da Saga do Multiverso.
+- A IA monta times considerando os combos e não repete versões do mesmo herói.
+
+### Alterado
+- Feiticeira Escarlate (Fúria) passou de OVR 94 para 92 (96/74/84); a nova Feiticeira Escarlate (Darkhold) é a versão mais forte (OVR 94, 97/78/87).
+- Drax com OVR e suporte maiores do que a proposta inicial (OVR 79, 87/77/84). Homem-Formiga (Quantumania) e Vespa com OVR 78.
+
+### Observação
+- Na Copa online, todos na sala precisam estar na v1.8.0 (recarregar a página), porque os combos mudam o resultado das batalhas. O `firestore.rules` não mudou.
+
 ## [1.7.0] - 2026-12-01
 
 ### Adicionado
