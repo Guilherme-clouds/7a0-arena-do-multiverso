@@ -18,6 +18,22 @@ service cloud.firestore {
         && request.resource.data['rounds'].size() <= 4;
       allow delete: if false;
     }
+    // Duelo Online 1v1 (v1.9.0): salas DL-0000 com dono (host) e convidado (guest)
+    match /artifacts/{appId}/public/data/duels/{duelId} {
+      allow read: if request.auth != null && appId == '7a0-arena-multiverso';
+      allow create, update: if request.auth != null
+        && appId == '7a0-arena-multiverso'
+        && duelId.matches('^DL-[0-9]{4}$')
+        && request.resource.data.keys().hasOnly(['phase', 'style', 'turn', 'host', 'guest', 'seed', 'round', 'updatedAt'])
+        && (!('style' in request.resource.data) || request.resource.data['style'] in ['SIM', 'ALT'])
+        && (!('turn' in request.resource.data) || request.resource.data['turn'] in ['host', 'guest'])
+        && request.resource.data['phase'] in ['LOBBY', 'DRAFT', 'PRE', 'BATTLE']
+        && request.resource.data['host'] is map
+        && (request.resource.data['guest'] == null || request.resource.data['guest'] is map)
+        && request.resource.data['seed'] is number
+        && request.resource.data['round'] is number;
+      allow delete: if false;
+    }
     // Todo o resto fica bloqueado
     match /{document=**} {
       allow read, write: if false;
