@@ -2,6 +2,32 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.9.0] - 2026-12-02
+
+### Adicionado
+- **🌐 Duelo Online 1v1** no lugar do "Desafiar Esquadrão de Amigo" (código MRV2). Um jogador cria o duelo (código `DL-0000` ou link `?duel=`), o amigo entra, os dois marcam Pronto e fazem o draft, cada um no seu aparelho. Um card escolhido pelo rival fica bloqueado para o outro. No pré-duelo cada um marca o próprio Pronto e os dois assistem ao **mesmo duelo**, ato por ato (o convidado vê o próprio time do lado 1). No final dá para pedir **revanche** na mesma sala.
+- **🔁 Draft alternado** no 1v1 local e no Duelo Online: os jogadores alternam a vez (J1, J2, J1...), cada um gira a própria roleta e escolhe 1 de 3, enquanto o rival vê o time sendo montado. Cada jogador mantém os próprios 2 rerolls. No local dá para escolher entre alternado e "um time de cada vez"; no online, o dono da sala escolhe entre alternado (padrão) e simultâneo.
+- **13 personagens novos (93 no total).**
+  - X-Men Clássicos: Vampira (86), Gambit (83), Fera (82) e Colossus (83).
+  - Era de Ultron: Nick Fury (Helicarrier, 80), Falcão (Sam Wilson, 79) e Máquina de Combate (Mk II, 79).
+  - Doomsday: Shuri (Pantera Negra, 88) e os Thunderbolts* Soldado Invernal (84), Agente Americano (81), Fantasma (80) e Guardião Vermelho (80).
+  - Saga do Multiverso: Surfista Prateada (Shalla-Bal, 91), com a tag Quarteto Fantástico.
+- **Combo Vampira e Gambit** e o combo **X-Men Clássicos** ampliado para 9 membros, com um nível novo de 5 membros.
+- **Combo Thunderbolts\*** (Yelena, Soldado Invernal, Agente Americano, Fantasma, Guardião Vermelho e Sentinela), com níveis de 2 a 6 membros. São 23 combos.
+- O Falcão (Sam Wilson) da Era de Ultron e o Capitão América (Sam) do Doomsday são o mesmo herói: não podem estar no mesmo time.
+- A Shuri Pantera Negra conta no combo **Mentes de Wakanda** (o combo conta a heroína, qualquer versão).
+
+### Alterado
+- Tocha Humana e Coisa passaram da Saga do Multiverso para o **Doomsday (2026)**, junto com Reed e Sue.
+- O Espetacular Homem-Aranha (Andrew): principal EST / secundária SUP, OVR 85 (81/87/85).
+- Homem-Aranha (Tobey): OVR 85 (84/79/89).
+- Homem-Aranha (Despertar Aranha): principal OFE / secundária EST, OVR 87 (89/86/84).
+- Os contadores de personagens e combos no topo e no catálogo agora são automáticos.
+
+### Observação
+- **Publique o `firestore.rules` novo** no console do Firebase: ele libera as salas de duelo (`duels/DL-0000`), incluindo os campos `style` e `turn` do draft alternado. Sem isso o Duelo Online mostra um aviso de regras desatualizadas. As salas da Copa não mudaram.
+- Links antigos `?challenge=MRV2-...` continuam abrindo o desafio contra o time do amigo.
+
 ## [1.8.0] - 2026-12-02
 
 ### Adicionado
