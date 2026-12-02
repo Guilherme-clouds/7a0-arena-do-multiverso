@@ -37,11 +37,15 @@ Para chamar amigos, use o botão **🔗 Convidar Amigos** no topo do jogo — el
 
 **Regras de draft entre players:** um card já escolhido por outro player fica bloqueado para os demais, e um mesmo personagem não pode aparecer em duas versões no mesmo time (ex.: dois Homens de Ferro).
 
+## 🔗 Combos
+
+Personagens que lutaram juntos ativam bônus quando estão no mesmo time (ex.: Deadpool + Wolverine, Guardiões da Galáxia, Sexteto Sinistro, Primeira Família). São 21 combos; alguns têm níveis conforme o número de membros. O bônus vai para os cards do combo e/ou para o total do time, com teto de **+4 por card** e **+12 por atributo**. Os combos contam o herói, não a versão. Quando você já tem um membro, os parceiros aparecem com mais frequência no draft. A lista completa está no jogo, em **Catálogo → 🔗 Combos**, e os valores ficam em `index.html` (seção *2b. COMBOS*).
+
 ## 🗂️ Catálogo
 
 Os cards usam artes originais em **pixel art** geradas pelo próprio jogo (`assets/js/pixel-art.js`): cada personagem tem um símbolo genérico ligado ao seu estilo (raio, martelo, chama, ímã...), sem logos ou fotos oficiais. Cada jogador pode colocar imagens próprias em **⚙️ Dev / Imagens** — elas ficam salvas só no navegador dele.
 
-51 cards de 5 obras: *Vingadores: Guerra Infinita*, *Vingadores: Ultimato*, *Vingadores: Era de Ultron*, *X-Men* e *Vingadores: Doomsday*.
+80 cards de 6 obras: *Vingadores: Guerra Infinita*, *Vingadores: Ultimato*, *Vingadores: Era de Ultron*, *X-Men*, *Vingadores: Doomsday* e a *Saga do Multiverso* (cada card dela mostra o filme de origem como tag).
 
 ## 🧱 Estrutura do repositório
 

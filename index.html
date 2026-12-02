@@ -99,6 +99,11 @@
       border-color: rgba(52, 211, 153, 0.62);
       box-shadow: 0 12px 30px -10px rgba(5, 150, 105, 0.42);
     }
+    .era-multiverso {
+      background: linear-gradient(165deg, #3b0a3f 0%, #141632 55%, #090b12 100%);
+      border-color: rgba(232, 121, 249, 0.62);
+      box-shadow: 0 12px 30px -10px rgba(192, 38, 211, 0.42);
+    }
 
     /* Full-Bleed Card Art & Translucent Glass Attribute Panel */
     .card-fullbleed-img {
@@ -192,9 +197,9 @@
             7 A 0 <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-amber-300 to-emerald-400">ARENA MULTIVERSO</span>
           </h1>
           <div class="flex items-center gap-2 mt-1">
-            <span class="text-[10px] text-slate-400 font-medium">51 Cards • 5 Obras</span>
+            <span class="text-[10px] text-slate-400 font-medium">80 Cards • 6 Obras</span>
             <span id="photo-count-pill" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/40">
-              🖼️ Fotos: 0/51
+              🖼️ Fotos: 0/80
             </span>
             <span id="cloud-status-pill" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-800 text-slate-400 border border-slate-700">
               ● Conectando...
@@ -211,7 +216,7 @@
           <span>⚙️</span> Dev / Imagens
         </button>
         <button onclick="openCatalogModal()" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1.5">
-          <span>🃏</span> Catálogo (51)
+          <span>🃏</span> Catálogo (80)
         </button>
         <button onclick="openRulesModal()" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1.5">
           <span>📘</span> Regras
@@ -295,7 +300,8 @@
       </div>
       <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed max-h-[65vh] overflow-y-auto pr-1">
         <p><strong class="text-white">1. Formação Tática (7 Vagas):</strong> Escolha entre <code>3-2-2</code>, <code>2-3-2</code> ou <code>2-2-3</code> para definir quantas vagas você terá de <span class="text-rose-300 font-bold">Ofensivo (OFE)</span>, <span class="text-sky-300 font-bold">Estratégico (EST)</span> e <span class="text-emerald-300 font-bold">Suporte (SUP)</span>.</p>
-        <p><strong class="text-white">2. Roleta do Multiverso (7 Rodadas):</strong> Em cada rodada, clique em <em>Sortear Filme / Série</em> para girar a roleta por 1,5s e revelar uma das 5 sagas junto com 3 personagens. Você possui <strong>2 rerolls</strong> por draft.</p>
+        <p><strong class="text-white">2. Roleta do Multiverso (7 Rodadas):</strong> Em cada rodada, clique em <em>Sortear Filme / Série</em> para girar a roleta por 1,5s e revelar uma das 6 sagas junto com 3 personagens. Você possui <strong>2 rerolls</strong> por draft.</p>
+        <p><strong class="text-white">🔗 Combos:</strong> Personagens que lutaram juntos ativam bônus (ex.: Deadpool + Wolverine, Guardiões da Galáxia, Sexteto Sinistro). Os combos contam o herói, não a versão. O bônus vai para os cards do combo e/ou para o total do time, com teto de <strong>+4 por card</strong> e <strong>+12 por atributo</strong>. Quando você já tem um membro, os parceiros aparecem com mais frequência no draft. Veja todos no Catálogo → 🔗 Combos.</p>
         <p><strong class="text-white">3. Encaixe de Posição:</strong> Escalar na posição primária rende <strong>100%</strong> dos atributos; na secundária rende <strong>90%</strong>; e fora de posição rende <strong>70%</strong>.</p>
         <p><strong class="text-white">4. Pré-Duelo & Batalha em 4 Atos:</strong> Antes de duelar, veja a barra de probabilidade, o log de favoritismo e clique em <strong>Pronto</strong>. A batalha ocorre em 4 Atos: Estratégia (2 pts), Suporte (2 pts), Ofensivo (2 pts) e Overall Geral (3 pts). Cada ato é <strong>sorteado</strong>: quanto maior a vantagem do seu esquadrão, maior a chance de vencer o ato, mas zebras acontecem! A barra de probabilidade mostra a chance real de vitória no duelo.</p>
       </div>
@@ -305,25 +311,27 @@
     </div>
   </div>
 
-  <!-- MODAL: CATALOG (51 CHARACTERS) -->
+  <!-- MODAL: CATALOG (80 CHARACTERS + COMBOS) -->
   <div id="catalog-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="max-w-7xl mx-auto bg-surface border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 my-4">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <h2 class="font-display text-lg sm:text-2xl font-bold text-white">Catálogo Oficial • 51 Personagens</h2>
-          <p class="text-xs text-slate-400">Explore os atributos calibrados das 5 obras do Multiverso.</p>
+          <h2 class="font-display text-lg sm:text-2xl font-bold text-white">Catálogo Oficial • 80 Personagens • 21 Combos</h2>
+          <p class="text-xs text-slate-400">Explore os atributos calibrados das 6 obras do Multiverso e os combos entre personagens.</p>
         </div>
         <button onclick="closeCatalogModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">✕ Fechar</button>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-1.5">
-          <button data-era="ALL" onclick="renderCatalog('ALL')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-white">Todos (51)</button>
+          <button data-era="ALL" onclick="renderCatalog('ALL')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-white">Todos (80)</button>
           <button data-era="INFINITY" onclick="renderCatalog('INFINITY')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-bold">🧤 Guerra Infinita</button>
           <button data-era="ENDGAME" onclick="renderCatalog('ENDGAME')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold">⏳ Ultimato</button>
           <button data-era="ULTRON" onclick="renderCatalog('ULTRON')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-red-500/20 text-red-300 border border-red-500/40 text-xs font-bold">🤖 Era de Ultron</button>
           <button data-era="XMEN" onclick="renderCatalog('XMEN')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-blue-500/20 text-yellow-300 border border-yellow-400/40 text-xs font-bold">❌ X-Men '97</button>
           <button data-era="DOOMSDAY" onclick="renderCatalog('DOOMSDAY')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">🎭 Doomsday</button>
+          <button data-era="MULTIVERSO" onclick="renderCatalog('MULTIVERSO')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40 text-xs font-bold">🌀 Saga do Multiverso</button>
+          <button data-era="COMBOS" onclick="renderCatalog('COMBOS')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-400/50 text-xs font-bold">🔗 Combos (21)</button>
         </div>
         <input id="catalog-search" type="text" placeholder="Buscar personagem..." oninput="renderCatalog(currentCatalogEra)"
           class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-purple-400 w-full sm:w-64" />
@@ -360,12 +368,13 @@
 
       <div class="flex flex-col sm:flex-row gap-2">
         <select id="dev-era-filter" onchange="renderDevList()" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-white">
-          <option value="ALL">Todas as Obras (51)</option>
+          <option value="ALL">Todas as Obras (80)</option>
           <option value="INFINITY">Guerra Infinita (2018)</option>
           <option value="ENDGAME">Ultimato (2019)</option>
           <option value="ULTRON">Era de Ultron (2015)</option>
           <option value="XMEN">X-Men '97 / Clássicos</option>
           <option value="DOOMSDAY">Doomsday (2026)</option>
+          <option value="MULTIVERSO">🌀 Saga do Multiverso</option>
         </select>
         <input id="dev-search" type="text" placeholder="Filtrar personagem por nome..." oninput="renderDevList()"
           class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400" />
@@ -447,7 +456,7 @@
     }
 
     // =========================================================================
-    // 2. COMPLETE DATABASE: 5 ERAS & 51 CALIBRATED CHARACTERS
+    // 2. COMPLETE DATABASE: 6 ERAS & 80 CALIBRATED CHARACTERS (+ COMBOS na seção 2b)
     // =========================================================================
     const ERAS = {
       INFINITY: {
@@ -504,6 +513,17 @@
         primaryHex: '#059669',
         accentHex: '#34d399',
         icon: '🎭'
+      },
+      MULTIVERSO: {
+        id: 'MULTIVERSO',
+        name: 'Saga do Multiverso',
+        year: '2021-2026',
+        short: 'Saga do Multiverso',
+        cardClass: 'era-multiverso',
+        badgeBg: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/40',
+        primaryHex: '#c026d3',
+        accentHex: '#e879f9',
+        icon: '🌀'
       }
     };
 
@@ -536,10 +556,14 @@
       { id: 'shuri_iw', baseHero: 'SHURI', baseName: 'Shuri', name: 'Shuri', era: 'INFINITY', ovr: 80, primary: 'SUP', secondary: 'EST', stats: { ofe: 70, est: 85, sup: 88 }, mono: 'SH', emblem: 'tech', colors: ['#4c1d95', '#22d3ee'], wikiTitle: 'Shuri (character)', imgUrl: '', feat: 'Mente mais brilhante de Wakanda; quase extraiu a Joia da Mente sob cerco.' },
       { id: 'warmachine_iw', baseHero: 'WAR_MACHINE', baseName: 'Máquina de Combate', name: 'Máquina de Combate (Mk 4)', era: 'INFINITY', ovr: 80, primary: 'OFE', secondary: 'SUP', stats: { ofe: 83, est: 76, sup: 80 }, mono: 'MC', emblem: 'target', colors: ['#334155', '#f87171'], wikiTitle: 'War Machine', imgUrl: '', feat: 'Bombardeio aéreo decisivo segurando hordas inteiras na barreira de Wakanda.' },
       { id: 'widow_iw', baseHero: 'NATASHA', baseName: 'Viúva Negra', name: 'Viúva Negra (Natasha)', era: 'INFINITY', ovr: 78, primary: 'SUP', secondary: 'EST', stats: { ofe: 75, est: 81, sup: 83 }, mono: 'VN', emblem: 'hourglass', colors: ['#18181b', '#ef4444'], wikiTitle: 'Black Widow (Natasha Romanoff)', imgUrl: '', feat: 'Combate corpo a corpo impecável contra a Ordem Negra e apoio tático em campo.' },
+      { id: 'starlord_iw', baseHero: 'STAR_LORD', baseName: "Senhor das Estrelas", name: "Senhor das Estrelas (Peter Quill)", era: 'INFINITY', ovr: 80, primary: 'EST', secondary: 'OFE', stats: { ofe: 82, est: 78, sup: 81 }, mono: 'SL', emblem: 'target', colors: ['#7c2d12', '#f97316'], wikiTitle: "Star-Lord", imgUrl: '', feat: "Armou a emboscada dos Guardiões em Titã e quase arrancou a Manopla de Thanos." },
+      { id: 'gamora_iw', baseHero: 'GAMORA', baseName: "Gamora", name: "Gamora", era: 'INFINITY', ovr: 81, primary: 'OFE', secondary: 'EST', stats: { ofe: 88, est: 80, sup: 79 }, mono: 'GM', emblem: 'blade', colors: ['#14532d', '#4ade80'], wikiTitle: "Gamora", imgUrl: '', feat: "A guerreira mais letal da galáxia; a única que sabia onde estava a Joia da Alma." },
+      { id: 'drax_iw', baseHero: 'DRAX', baseName: "Drax", name: "Drax, o Destruidor", era: 'INFINITY', ovr: 79, primary: 'OFE', secondary: 'SUP', stats: { ofe: 87, est: 77, sup: 84 }, mono: 'DX', emblem: 'sword', colors: ['#334155', '#f87171'], wikiTitle: "Drax the Destroyer", imgUrl: '', feat: "Força bruta e resistência absurda; encarou Thanos em Titã sem recuar um passo." },
+      { id: 'mantis_iw', baseHero: 'MANTIS', baseName: "Mantis", name: "Mantis", era: 'INFINITY', ovr: 79, primary: 'SUP', secondary: 'EST', stats: { ofe: 67, est: 82, sup: 90 }, mono: 'MT', emblem: 'psi', colors: ['#14532d', '#a3e635'], wikiTitle: "Mantis (Marvel Cinematic Universe)", imgUrl: '', feat: "Empatia capaz de pôr Thanos para dormir no instante decisivo em Titã." },
 
       // --- 2. ULTIMATO (2019) - 10 PERSONAGENS ---
       { id: 'marvel_eg', baseHero: 'CAPTAIN_MARVEL', baseName: 'Capitã Marvel', name: 'Capitã Marvel (Binária)', era: 'ENDGAME', ovr: 95, primary: 'OFE', secondary: 'SUP', stats: { ofe: 97, est: 76, sup: 88 }, mono: 'CM', emblem: 'star', colors: ['#1d4ed8', '#facc15'], wikiTitle: 'Captain Marvel (Carol Danvers)', imgUrl: '', feat: 'Destruiu a nave Santuário II sozinha e segurou o soco direto de Thanos.' },
-      { id: 'wanda_eg', baseHero: 'WANDA', baseName: 'Wanda Maximoff', name: 'Feiticeira Escarlate (Fúria)', era: 'ENDGAME', ovr: 94, primary: 'OFE', secondary: 'SUP', stats: { ofe: 98, est: 74, sup: 85 }, mono: 'FE', emblem: 'chaos', colors: ['#7f1d1d', '#fb7185'], wikiTitle: 'Wanda Maximoff (Marvel Cinematic Universe)', imgUrl: '', feat: 'Quase derrotou Thanos sozinha, obrigando-o a bombardear o próprio exército.' },
+      { id: 'wanda_eg', baseHero: 'WANDA', baseName: 'Wanda Maximoff', name: 'Feiticeira Escarlate (Fúria)', era: 'ENDGAME', ovr: 92, primary: 'OFE', secondary: 'SUP', stats: { ofe: 96, est: 74, sup: 84 }, mono: 'FE', emblem: 'chaos', colors: ['#7f1d1d', '#fb7185'], wikiTitle: 'Wanda Maximoff (Marvel Cinematic Universe)', imgUrl: '', feat: 'Quase derrotou Thanos sozinha, obrigando-o a bombardear o próprio exército.' },
       { id: 'thanos_eg', baseHero: 'THANOS', baseName: 'Thanos', name: 'Thanos (Sem Joias)', era: 'ENDGAME', ovr: 92, primary: 'OFE', secondary: 'EST', stats: { ofe: 94, est: 91, sup: 82 }, mono: 'TH', emblem: 'blade', colors: ['#3b0764', '#f59e0b'], wikiTitle: 'Thanos (Marvel Cinematic Universe)', imgUrl: '', feat: 'Venceu Homem de Ferro Mk 85, Thor e Capitão (Mjolnir) no 3v1 usando tática e força.' },
       { id: 'ironman_eg', baseHero: 'IRONMAN', baseName: 'Homem de Ferro', name: 'Homem de Ferro (Mark 85)', era: 'ENDGAME', ovr: 91, primary: 'EST', secondary: 'OFE', stats: { ofe: 89, est: 95, sup: 88 }, mono: 'IM', emblem: 'arc', colors: ['#991b1b', '#facc15'], wikiTitle: 'Tony Stark (Marvel Cinematic Universe)', imgUrl: '', feat: 'Construiu a Manopla Nano, liderou o assalto no tempo e executou o Estalo final.' },
       { id: 'cap_eg', baseHero: 'STEVE_ROGERS', baseName: 'Capitão América (Steve)', name: 'Capitão América (Mjolnir)', era: 'ENDGAME', ovr: 89, primary: 'EST', secondary: 'OFE', stats: { ofe: 88, est: 93, sup: 86 }, mono: 'CA', emblem: 'hammer', colors: ['#1e3a8a', '#60a5fa'], wikiTitle: 'Steve Rogers (Marvel Cinematic Universe)', imgUrl: '', feat: 'Digno do Mjolnir, combinou escudo + raios contra Thanos e comandou os Vingadores.' },
@@ -579,10 +603,272 @@
       { id: 'sue_dd', baseHero: 'INVISIBLE_WOMAN', baseName: 'Mulher Invisível', name: 'Mulher Invisível (Sue)', era: 'DOOMSDAY', ovr: 89, primary: 'SUP', secondary: 'OFE', stats: { ofe: 86, est: 84, sup: 94 }, mono: 'MI', emblem: 'four', colors: ['#0284c7', '#bae6fd'], wikiTitle: 'Invisible Woman', imgUrl: '', feat: 'Campos de força capazes de conter ameaças cósmicas e proteger toda a equipe.' },
       { id: 'shangchi_dd', baseHero: 'SHANG_CHI', baseName: 'Shang-Chi', name: 'Shang-Chi (Dez Anéis)', era: 'DOOMSDAY', ovr: 86, primary: 'OFE', secondary: 'SUP', stats: { ofe: 89, est: 80, sup: 83 }, mono: 'SC', emblem: 'rings', colors: ['#991b1b', '#fbbf24'], wikiTitle: 'Shang-Chi', imgUrl: '', feat: 'Mestre em artes marciais amplificado pela energia mística dos Dez Anéis.' },
       { id: 'sam_dd', baseHero: 'SAM_WILSON', baseName: 'Capitão América (Sam)', name: 'Capitão América (Sam)', era: 'DOOMSDAY', ovr: 83, primary: 'EST', secondary: 'SUP', stats: { ofe: 79, est: 87, sup: 84 }, mono: 'SW', emblem: 'wings', colors: ['#1e3a8a', '#ef4444'], wikiTitle: 'Sam Wilson (Marvel Cinematic Universe)', imgUrl: '', feat: 'Líder da nova formação dos Vingadores e articulador em campo.' },
-      { id: 'yelena_dd', baseHero: 'YELENA', baseName: 'Yelena Belova', name: 'Yelena Belova', era: 'DOOMSDAY', ovr: 80, primary: 'SUP', secondary: 'EST', stats: { ofe: 78, est: 81, sup: 83 }, mono: 'YB', emblem: 'hourglass', colors: ['#1f2937', '#34d399'], wikiTitle: 'Yelena Belova', imgUrl: '', feat: 'Operações furtivas, reconhecimento e apoio tático dos Novos Vingadores.' }
+      { id: 'yelena_dd', baseHero: 'YELENA', baseName: 'Yelena Belova', name: 'Yelena Belova', era: 'DOOMSDAY', ovr: 80, primary: 'SUP', secondary: 'EST', stats: { ofe: 78, est: 81, sup: 83 }, mono: 'YB', emblem: 'hourglass', colors: ['#1f2937', '#34d399'], wikiTitle: 'Yelena Belova', imgUrl: '', feat: 'Operações furtivas, reconhecimento e apoio tático dos Novos Vingadores.' },
+
+      // --- 6. SAGA DO MULTIVERSO (2021-2026) - 25 PERSONAGENS (tag = filme) ---
+      { id: 'wanda_mom', baseHero: 'WANDA', baseName: "Wanda Maximoff", name: "Feiticeira Escarlate (Darkhold)", era: 'MULTIVERSO', ovr: 94, primary: 'OFE', secondary: 'SUP', stats: { ofe: 97, est: 78, sup: 87 }, mono: 'FE', emblem: 'chaos', colors: ['#4c0519', '#f43f5e'], wikiTitle: "Wanda Maximoff (Marvel Cinematic Universe)", imgUrl: '', tag: 'Multiverso da Loucura', feat: "Auge do poder: dizimou os Illuminati e caçou América Chavez através do multiverso." },
+      { id: 'strange_mom', baseHero: 'STRANGE', baseName: "Doutor Estranho", name: "Doutor Estranho (Darkhold)", era: 'MULTIVERSO', ovr: 89, primary: 'EST', secondary: 'OFE', stats: { ofe: 91, est: 88, sup: 84 }, mono: 'DS', emblem: 'mandala', colors: ['#3b0764', '#f59e0b'], wikiTitle: "Doctor Strange", imgUrl: '', tag: 'Multiverso da Loucura', feat: "Possuiu o próprio cadáver de outro universo com o Darkhold para enfrentar a Feiticeira." },
+      { id: 'chavez_mom', baseHero: 'AMERICA_CHAVEZ', baseName: "América Chavez", name: "América Chavez", era: 'MULTIVERSO', ovr: 84, primary: 'SUP', secondary: 'OFE', stats: { ofe: 82, est: 77, sup: 90 }, mono: 'AC', emblem: 'star', colors: ['#1d4ed8', '#f43f5e'], wikiTitle: "America Chavez", imgUrl: '', tag: 'Multiverso da Loucura', feat: "Abre portais estrelados entre universos e tirou a equipe do Darkhold." },
+      { id: 'deadpool_dw', baseHero: 'DEADPOOL', baseName: "Deadpool", name: "Deadpool", era: 'MULTIVERSO', ovr: 86, primary: 'OFE', secondary: 'SUP', stats: { ofe: 93, est: 78, sup: 82 }, mono: 'DP', emblem: 'blade', colors: ['#7f1d1d', '#18181b'], wikiTitle: "Deadpool", imgUrl: '', tag: 'Deadpool & Wolverine', feat: "Fator de cura quase imortal, katanas e zero respeito pela quarta parede." },
+      { id: 'wolverine_dw', baseHero: 'WOLVERINE', baseName: "Wolverine", name: "Wolverine (Jaqueta Amarela)", era: 'MULTIVERSO', ovr: 88, primary: 'OFE', secondary: 'SUP', stats: { ofe: 93, est: 78, sup: 85 }, mono: 'WV', emblem: 'claw', colors: ['#ca8a04', '#1e3a8a'], wikiTitle: "Wolverine (character)", imgUrl: '', tag: 'Deadpool & Wolverine', feat: "O pior Wolverine de todos, no seu melhor uniforme; garras de adamantium sem freio." },
+      { id: 'torch_ff', baseHero: 'HUMAN_TORCH', baseName: "Tocha Humana", name: "Johnny Storm / Tocha Humana", era: 'MULTIVERSO', ovr: 82, primary: 'OFE', secondary: 'SUP', stats: { ofe: 88, est: 80, sup: 82 }, mono: 'TH', emblem: 'phoenix', colors: ['#c2410c', '#fde047'], wikiTitle: "Human Torch", imgUrl: '', tag: 'Quarteto Fantástico', feat: "Chamas em supernova e voo veloz na linha de frente do Quarteto." },
+      { id: 'thing_ff', baseHero: 'THING', baseName: "Coisa", name: "Ben Grimm / Coisa", era: 'MULTIVERSO', ovr: 82, primary: 'SUP', secondary: 'OFE', stats: { ofe: 86, est: 71, sup: 88 }, mono: 'BG', emblem: 'fist', colors: ['#9a3412', '#fdba74'], wikiTitle: "Thing (comics)", imgUrl: '', tag: 'Quarteto Fantástico', feat: "Pele de rocha que segura qualquer impacto: é hora do pau!" },
+      { id: 'antman_qm', baseHero: 'ANT_MAN', baseName: "Homem-Formiga", name: "Homem-Formiga (Quantumania)", era: 'MULTIVERSO', ovr: 78, primary: 'SUP', secondary: 'EST', stats: { ofe: 73, est: 80, sup: 82 }, mono: 'HF', emblem: 'quantum', colors: ['#991b1b', '#94a3b8'], wikiTitle: "Ant-Man (Scott Lang)", imgUrl: '', tag: 'Quantumania', feat: "Encarou Kang no Reino Quântico e liderou o levante com um exército de formigas." },
+      { id: 'wasp_qm', baseHero: 'WASP', baseName: "Vespa", name: "Vespa", era: 'MULTIVERSO', ovr: 78, primary: 'SUP', secondary: 'OFE', stats: { ofe: 82, est: 77, sup: 80 }, mono: 'VP', emblem: 'wings', colors: ['#a16207', '#fde047'], wikiTitle: "Wasp (Hope van Dyne)", imgUrl: '', tag: 'Quantumania', feat: "Agilidade e rajadas de precisão; pilotou o resgate no Reino Quântico." },
+      { id: 'kang_qm', baseHero: 'KANG', baseName: "Kang", name: "Kang, o Conquistador", era: 'MULTIVERSO', ovr: 91, primary: 'EST', secondary: 'SUP', stats: { ofe: 85, est: 89, sup: 87 }, mono: 'KG', emblem: 'doom', colors: ['#312e81', '#22d3ee'], wikiTitle: "Kang the Conqueror", imgUrl: '', tag: 'Quantumania', feat: "Variante exilada que conquistou impérios inteiros no Reino Quântico." },
+      { id: 'namor_wf', baseHero: 'NAMOR', baseName: "Namor", name: "Namor", era: 'MULTIVERSO', ovr: 88, primary: 'OFE', secondary: 'SUP', stats: { ofe: 90, est: 82, sup: 87 }, mono: 'NM', emblem: 'spear', colors: ['#155e75', '#34d399'], wikiTitle: "Namor", imgUrl: '', tag: 'Wakanda para Sempre', feat: "Rei de Talokan; derrubou Wakanda com um exército submarino invisível." },
+      { id: 'riri_wf', baseHero: 'RIRI', baseName: "Coração de Ferro", name: "Riri Williams / Coração de Ferro", era: 'MULTIVERSO', ovr: 79, primary: 'EST', secondary: 'OFE', stats: { ofe: 78, est: 84, sup: 78 }, mono: 'RW', emblem: 'arc', colors: ['#991b1b', '#fbbf24'], wikiTitle: "Ironheart", imgUrl: '', tag: 'Wakanda para Sempre', feat: "Gênia do MIT que construiu a própria armadura e um detector de vibranium." },
+      { id: 'tobey_sm', baseHero: 'SPIDER_TOBEY', baseName: "Homem-Aranha (Tobey)", name: "Homem-Aranha (Tobey)", era: 'MULTIVERSO', ovr: 84, primary: 'SUP', secondary: 'OFE', stats: { ofe: 83, est: 78, sup: 88 }, mono: 'HA', emblem: 'web', colors: ['#991b1b', '#1d4ed8'], wikiTitle: "Spider-Man (Sam Raimi film series)", imgUrl: '', tag: 'Homem-Aranha 2002-07', feat: "Parou um trem com as próprias teias: com grandes poderes..." },
+      { id: 'andrew_asm', baseHero: 'SPIDER_ANDREW', baseName: "Homem-Aranha (Andrew)", name: "O Espetacular Homem-Aranha (Andrew)", era: 'MULTIVERSO', ovr: 83, primary: 'SUP', secondary: 'EST', stats: { ofe: 80, est: 82, sup: 85 }, mono: 'HA', emblem: 'web', colors: ['#b91c1c', '#2563eb'], wikiTitle: "The Amazing Spider-Man (film series)", imgUrl: '', tag: 'Espetacular 2012-14', feat: "Cientista inventivo com lança-teias caseiro; redenção salvando a MJ no ar." },
+      { id: 'tom_bnd', baseHero: 'SPIDER_MAN', baseName: "Homem-Aranha", name: "Homem-Aranha (Despertar Aranha)", era: 'MULTIVERSO', ovr: 86, primary: 'SUP', secondary: 'OFE', stats: { ofe: 85, est: 82, sup: 86 }, mono: 'HA', emblem: 'web', colors: ['#991b1b', '#1e3a8a'], wikiTitle: "Spider-Man", imgUrl: '', tag: 'Sem Volta p/ Casa → Brand New Day', feat: "Depois de ser esquecido por todos, despertou de vez como o Aranha da vizinhança." },
+      { id: 'goblin_nwh', baseHero: 'GREEN_GOBLIN', baseName: "Duende Verde", name: "Duende Verde", era: 'MULTIVERSO', ovr: 82, primary: 'EST', secondary: 'OFE', stats: { ofe: 87, est: 80, sup: 78 }, mono: 'DV', emblem: 'mask', colors: ['#14532d', '#a855f7'], wikiTitle: "Green Goblin", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Gênio insano de bombas-abóbora e planador; o vilão que mais feriu Peter." },
+      { id: 'ock_nwh', baseHero: 'DOC_OCK', baseName: "Doutor Octopus", name: "Doutor Octopus", era: 'MULTIVERSO', ovr: 84, primary: 'EST', secondary: 'OFE', stats: { ofe: 88, est: 83, sup: 78 }, mono: 'DO', emblem: 'tech', colors: ['#3f3f46', '#f59e0b'], wikiTitle: "Doctor Octopus", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Quatro braços mecânicos guiados por uma das mentes mais brilhantes da ciência." },
+      { id: 'electro_nwh', baseHero: 'ELECTRO', baseName: "Electro", name: "Electro", era: 'MULTIVERSO', ovr: 80, primary: 'OFE', secondary: 'SUP', stats: { ofe: 90, est: 77, sup: 82 }, mono: 'EL', emblem: 'bolt', colors: ['#1e3a8a', '#facc15'], wikiTitle: "Electro (Marvel Comics)", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Descarga elétrica capaz de drenar a energia de uma cidade inteira." },
+      { id: 'sandman_nwh', baseHero: 'SANDMAN', baseName: "Homem-Areia", name: "Homem-Areia", era: 'MULTIVERSO', ovr: 80, primary: 'SUP', secondary: 'OFE', stats: { ofe: 84, est: 73, sup: 84 }, mono: 'HR', emblem: 'bamf', colors: ['#78350f', '#fde68a'], wikiTitle: "Sandman (Marvel Comics)", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Corpo de areia que se refaz de qualquer golpe e vira tempestade de deserto." },
+      { id: 'lizard_nwh', baseHero: 'LIZARD', baseName: "Lagarto", name: "Lagarto", era: 'MULTIVERSO', ovr: 75, primary: 'OFE', secondary: 'SUP', stats: { ofe: 82, est: 79, sup: 82 }, mono: 'LG', emblem: 'claw', colors: ['#166534', '#bef264'], wikiTitle: "Lizard (character)", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Força reptiliana e regeneração; quis transformar Nova York inteira." },
+      { id: 'venom_v', baseHero: 'VENOM', baseName: "Venom", name: "Venom (Eddie Brock)", era: 'MULTIVERSO', ovr: 84, primary: 'OFE', secondary: 'SUP', stats: { ofe: 91, est: 79, sup: 86 }, mono: 'VN', emblem: 'claw', colors: ['#09090b', '#e4e4e7'], wikiTitle: "Venom (character)", imgUrl: '', tag: 'Venom', feat: "Eddie e o simbionte em sintonia total: nós somos Venom." },
+      { id: 'carnage_v2', baseHero: 'CARNAGE', baseName: "Carnificina", name: "Carnificina", era: 'MULTIVERSO', ovr: 84, primary: 'OFE', secondary: 'SUP', stats: { ofe: 94, est: 79, sup: 84 }, mono: 'CF', emblem: 'blade', colors: ['#7f1d1d', '#f87171'], wikiTitle: "Carnage (character)", imgUrl: '', tag: 'Venom: Tempo de Carnificina', feat: "Simbionte vermelho mais violento e instável que o próprio Venom." },
+      { id: 'jean_bnd', baseHero: 'JEAN_GREY', baseName: "Jean Grey", name: "Jean Grey (Brand New Day)", era: 'MULTIVERSO', ovr: 88, primary: 'OFE', secondary: 'SUP', stats: { ofe: 92, est: 80, sup: 90 }, mono: 'JG', emblem: 'phoenix', colors: ['#9a3412', '#22c55e'], wikiTitle: "Jean Grey", imgUrl: '', tag: 'Brand New Day', feat: "Telepatia e telecinese em escala multiversal no novo dia do Aranha." },
+      { id: 'hulk_bnd', baseHero: 'HULK', baseName: "Hulk", name: "Hulk (Brand New Day)", era: 'MULTIVERSO', ovr: 89, primary: 'OFE', secondary: 'SUP', stats: { ofe: 95, est: 74, sup: 89 }, mono: 'HK', emblem: 'fist', colors: ['#14532d', '#4ade80'], wikiTitle: "Hulk", imgUrl: '', tag: 'Brand New Day', feat: "Força máxima de volta às ruas em Brand New Day." },
+      { id: 'symbiote_sm3', baseHero: 'SPIDER_TOBEY', baseName: "Homem-Aranha (Tobey)", name: "Homem-Aranha Simbionte (Tobey)", era: 'MULTIVERSO', ovr: 90, primary: 'OFE', secondary: 'SUP', stats: { ofe: 92, est: 78, sup: 90 }, mono: 'HS', emblem: 'web', colors: ['#09090b', '#94a3b8'], wikiTitle: "Spider-Man 3", imgUrl: '', tag: 'Homem-Aranha 3 (bônus)', feat: "O traje negro amplificou força e agressividade de Peter ao limite." }
     ];
 
     const CHAR_MAP = Object.fromEntries(CHARACTERS.map(c => [c.id, c]));
+
+    // =========================================================================
+    // 2b. COMBOS ENTRE PERSONAGENS (v1.8.0)
+    // Para editar: cada combo tem membros (por herói = baseHero; "only"/"not" restringem versões)
+    // e níveis por quantidade de membros. "cards" = bônus em cada card do combo (OFE, EST, SUP e OVR);
+    // "team" = bônus somado ao total do time. Os combos contam o herói, não a versão.
+    // =========================================================================
+    const COMBO_CAP_CARD = 4;   // teto de bônus por card (somando todos os combos)
+    const COMBO_CAP_TOTAL = 12; // teto de bônus por atributo no total do time
+    const ALL = n => ({ ofe: n, est: n, sup: n, ovr: n });
+
+    const COMBOS = [
+      { id: 'tres_grandes', name: 'Os Três Grandes', icon: '🛡️',
+        members: [{ hero: 'STEVE_ROGERS' }, { hero: 'THOR', not: ['thor_iw'], label: 'Thor (exceto Stormbreaker)' }, { hero: 'IRONMAN' }],
+        levels: [{ n: 2, cards: 1, team: { ofe: 1, ovr: 1 } }, { n: 3, cards: 1, team: { ofe: 2, ovr: 2 } }] },
+      { id: 'trovao_floresta', name: 'Trovão e Floresta', icon: '🌳',
+        members: [{ hero: 'THOR' }, { hero: 'ROCKET_GROOT' }],
+        levels: [{ n: 2, cards: 2, team: { ofe: 1, sup: 1 } }] },
+      { id: 'plano_tita', name: 'Plano de Titã', icon: '🪐',
+        members: [{ hero: 'IRONMAN', only: ['ironman_iw'], label: 'Homem de Ferro (Mk 50)' }, { hero: 'STRANGE', only: ['strange_iw'], label: 'Doutor Estranho (Guerra Infinita)' }, { hero: 'STAR_LORD' }],
+        levels: [{ n: 2, cards: 1, team: { ovr: 2 } }, { n: 3, cards: 2, team: { ofe: 1, sup: 1, ovr: 2 } }] },
+      { id: 'ordem_negra', name: 'Ordem Negra', icon: '🌑',
+        members: [{ hero: 'EBONY_MAW' }, { hero: 'CULL_OBSIDIAN' }, { hero: 'PROXIMA_MIDNIGHT' }, { hero: 'CORVUS_GLAIVE' }],
+        levels: [{ n: 2, cards: 1, team: { ofe: 1, ovr: 1 } }, { n: 3, cards: 2, team: { ofe: 2, ovr: 2 } }, { n: 4, cards: 2, team: { ofe: 3, ovr: 3 } }] },
+      { id: 'falcao_viuva', name: 'Olho de Falcão e Viúva', icon: '🏹',
+        members: [{ hero: 'HAWKEYE' }, { hero: 'NATASHA' }],
+        levels: [{ n: 2, cards: 2, team: { ofe: 2, sup: 2 } }] },
+      { id: 'banner_romanoff', name: 'Banner e Romanoff', icon: '🎵',
+        members: [{ hero: 'HULK' }, { hero: 'NATASHA' }],
+        levels: [{ n: 2, cards: 1, team: { est: 4, sup: 2, ovr: 2 } }] },
+      { id: 'guardioes', name: 'Guardiões da Galáxia', icon: '🚀',
+        members: [{ hero: 'STAR_LORD' }, { hero: 'GAMORA' }, { hero: 'DRAX' }, { hero: 'MANTIS' }, { hero: 'ROCKET_GROOT' }],
+        levels: [{ n: 3, cards: 1, team: ALL(2) }, { n: 4, cards: 1, team: ALL(3) }, { n: 5, cards: 1, team: ALL(4) }] },
+      { id: 'xmen_classicos', name: 'X-Men Clássicos', icon: '❌',
+        members: [{ hero: 'CYCLOPS' }, { hero: 'STORM' }, { hero: 'WOLVERINE' }, { hero: 'NIGHTCRAWLER' }, { hero: 'JEAN_GREY', label: 'Jean Grey' }],
+        levels: [{ n: 3, cards: 1, team: { ofe: 1, sup: 1 } }, { n: 4, cards: 1, team: { ofe: 2, est: 2, sup: 2, ovr: 1 } }] },
+      { id: 'escola_professor', name: 'Escola do Professor', icon: '🎓',
+        members: [{ hero: 'PROFESSOR_X' }, { hero: 'CYCLOPS' }, { hero: 'STORM' }],
+        levels: [{ n: 2, cards: 1, team: { est: 1, sup: 1 } }, { n: 3, cards: 1, team: { est: 2, sup: 2 } }] },
+      { id: 'irmandade', name: 'Irmandade de Mutantes', icon: '🧲',
+        members: [{ hero: 'MAGNETO' }, { hero: 'MYSTIQUE' }],
+        levels: [{ n: 2, cards: 2, team: { ofe: 1, est: 1 } }] },
+      { id: 'tres_pilares', name: 'Os Três Pilares', icon: '🏛️',
+        members: [{ hero: 'JEAN_GREY', label: 'Jean Grey' }, { hero: 'PROFESSOR_X' }, { hero: 'MAGNETO' }],
+        levels: [{ n: 2, cards: 0, team: ALL(1) }, { n: 3, cards: 0, team: ALL(3) }] },
+      { id: 'maximoff', name: 'Irmãos Maximoff', icon: '⚡',
+        members: [{ hero: 'WANDA', only: ['wanda_aou'], label: 'Wanda Maximoff (Novata)' }, { hero: 'QUICKSILVER' }],
+        levels: [{ n: 2, cards: 2, team: { ofe: 2, sup: 3 } }] },
+      { id: 'multiverso_aranha', name: 'Multiverso Aranha', icon: '🕸️',
+        members: [{ hero: 'SPIDER_TOBEY' }, { hero: 'SPIDER_ANDREW' }, { hero: 'SPIDER_MAN', label: 'Homem-Aranha (Tom)' }],
+        levels: [{ n: 2, cards: 1, team: { est: 2, ovr: 2 } }, { n: 3, cards: 1, team: { ofe: 1, est: 4, sup: 1, ovr: 4 } }] },
+      { id: 'sexteto_sinistro', name: 'Sexteto Sinistro', icon: '🦹',
+        members: [{ hero: 'GREEN_GOBLIN' }, { hero: 'DOC_OCK' }, { hero: 'ELECTRO' }, { hero: 'SANDMAN' }, { hero: 'LIZARD' }, { hero: 'VENOM' }, { hero: 'CARNAGE' }],
+        levels: [{ n: 3, cards: 1, team: ALL(2) }, { n: 4, cards: 1, team: ALL(3) }, { n: 5, cards: 1, team: ALL(4) }] },
+      { id: 'feiticeira_visao', name: 'Feiticeira e Visão', icon: '💞',
+        members: [{ hero: 'WANDA', label: 'Wanda (qualquer versão)' }, { hero: 'VISION' }],
+        levels: [{ n: 2, cards: 1, team: { ovr: 2 } }] },
+      { id: 'primeira_familia', name: 'Primeira Família', icon: '4️⃣',
+        members: [{ hero: 'MISTER_FANTASTIC' }, { hero: 'INVISIBLE_WOMAN' }, { hero: 'HUMAN_TORCH' }, { hero: 'THING' }],
+        levels: [{ n: 2, cards: 1, team: ALL(1) }, { n: 3, cards: 1, team: ALL(2) }, { n: 4, cards: 1, team: ALL(3) }] },
+      { id: 'casal_quantico', name: 'Casal Quântico', icon: '🐜',
+        members: [{ hero: 'ANT_MAN' }, { hero: 'WASP' }],
+        levels: [{ n: 2, cards: 2, team: { est: 1, sup: 3 } }] },
+      { id: 'mercenarios', name: 'Mercenários', icon: '⚔️',
+        members: [{ hero: 'DEADPOOL' }, { hero: 'WOLVERINE' }],
+        levels: [{ n: 2, cards: 1, team: { ofe: 4, sup: 2, ovr: 2 } }] },
+      { id: 'dupla_multiverso', name: 'Dupla do Multiverso', icon: '⭐',
+        members: [{ hero: 'AMERICA_CHAVEZ' }, { hero: 'STRANGE' }],
+        levels: [{ n: 2, cards: 2, team: { est: 1, sup: 2 } }] },
+      { id: 'mentes_wakanda', name: 'Mentes de Wakanda', icon: '🐾',
+        members: [{ hero: 'SHURI' }, { hero: 'RIRI' }, { hero: 'BLACK_PANTHER' }],
+        levels: [{ n: 2, cards: 2, team: { est: 2, sup: 1 } }, { n: 3, cards: 2, team: { ofe: 1, est: 2, sup: 2, ovr: 1 } }] },
+      { id: 'irmas_romanoff', name: 'Irmãs Romanoff', icon: '⏳',
+        members: [{ hero: 'NATASHA' }, { hero: 'YELENA' }],
+        levels: [{ n: 2, cards: 2, team: { est: 1, sup: 2 } }] }
+    ];
+
+    function matchComboMember(char, m) {
+      if (!char || char.baseHero !== m.hero) return false;
+      if (m.only && !m.only.includes(char.id)) return false;
+      if (m.not && m.not.includes(char.id)) return false;
+      return true;
+    }
+
+    // Nome amigável de cada membro (para as sugestões)
+    COMBOS.forEach(combo => combo.members.forEach(m => {
+      if (!m.label) { const c = CHARACTERS.find(ch => matchComboMember(ch, m)); m.label = c ? c.baseName : m.hero; }
+    }));
+
+    // Quais vagas do time preenchem cada membro do combo (cada card conta uma vez)
+    function comboProgress(combo, slots) {
+      const hits = [];
+      const missing = [];
+      combo.members.forEach(m => {
+        const idx = slots.findIndex((sl, i) => !hits.includes(i) && sl.charId && matchComboMember(CHAR_MAP[sl.charId], m));
+        if (idx >= 0) hits.push(idx); else missing.push(m);
+      });
+      const level = [...combo.levels].reverse().find(l => hits.length >= l.n) || null;
+      const next = combo.levels.find(l => l.n > hits.length) || null;
+      return { hits, missing, level, next };
+    }
+
+    function getSquadCombos(squad) {
+      const slots = (squad && squad.slots) || [];
+      const res = { active: [], partial: [], cardBonus: slots.map(() => 0), team: { ofe: 0, est: 0, sup: 0, ovr: 0 }, bonus: { ofe: 0, est: 0, sup: 0, ovr: 0 } };
+      COMBOS.forEach(combo => {
+        const pr = comboProgress(combo, slots);
+        if (pr.level) {
+          res.active.push({ combo, ...pr });
+          pr.hits.forEach(i => { res.cardBonus[i] += pr.level.cards || 0; });
+          Object.entries(pr.level.team || {}).forEach(([k, v]) => { res.team[k] += v; });
+        } else if (pr.hits.length > 0) {
+          res.partial.push({ combo, ...pr });
+        }
+      });
+      res.cardBonus = res.cardBonus.map(b => Math.min(COMBO_CAP_CARD, b));
+      const cardSum = res.cardBonus.reduce((a, b) => a + b, 0);
+      ['ofe', 'est', 'sup', 'ovr'].forEach(k => { res.bonus[k] = Math.min(COMBO_CAP_TOTAL, cardSum + res.team[k]); });
+      return res;
+    }
+
+    // Peso no draft: parceiros de um combo que você já começou aparecem 3x mais (9x com 2+ membros)
+    function comboDraftWeight(char, squad) {
+      if (!squad || !squad.slots) return 1;
+      let w = 1;
+      COMBOS.forEach(combo => {
+        const pr = comboProgress(combo, squad.slots);
+        if (pr.hits.length > 0 && pr.missing.some(m => matchComboMember(char, m))) {
+          w = Math.max(w, Math.min(9, Math.pow(3, pr.hits.length)));
+        }
+      });
+      return w;
+    }
+
+    // Sorteio ponderado sem repetição (Efraimidis-Spirakis)
+    function weightedComboSample(pool, squad, k) {
+      return pool
+        .map(c => ({ c, key: Math.pow(Math.random(), 1 / comboDraftWeight(c, squad)) }))
+        .sort((a, b) => b.key - a.key)
+        .slice(0, k)
+        .map(x => x.c);
+    }
+
+    // Quanto o card soma em combos se entrar no time (usado pela IA)
+    function comboGainScore(squad, char, bonusBefore) {
+      const test = { ...squad, slots: [...squad.slots, { role: char.primary, charId: char.id }] };
+      const after = getSquadCombos(test).bonus;
+      const b = bonusBefore || getSquadCombos(squad).bonus;
+      return ((after.ofe - b.ofe) + (after.est - b.est) + (after.sup - b.sup) + (after.ovr - b.ovr)) / 2;
+    }
+
+    function describeComboLevel(l) {
+      const parts = [];
+      if (l.cards) parts.push(`cards +${l.cards}`);
+      const t = l.team || {};
+      const vals = ['ofe', 'est', 'sup', 'ovr'].map(k => t[k] || 0);
+      if (vals.every(v => v > 0 && v === vals[0])) parts.push(`time +${vals[0]} em tudo`);
+      else {
+        const tp = ['ofe', 'est', 'sup', 'ovr'].filter(k => t[k]).map(k => `${k.toUpperCase()} +${t[k]}`);
+        if (tp.length) parts.push(`time ${tp.join(', ')}`);
+      }
+      return parts.join(' · ');
+    }
+
+    // Chips de combo no card do draft/catálogo
+    function renderCardComboChips(char) {
+      const combos = COMBOS.filter(cb => cb.members.some(m => matchComboMember(char, m)));
+      if (!combos.length) return '';
+      const squad = state.screen === 'DRAFT' ? state.squads[state.activeDraftPlayer] : null;
+      const chips = combos.map(cb => {
+        if (!squad) return { html: `<span class="px-1.5 py-0.5 rounded-md bg-fuchsia-500/15 border border-fuchsia-500/30 text-[9px] font-bold text-fuchsia-200">${cb.icon} ${cb.name}</span>`, hot: 0 };
+        const before = comboProgress(cb, squad.slots);
+        if (!before.missing.some(m => matchComboMember(char, m))) return null;
+        const after = comboProgress(cb, [...squad.slots, { role: char.primary, charId: char.id }]);
+        const total = cb.members.length;
+        if (after.level && after.level !== before.level) {
+          return { html: `<span class="px-1.5 py-0.5 rounded-md bg-amber-400/25 border border-amber-300/70 text-[9px] font-extrabold text-amber-100 animate-pulse">✨ ${before.level ? 'Sobe' : 'Ativa'} ${cb.icon} ${cb.name} (${after.hits.length}/${total})</span>`, hot: 2 };
+        }
+        return { html: `<span class="px-1.5 py-0.5 rounded-md bg-fuchsia-500/15 border border-fuchsia-500/30 text-[9px] font-bold text-fuchsia-200">${cb.icon} ${cb.name} (${after.hits.length}/${total})</span>`, hot: before.hits.length ? 1 : 0 };
+      }).filter(Boolean).sort((a, b) => b.hot - a.hot);
+      if (!chips.length) return '';
+      const shown = chips.slice(0, 2).map(c => c.html).join('');
+      const more = chips.length > 2 ? `<span class="text-[9px] font-bold text-slate-400">+${chips.length - 2}</span>` : '';
+      return `<div class="flex flex-wrap items-center gap-1">${shown}${more}</div>`;
+    }
+
+    // Painel de combos ativos + sugestões (draft e pré-duelo)
+    function renderComboPanel(squad, opts = {}) {
+      const info = getSquadCombos(squad);
+      const b = info.bonus;
+      const capped = ['ofe', 'est', 'sup', 'ovr'].some(k => b[k] >= COMBO_CAP_TOTAL);
+      const active = info.active.map(a => `
+        <div class="rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/40 px-3 py-2">
+          <div class="text-xs font-extrabold text-fuchsia-200">${a.combo.icon} ${a.combo.name} <span class="text-fuchsia-300/80">(${a.hits.length}/${a.combo.members.length})</span></div>
+          <div class="text-[10px] text-slate-300">${describeComboLevel(a.level)}${a.next && opts.suggestions ? ` • próximo nível com ${a.next.n}: falta ${a.missing.map(m => m.label).join(', ')}` : ''}</div>
+        </div>`).join('');
+      const sugg = opts.suggestions ? [...info.partial]
+        .sort((x, y) => (x.next.n - x.hits.length) - (y.next.n - y.hits.length))
+        .slice(0, 4)
+        .map(p => `
+        <div class="rounded-xl bg-slate-950/70 border border-slate-700 px-3 py-2">
+          <div class="text-xs font-bold text-slate-200">${p.combo.icon} ${p.combo.name} <span class="text-slate-400">(${p.hits.length}/${p.combo.members.length})</span></div>
+          <div class="text-[10px] text-slate-400">Com ${p.next.n}: ${describeComboLevel(p.next)} • ${p.next.n - p.hits.length < p.missing.length ? `falta${p.next.n - p.hits.length > 1 ? 'm' : ''} ${p.next.n - p.hits.length} de` : 'falta'}: ${p.missing.map(m => m.label).join(', ')}</div>
+        </div>`).join('') : '';
+      if (!active && !sugg) {
+        return opts.suggestions ? `<p class="text-[11px] text-slate-500">🔗 Nenhum combo em andamento. Personagens que lutaram juntos ativam bônus — veja em Catálogo → Combos.</p>` : '';
+      }
+      return `
+        <div class="space-y-2">
+          ${active ? `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wide text-fuchsia-300">🔗 Combos ativos</span>
+              <span class="text-[10px] font-bold text-slate-300">Bônus no time: OFE +${b.ofe} · EST +${b.est} · SUP +${b.sup} · OVR +${b.ovr}${capped ? ' (teto +12)' : ''}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${active}</div>` : ''}
+          ${sugg ? `
+            <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-400 pt-1">💡 Sugestões de combo</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${sugg}</div>` : ''}
+        </div>`;
+    }
+
+    // Aba "Combos" do catálogo
+    function renderComboCatalog(query = '') {
+      const q = query.toLowerCase();
+      return COMBOS.filter(cb => !q || cb.name.toLowerCase().includes(q) || cb.members.some(m => m.label.toLowerCase().includes(q)))
+        .map(cb => `
+          <div class="rounded-2xl bg-slate-950 border border-fuchsia-500/30 p-4 space-y-2">
+            <div class="font-display font-bold text-sm text-white">${cb.icon} ${cb.name}</div>
+            <div class="text-[11px] text-slate-300">${cb.members.map(m => m.label).join(' + ')}</div>
+            <ul class="space-y-1">
+              ${cb.levels.map(l => `<li class="text-[10px] text-fuchsia-200"><strong>${l.n === cb.members.length ? 'Completo' : `${l.n} de ${cb.members.length}`}:</strong> ${describeComboLevel(l)}</li>`).join('')}
+            </ul>
+          </div>`).join('') || '<p class="text-xs text-slate-400">Nenhum combo encontrado.</p>';
+    }
+
 
     // =========================================================================
     // 3. STATE & IMAGE STORAGE
@@ -895,7 +1181,13 @@
           ovr += eff.ovr;
         }
       });
-      return { count, ofe, est, sup, ovr };
+      // Bônus de combos (já com o teto de +4 por card e +12 por atributo)
+      const combos = getSquadCombos(squad);
+      ofe += combos.bonus.ofe;
+      est += combos.bonus.est;
+      sup += combos.bonus.sup;
+      ovr += combos.bonus.ovr;
+      return { count, ofe, est, sup, ovr, combos };
     }
 
     function encodeSquadCode(squad) {
@@ -940,15 +1232,19 @@
 
       for (let r = 0; r < 7; r++) {
         const eraId = eraKeys[Math.floor(Math.random() * eraKeys.length)];
-        const pool = CHARACTERS.filter(c => c.era === eraId && !usedIds.has(c.id));
-        const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+        const usedHeroes = getDraftedBaseHeroesSet(squad);
+        const isFree = c => !usedIds.has(c.id) && !usedHeroes.has(c.baseHero || c.id);
+        let pool = CHARACTERS.filter(c => c.era === eraId && isFree(c));
+        if (pool.length < 3) pool = CHARACTERS.filter(isFree);
+        const shuffled = weightedComboSample(pool, squad, 3);
+        const bonusBefore = getSquadCombos(squad).bonus;
         const openIndices = squad.slots.map((s, idx) => (!s.charId ? idx : -1)).filter(idx => idx !== -1);
 
         let bestPair = { char: shuffled[0], slotIdx: openIndices[0], score: -1 };
         shuffled.forEach(ch => {
           openIndices.forEach(idx => {
             const eff = computeSlotEffectiveStats(ch, squad.slots[idx].role);
-            let score = eff.ovr + (eff.mult * 25);
+            let score = eff.ovr + (eff.mult * 25) + comboGainScore(squad, ch, bonusBefore);
             if (difficulty === 'CASUAL') score += Math.random() * 35;
             else if (difficulty === 'CLASSIC') score += Math.random() * 14;
             else score += Math.random() * 4; // OMEGA
@@ -1018,7 +1314,7 @@
           <!-- Top Header -->
           <div class="relative z-10 flex items-start justify-between gap-2">
             <span class="px-2.5 py-1 rounded-xl border text-[10px] font-bold backdrop-blur-md ${era.badgeBg}">
-              ${era.icon} ${era.short}
+              ${era.icon} ${char.tag || era.short}
             </span>
             <div class="px-2.5 py-1 rounded-xl bg-slate-950/85 border border-amber-400/50 text-center shadow-lg">
               <div class="text-[9px] font-bold text-amber-300 uppercase leading-none">OVR</div>
@@ -1053,6 +1349,7 @@
               </div>
             </div>
 
+            ${renderCardComboChips(char)}
             <p class="text-[10px] text-slate-300 line-clamp-2 leading-snug">${char.feat}</p>
 
             <div class="pt-0.5">
@@ -1065,7 +1362,7 @@
       `;
     }
 
-    function renderSquareSquadCard(slot, idx, interactive = false, selectedChar = null) {
+    function renderSquareSquadCard(slot, idx, interactive = false, selectedChar = null, comboBonus = 0) {
       const roleMeta = ROLE_META[slot.role];
       const char = slot.charId ? CHAR_MAP[slot.charId] : null;
       const isTargetReady = interactive && !char && !!selectedChar;
@@ -1094,7 +1391,8 @@
         `;
       }
 
-      const eff = computeSlotEffectiveStats(char, slot.role);
+      const eff = { ...computeSlotEffectiveStats(char, slot.role) };
+      if (comboBonus) { eff.ofe += comboBonus; eff.est += comboBonus; eff.sup += comboBonus; eff.ovr += comboBonus; }
       const era = ERAS[char.era];
       const imgUrl = getEffectiveCharImage(char);
 
@@ -1113,14 +1411,14 @@
             <span class="px-2 py-0.5 rounded-lg border text-[10px] font-extrabold backdrop-blur-md ${roleMeta.bg} ${roleMeta.color}">
               ${roleMeta.short}
             </span>
-            <span class="px-2 py-0.5 rounded-lg bg-slate-950/85 border border-amber-400/50 font-display font-black text-xs text-amber-300">
-              ${eff.ovr}
+            <span class="px-2 py-0.5 rounded-lg bg-slate-950/85 border ${comboBonus ? 'border-fuchsia-400/70' : 'border-amber-400/50'} font-display font-black text-xs text-amber-300" ${comboBonus ? `title="Inclui +${comboBonus} de combo"` : ''}>
+              ${eff.ovr}${comboBonus ? `<span class="text-[9px] text-fuchsia-300"> 🔗+${comboBonus}</span>` : ''}
             </span>
           </div>
 
           <!-- Bottom Identity Overlay -->
           <div class="absolute bottom-2 left-2 right-2 space-y-1">
-            <div class="text-[9px] font-bold text-slate-300 truncate">${era.icon} ${era.short}</div>
+            <div class="text-[9px] font-bold text-slate-300 truncate">${era.icon} ${char.tag || era.short}</div>
             <div class="font-hero font-bold text-sm text-white leading-tight truncate">${char.name}</div>
             <div class="flex items-center justify-between gap-1">
               <span class="px-1.5 py-0.5 rounded border text-[9px] font-bold ${eff.fitBadgeClass}">${eff.fitLabel}</span>
@@ -1162,7 +1460,7 @@
           <section class="relative rounded-3xl border border-slate-800 bg-gradient-to-br from-surface via-slate-900 to-void p-6 sm:p-10 overflow-hidden shadow-2xl">
             <div class="max-w-3xl space-y-4 relative z-10">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/40 text-purple-300 text-xs font-bold">
-                <span>⚡</span> Draft Tático • 51 Personagens • 5 Obras
+                <span>⚡</span> Draft Tático • 80 Personagens • 6 Obras
               </div>
               <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
                 7 a 0: <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-amber-300 to-emerald-400">Arena Multiverso</span>
@@ -1451,7 +1749,8 @@
       let eligibleInEra = CHARACTERS.filter(c => c.era === eraId && !getCardLockReason(c));
       let fallbackInEra = CHARACTERS.filter(c => c.era === eraId && !!getCardLockReason(c));
 
-      let picked = [...eligibleInEra].sort(() => Math.random() - 0.5).slice(0, 3);
+      // Parceiros de combo de quem você já escalou aparecem 3x mais (até 9x)
+      let picked = weightedComboSample(eligibleInEra, state.squads[state.activeDraftPlayer], 3);
       if (picked.length < 3) {
         const extraEligible = CHARACTERS.filter(c => c.era !== eraId && !getCardLockReason(c))
           .sort(() => Math.random() - 0.5)
@@ -1698,8 +1997,9 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-              ${activeSquad.slots.map((slot, idx) => renderSquareSquadCard(slot, idx, true, selectedChar)).join('')}
+              ${activeSquad.slots.map((slot, idx) => renderSquareSquadCard(slot, idx, true, selectedChar, totals.combos.cardBonus[idx])).join('')}
             </div>
+            ${renderComboPanel(activeSquad, { suggestions: true })}
           </div>
         </div>
       `;
@@ -1708,7 +2008,7 @@
     // =========================================================================
     // 9. PRE-BATTLE SCREEN (WIN % BAR, FAVORITISM LOG & READY BUTTONS)
     // =========================================================================
-    const toLogRows = sq => ((sq && sq.slots) || []).filter(sl => sl.charId && CHAR_MAP[sl.charId]).map(sl => { const ch = CHAR_MAP[sl.charId]; const e = computeSlotEffectiveStats(ch, sl.role); return { name: ch.name, feat: ch.feat, ofe: e.ofe, est: e.est, sup: e.sup, ovr: e.ovr, mult: e.mult }; });
+    const toLogRows = sq => { const cb = getSquadCombos(sq).cardBonus; return ((sq && sq.slots) || []).map((sl, i) => ({ sl, b: cb[i] || 0 })).filter(({ sl }) => sl.charId && CHAR_MAP[sl.charId]).map(({ sl, b }) => { const ch = CHAR_MAP[sl.charId]; const e = computeSlotEffectiveStats(ch, sl.role); return { name: ch.name, feat: ch.feat, ofe: e.ofe + b, est: e.est + b, sup: e.sup + b, ovr: e.ovr + b, mult: e.mult }; }); };
     // =========================================================================
     // DUELO POR PROBABILIDADE (v1.5.0)
     // Cada ato é sorteado com chance baseada na diferença entre os esquadrões.
@@ -1720,7 +2020,7 @@
       { key: 'ofe', title: 'Ato III • Impacto Ofensivo (OFE)', pts: 2 },
       { key: 'ovr', title: 'Ato IV • Clímax Overall Geral (OVR)', pts: 3 }
     ];
-    // Quanto menor a escala, mais o favorito domina. Valores calibrados com times sorteados dos 51 cards.
+    // Quanto menor a escala, mais o favorito domina. Valores calibrados com times sorteados dos 51 cards (revalidados com 80 cards e combos na v1.8.0).
     const ACT_SCALE = { est: 20, sup: 20, ofe: 20, ovr: 17 };
     // "Zebra" só quando o vencedor do ato tinha menos de 25% de chance (não basta ter menos pontos: com times parecidos isso é cara ou coroa)
     const ZEBRA_LIMIT = 0.25;
@@ -1947,8 +2247,9 @@
                 </div>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                ${s1.slots.map((sl, i) => renderSquareSquadCard(sl, i, false)).join('')}
+                ${s1.slots.map((sl, i) => renderSquareSquadCard(sl, i, false, null, getSquadCombos(s1).cardBonus[i])).join('')}
               </div>
+              ${renderComboPanel(s1, { suggestions: false })}
             </div>
 
             <!-- Squad 2 -->
@@ -1965,8 +2266,9 @@
                 </div>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                ${s2.slots.map((sl, i) => renderSquareSquadCard(sl, i, false)).join('')}
+                ${s2.slots.map((sl, i) => renderSquareSquadCard(sl, i, false, null, getSquadCombos(s2).cardBonus[i])).join('')}
               </div>
+              ${renderComboPanel(s2, { suggestions: false })}
             </div>
           </div>
         </div>
@@ -2175,7 +2477,7 @@
                     </div>
                   </div>
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    ${s1.slots.map((sl, i) => renderSquareSquadCard(sl, i, false)).join('')}
+                    ${s1.slots.map((sl, i) => renderSquareSquadCard(sl, i, false, null, getSquadCombos(s1).cardBonus[i])).join('')}
                   </div>
                 </div>
 
@@ -2195,7 +2497,7 @@
                     </div>
                   </div>
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    ${s2.slots.map((sl, i) => renderSquareSquadCard(sl, i, false)).join('')}
+                    ${s2.slots.map((sl, i) => renderSquareSquadCard(sl, i, false, null, getSquadCombos(s2).cardBonus[i])).join('')}
                   </div>
                 </div>
               </div>
@@ -2911,9 +3213,13 @@
       if (!grid) return;
       const query = (document.getElementById('catalog-search')?.value || '').toLowerCase().trim();
 
+      if (eraFilter === 'COMBOS') {
+        grid.innerHTML = renderComboCatalog(query);
+        return;
+      }
       const list = CHARACTERS.filter(c => {
         const matchEra = eraFilter === 'ALL' || c.era === eraFilter;
-        const matchText = !query || c.name.toLowerCase().includes(query) || c.feat.toLowerCase().includes(query);
+        const matchText = !query || c.name.toLowerCase().includes(query) || c.feat.toLowerCase().includes(query) || (c.tag || '').toLowerCase().includes(query);
         return matchEra && matchText;
       });
 
@@ -3023,7 +3329,7 @@
     function exportDevJSON() {
       const map = {};
       CHARACTERS.forEach(c => { map[c.id] = getEffectiveCharImage(c); });
-      copyTextValue(JSON.stringify(map, null, 2), 'JSON de todas as 51 imagens copiado!');
+      copyTextValue(JSON.stringify(map, null, 2), 'JSON de todas as ${CHARACTERS.length} imagens copiado!');
     }
 
     function toggleImportJSONBox() {
@@ -3068,7 +3374,7 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('Arquivo index.html baixado com todas as 51 fotos!', 'success');
+        showToast('Arquivo index.html baixado com todas as fotos!', 'success');
       } catch (e) {
         showToast('Erro ao gerar o download do arquivo HTML.', 'error');
       }
@@ -3094,7 +3400,7 @@
       if (window.ArenaTorneio) window.ArenaTorneio.afterRender();
     }
 
-    if (window.ArenaTorneio) window.ArenaTorneio.init({ state, render, showToast, localSessionId, CHAR_MAP, ERAS, getSquadTotals, computeSlotEffectiveStats, getCardLockReason, dealDraftOptionsForEra, spinEraRoulette, assignSelectedCardToSlot, simulateFullBattleActs, analyzeMatchup, renderSquareSquadCard, simulateTournamentMatch, isRoomHost, syncRoom: syncTournamentRoomToCloud, launchDrafts: launchSimultaneousTournamentDrafts });
+    if (window.ArenaTorneio) window.ArenaTorneio.init({ state, render, showToast, localSessionId, CHAR_MAP, ERAS, getSquadTotals, getSquadCombos, computeSlotEffectiveStats, getCardLockReason, dealDraftOptionsForEra, spinEraRoulette, assignSelectedCardToSlot, simulateFullBattleActs, analyzeMatchup, renderSquareSquadCard, simulateTournamentMatch, isRoomHost, syncRoom: syncTournamentRoomToCloud, launchDrafts: launchSimultaneousTournamentDrafts });
 
     Object.assign(window, {
       goHome,
