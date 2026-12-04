@@ -99,8 +99,8 @@
           ${sprite}
         </g>
         <path d="M10 22V10H22M178 10H190V22M190 238V250H178M22 250H10V238" fill="none" stroke="${c2}" stroke-opacity="0.6" stroke-width="2"/>
-        <text x="100" y="212" text-anchor="middle" fill="${c2}" fill-opacity="0.9" font-family="Orbitron, sans-serif" font-weight="900" font-size="20" letter-spacing="4">${char.mono || '7A0'}</text>
-        <text x="100" y="232" text-anchor="middle" fill="#f8fafc" fill-opacity="0.5" font-family="Orbitron, sans-serif" font-weight="700" font-size="10" letter-spacing="2">${role} ${char.primary || ''}</text>
+        <text x="100" y="212" text-anchor="middle" fill="${c2}" fill-opacity="0.9" font-family="'Exo 2', sans-serif" font-weight="900" font-size="20" letter-spacing="4">${char.mono || '7A0'}</text>
+        <text x="100" y="232" text-anchor="middle" fill="#f8fafc" fill-opacity="0.5" font-family="'Exo 2', sans-serif" font-weight="700" font-size="10" letter-spacing="2">${role} ${char.primary || ''}</text>
       </svg>`;
   }
 
