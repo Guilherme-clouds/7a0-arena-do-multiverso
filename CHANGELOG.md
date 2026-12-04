@@ -2,6 +2,23 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.10.0] - 2026-12-04
+
+### Adicionado
+- **⚡ Personagens híbridos.** 17 cards rendem 100% na posição primária e na secundária (em vez de 90% na secundária). A maioria tem OVR 88 ou menos, para não perderem valor: Vampira, Gambit, Tempestade, Rocket & Groot, Pantera Negra (T'Challa), Shuri (Pantera Negra), Senhor das Estrelas, Viúva Negra (Guerra Infinita e Ultron), Homem-Aranha (Andrew e Despertar Aranha), Jean Grey (Brand New Day), Namor, Duende Verde, Doutor Octopus, Nebulosa e Surfista Prateada. Selo ⚡ HÍBRIDO no card, encaixe "100% Híbrido" na vaga e filtro ⚡ Híbridos no Catálogo.
+- **Nebulosa** no Ultimato (OVR 82, OFE/EST, híbrida). São 94 personagens.
+- **7 combos novos (30 no total):** Novos Vingadores (Capitão Steve, Viúva Negra, Visão, Wanda, Sam Wilson e Máquina de Combate, com níveis de 3 a 6 membros), Filhas de Thanos (Nebulosa + Gamora), Rhodey e Tony (Máquina de Combate + Homem de Ferro), Na Sua Esquerda (Capitão América Steve + Sam Wilson, Falcão ou Capitão), Simbiontes (Venom + Carnificina, OFE +6), Mente e Máquina (Visão + Ultron, EST +6) e Tony e Pepper (Homem de Ferro + Resgate).
+
+### Alterado
+- **Copa do Multiverso com rodadas automáticas e em sincronia.** Não há mais botão para iniciar confronto: depois de 6 s vendo o chaveamento, a rodada inteira começa de uma vez. Cada jogador vai direto para o próprio confronto ao vivo (quem já foi eliminado assiste a um confronto com jogador humano e pode trocar). Quando a rodada termina, todos veem os resultados dos outros confrontos, e a próxima rodada começa sozinha 12 s depois. Confrontos só de bots acontecem junto com a rodada, sem resultado selado.
+- **Batalhas da Copa mais lentas e com velocidade ajustável:** no lobby, o dono da sala escolhe entre ▶️ Normal (6 s de análise antes do 1º ato e 4,5 s entre os atos; antes eram 3 s e 2,5 s) e 🐢 Lenta (9 s e 7 s).
+- **Fontes mais legíveis:** Exo 2 nos títulos e números (no lugar da Orbitron) e Barlow Semi Condensed nos nomes dos personagens (no lugar da Rajdhani), com números de largura fixa.
+- Viúva Negra (Guerra Infinita): OVR 80 (77/83/85). Viúva Negra (Ultron): OVR 80 (77/82/85).
+- Surfista Prateada: OVR 93 (96/87/94), híbrida OFE/SUP.
+
+### Observação
+- Na Copa online, todos na sala precisam estar na v1.10.0 (recarregar a página). O `firestore.rules` não mudou.
+
 ## [1.9.0] - 2026-12-02
 
 ### Adicionado

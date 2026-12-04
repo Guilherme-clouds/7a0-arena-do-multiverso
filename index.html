@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Exo+2:wght@600;700;800;900&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -15,8 +15,8 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Orbitron', 'sans-serif'],
-            hero: ['Rajdhani', 'sans-serif'],
+            display: ['"Exo 2"', 'Inter', 'sans-serif'],
+            hero: ['"Barlow Semi Condensed"', 'Inter', 'sans-serif'],
           },
           colors: {
             void: '#090b12',
@@ -28,6 +28,9 @@
     }
   </script>
   <style>
+    /* v1.10.0: fontes mais legíveis (Exo 2 nos títulos e números, Barlow nos nomes) e números com largura fixa */
+    .font-display, .font-hero { font-variant-numeric: tabular-nums; }
+    .font-hero { letter-spacing: 0.01em; }
     body {
       background-color: #090b12;
       background-image:
@@ -302,7 +305,7 @@
         <p><strong class="text-white">1. Formação Tática (7 Vagas):</strong> Escolha entre <code>3-2-2</code>, <code>2-3-2</code> ou <code>2-2-3</code> para definir quantas vagas você terá de <span class="text-rose-300 font-bold">Ofensivo (OFE)</span>, <span class="text-sky-300 font-bold">Estratégico (EST)</span> e <span class="text-emerald-300 font-bold">Suporte (SUP)</span>.</p>
         <p><strong class="text-white">2. Roleta do Multiverso (7 Rodadas):</strong> Em cada rodada, clique em <em>Sortear Filme / Série</em> para girar a roleta por 1,5s e revelar uma das 6 sagas junto com 3 personagens. Você possui <strong>2 rerolls</strong> por draft.</p>
         <p><strong class="text-white">🔗 Combos:</strong> Personagens que lutaram juntos ativam bônus (ex.: Deadpool + Wolverine, Guardiões da Galáxia, Sexteto Sinistro). Os combos contam o herói, não a versão. O bônus vai para os cards do combo e/ou para o total do time, com teto de <strong>+4 por card</strong> e <strong>+12 por atributo</strong>. Quando você já tem um membro, os parceiros aparecem com mais frequência no draft. Veja todos no Catálogo → 🔗 Combos.</p>
-        <p><strong class="text-white">3. Encaixe de Posição:</strong> Escalar na posição primária rende <strong>100%</strong> dos atributos; na secundária rende <strong>90%</strong>; e fora de posição rende <strong>70%</strong>.</p>
+        <p><strong class="text-white">3. Encaixe de Posição:</strong> Escalar na posição primária rende <strong>100%</strong> dos atributos; na secundária rende <strong>90%</strong>; e fora de posição rende <strong>70%</strong>. Personagens <span class="text-fuchsia-300 font-bold">⚡ Híbridos</span> rendem <strong>100%</strong> nas duas posições (primária e secundária).</p>
         <p><strong class="text-white">4. Pré-Duelo & Batalha em 4 Atos:</strong> Antes de duelar, veja a barra de probabilidade, o log de favoritismo e clique em <strong>Pronto</strong>. A batalha ocorre em 4 Atos: Estratégia (2 pts), Suporte (2 pts), Ofensivo (2 pts) e Overall Geral (3 pts). Cada ato é <strong>sorteado</strong>: quanto maior a vantagem do seu esquadrão, maior a chance de vencer o ato, mas zebras acontecem! A barra de probabilidade mostra a chance real de vitória no duelo.</p>
       </div>
       <div class="flex justify-end pt-2 border-t border-slate-800">
@@ -331,6 +334,7 @@
           <button data-era="XMEN" onclick="renderCatalog('XMEN')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-blue-500/20 text-yellow-300 border border-yellow-400/40 text-xs font-bold">❌ X-Men '97</button>
           <button data-era="DOOMSDAY" onclick="renderCatalog('DOOMSDAY')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">🎭 Doomsday</button>
           <button data-era="MULTIVERSO" onclick="renderCatalog('MULTIVERSO')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40 text-xs font-bold">🌀 Saga do Multiverso</button>
+          <button data-era="HYBRID" onclick="renderCatalog('HYBRID')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/50 text-xs font-bold">⚡ Híbridos</button>
           <button data-era="COMBOS" onclick="renderCatalog('COMBOS')" class="cat-filter-btn px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-400/50 text-xs font-bold">🔗 Combos (<span class="js-n-combos">21</span>)</button>
         </div>
         <input id="catalog-search" type="text" placeholder="Buscar personagem..." oninput="renderCatalog(currentCatalogEra)"
@@ -547,7 +551,7 @@
       { id: 'wanda_iw', baseHero: 'WANDA', baseName: 'Wanda Maximoff', name: 'Wanda Maximoff', era: 'INFINITY', ovr: 90, primary: 'OFE', secondary: 'SUP', stats: { ofe: 95, est: 75, sup: 86 }, mono: 'WM', emblem: 'chaos', colors: ['#881337', '#f43f5e'], wikiTitle: 'Scarlet Witch', imgUrl: '', feat: 'Destruiu uma Joia do Infinito enquanto segurava Thanos com 5 Joias.' },
       { id: 'ironman_iw', baseHero: 'IRONMAN', baseName: 'Homem de Ferro', name: 'Homem de Ferro (Mk 50)', era: 'INFINITY', ovr: 89, primary: 'EST', secondary: 'OFE', stats: { ofe: 88, est: 92, sup: 84 }, mono: 'IM', emblem: 'arc', colors: ['#991b1b', '#fbbf24'], wikiTitle: 'Iron Man', imgUrl: '', feat: 'Liderou a emboscada em Titã e tirou sangue de Thanos no mano a mano.' },
       { id: 'ebony_iw', baseHero: 'EBONY_MAW', baseName: 'Fauce de Ébano', name: 'Fauce de Ébano', era: 'INFINITY', ovr: 84, primary: 'SUP', secondary: 'EST', stats: { ofe: 82, est: 84, sup: 89 }, mono: 'FE', emblem: 'psi', colors: ['#312e81', '#a78bfa'], wikiTitle: 'Ebony Maw', imgUrl: '', feat: 'Neutralizou Doutor Estranho e Homem-Aranha com telecinese cirúrgica.' },
-      { id: 'panther_iw', baseHero: 'BLACK_PANTHER', baseName: 'Pantera Negra', name: "Pantera Negra (T'Challa)", era: 'INFINITY', ovr: 84, primary: 'EST', secondary: 'OFE', stats: { ofe: 84, est: 87, sup: 81 }, mono: 'BP', emblem: 'claw', colors: ['#1e1b4b', '#c084fc'], wikiTitle: 'Black Panther (character)', imgUrl: '', feat: 'Comandou a defesa de Wakanda e liderou a carga frontal contra os Outriders.' },
+      { id: 'panther_iw', baseHero: 'BLACK_PANTHER', baseName: 'Pantera Negra', name: "Pantera Negra (T'Challa)", era: 'INFINITY', ovr: 84, primary: 'EST', secondary: 'OFE', hybrid: true, stats: { ofe: 84, est: 87, sup: 81 }, mono: 'BP', emblem: 'claw', colors: ['#1e1b4b', '#c084fc'], wikiTitle: 'Black Panther (character)', imgUrl: '', feat: 'Comandou a defesa de Wakanda e liderou a carga frontal contra os Outriders.' },
       { id: 'cull_iw', baseHero: 'CULL_OBSIDIAN', baseName: 'Cull Obsidian', name: 'Cull Obsidian', era: 'INFINITY', ovr: 83, primary: 'OFE', secondary: 'SUP', stats: { ofe: 88, est: 68, sup: 76 }, mono: 'CO', emblem: 'hammer', colors: ['#3f3f46', '#f97316'], wikiTitle: 'Cull Obsidian', imgUrl: '', feat: 'Tanque da Ordem Negra; pressionou a Hulkbuster e o Homem de Ferro Mk 50.' },
       { id: 'cap_iw', baseHero: 'STEVE_ROGERS', baseName: 'Capitão América (Steve)', name: 'Capitão América (Nômade)', era: 'INFINITY', ovr: 82, primary: 'EST', secondary: 'SUP', stats: { ofe: 79, est: 88, sup: 82 }, mono: 'CA', emblem: 'shield', colors: ['#1e3a8a', '#cbd5e1'], wikiTitle: 'Captain America', imgUrl: '', feat: 'Liderança tática em Wakanda e resistência frontal contra a Ordem Negra.' },
       { id: 'corvus_iw', baseHero: 'CORVUS_GLAIVE', baseName: 'Corvus Glaive', name: 'Corvus Glaive', era: 'INFINITY', ovr: 82, primary: 'OFE', secondary: 'EST', stats: { ofe: 85, est: 81, sup: 75 }, mono: 'CG', emblem: 'glaive', colors: ['#14532d', '#a3e635'], wikiTitle: 'Corvus Glaive', imgUrl: '', feat: 'Infiltrou-se em Wakanda, feriu o Visão e duelou de igual para igual com o Capitão.' },
@@ -555,13 +559,13 @@
       { id: 'proxima_iw', baseHero: 'PROXIMA_MIDNIGHT', baseName: 'Próxima Meia-Noite', name: 'Próxima Meia-Noite', era: 'INFINITY', ovr: 80, primary: 'OFE', secondary: 'EST', stats: { ofe: 83, est: 79, sup: 74 }, mono: 'PM', emblem: 'spear', colors: ['#1e293b', '#38bdf8'], wikiTitle: 'Proxima Midnight', imgUrl: '', feat: 'Combatente de elite da Ordem Negra; segurou Wanda, Viúva Negra e Okoye juntas.' },
       { id: 'shuri_iw', baseHero: 'SHURI', baseName: 'Shuri', name: 'Shuri', era: 'INFINITY', ovr: 80, primary: 'SUP', secondary: 'EST', stats: { ofe: 70, est: 85, sup: 88 }, mono: 'SH', emblem: 'tech', colors: ['#4c1d95', '#22d3ee'], wikiTitle: 'Shuri (character)', imgUrl: '', feat: 'Mente mais brilhante de Wakanda; quase extraiu a Joia da Mente sob cerco.' },
       { id: 'warmachine_iw', baseHero: 'WAR_MACHINE', baseName: 'Máquina de Combate', name: 'Máquina de Combate (Mk 4)', era: 'INFINITY', ovr: 80, primary: 'OFE', secondary: 'SUP', stats: { ofe: 83, est: 76, sup: 80 }, mono: 'MC', emblem: 'target', colors: ['#334155', '#f87171'], wikiTitle: 'War Machine', imgUrl: '', feat: 'Bombardeio aéreo decisivo segurando hordas inteiras na barreira de Wakanda.' },
-      { id: 'widow_iw', baseHero: 'NATASHA', baseName: 'Viúva Negra', name: 'Viúva Negra (Natasha)', era: 'INFINITY', ovr: 78, primary: 'SUP', secondary: 'EST', stats: { ofe: 75, est: 81, sup: 83 }, mono: 'VN', emblem: 'hourglass', colors: ['#18181b', '#ef4444'], wikiTitle: 'Black Widow (Natasha Romanoff)', imgUrl: '', feat: 'Combate corpo a corpo impecável contra a Ordem Negra e apoio tático em campo.' },
-      { id: 'starlord_iw', baseHero: 'STAR_LORD', baseName: "Senhor das Estrelas", name: "Senhor das Estrelas (Peter Quill)", era: 'INFINITY', ovr: 80, primary: 'EST', secondary: 'OFE', stats: { ofe: 82, est: 78, sup: 81 }, mono: 'SL', emblem: 'target', colors: ['#7c2d12', '#f97316'], wikiTitle: "Star-Lord", imgUrl: '', feat: "Armou a emboscada dos Guardiões em Titã e quase arrancou a Manopla de Thanos." },
+      { id: 'widow_iw', baseHero: 'NATASHA', baseName: 'Viúva Negra', name: 'Viúva Negra (Natasha)', era: 'INFINITY', ovr: 80, primary: 'SUP', secondary: 'EST', hybrid: true, stats: { ofe: 77, est: 83, sup: 85 }, mono: 'VN', emblem: 'hourglass', colors: ['#18181b', '#ef4444'], wikiTitle: 'Black Widow (Natasha Romanoff)', imgUrl: '', feat: 'Combate corpo a corpo impecável contra a Ordem Negra e apoio tático em campo.' },
+      { id: 'starlord_iw', baseHero: 'STAR_LORD', baseName: "Senhor das Estrelas", name: "Senhor das Estrelas (Peter Quill)", era: 'INFINITY', ovr: 80, primary: 'EST', secondary: 'OFE', hybrid: true, stats: { ofe: 82, est: 78, sup: 81 }, mono: 'SL', emblem: 'target', colors: ['#7c2d12', '#f97316'], wikiTitle: "Star-Lord", imgUrl: '', feat: "Armou a emboscada dos Guardiões em Titã e quase arrancou a Manopla de Thanos." },
       { id: 'gamora_iw', baseHero: 'GAMORA', baseName: "Gamora", name: "Gamora", era: 'INFINITY', ovr: 81, primary: 'OFE', secondary: 'EST', stats: { ofe: 88, est: 80, sup: 79 }, mono: 'GM', emblem: 'blade', colors: ['#14532d', '#4ade80'], wikiTitle: "Gamora", imgUrl: '', feat: "A guerreira mais letal da galáxia; a única que sabia onde estava a Joia da Alma." },
       { id: 'drax_iw', baseHero: 'DRAX', baseName: "Drax", name: "Drax, o Destruidor", era: 'INFINITY', ovr: 79, primary: 'OFE', secondary: 'SUP', stats: { ofe: 87, est: 77, sup: 84 }, mono: 'DX', emblem: 'sword', colors: ['#334155', '#f87171'], wikiTitle: "Drax the Destroyer", imgUrl: '', feat: "Força bruta e resistência absurda; encarou Thanos em Titã sem recuar um passo." },
       { id: 'mantis_iw', baseHero: 'MANTIS', baseName: "Mantis", name: "Mantis", era: 'INFINITY', ovr: 79, primary: 'SUP', secondary: 'EST', stats: { ofe: 67, est: 82, sup: 90 }, mono: 'MT', emblem: 'psi', colors: ['#14532d', '#a3e635'], wikiTitle: "Mantis (Marvel Cinematic Universe)", imgUrl: '', feat: "Empatia capaz de pôr Thanos para dormir no instante decisivo em Titã." },
 
-      // --- 2. ULTIMATO (2019) - 10 PERSONAGENS ---
+      // --- 2. ULTIMATO (2019) - 11 PERSONAGENS ---
       { id: 'marvel_eg', baseHero: 'CAPTAIN_MARVEL', baseName: 'Capitã Marvel', name: 'Capitã Marvel (Binária)', era: 'ENDGAME', ovr: 95, primary: 'OFE', secondary: 'SUP', stats: { ofe: 97, est: 76, sup: 88 }, mono: 'CM', emblem: 'star', colors: ['#1d4ed8', '#facc15'], wikiTitle: 'Captain Marvel (Carol Danvers)', imgUrl: '', feat: 'Destruiu a nave Santuário II sozinha e segurou o soco direto de Thanos.' },
       { id: 'wanda_eg', baseHero: 'WANDA', baseName: 'Wanda Maximoff', name: 'Feiticeira Escarlate (Fúria)', era: 'ENDGAME', ovr: 92, primary: 'OFE', secondary: 'SUP', stats: { ofe: 96, est: 74, sup: 84 }, mono: 'FE', emblem: 'chaos', colors: ['#7f1d1d', '#fb7185'], wikiTitle: 'Wanda Maximoff (Marvel Cinematic Universe)', imgUrl: '', feat: 'Quase derrotou Thanos sozinha, obrigando-o a bombardear o próprio exército.' },
       { id: 'thanos_eg', baseHero: 'THANOS', baseName: 'Thanos', name: 'Thanos (Sem Joias)', era: 'ENDGAME', ovr: 92, primary: 'OFE', secondary: 'EST', stats: { ofe: 94, est: 91, sup: 82 }, mono: 'TH', emblem: 'blade', colors: ['#3b0764', '#f59e0b'], wikiTitle: 'Thanos (Marvel Cinematic Universe)', imgUrl: '', feat: 'Venceu Homem de Ferro Mk 85, Thor e Capitão (Mjolnir) no 3v1 usando tática e força.' },
@@ -571,7 +575,8 @@
       { id: 'valkyrie_eg', baseHero: 'VALKYRIE', baseName: 'Valquíria', name: 'Valquíria (Pégaso)', era: 'ENDGAME', ovr: 83, primary: 'OFE', secondary: 'SUP', stats: { ofe: 86, est: 80, sup: 82 }, mono: 'VQ', emblem: 'sword', colors: ['#1e293b', '#e2e8f0'], wikiTitle: 'Valkyrie (Marvel Cinematic Universe)', imgUrl: '', feat: 'Liderou a cavalaria aérea de Nova Asgard e derrubou Leviatãs Chitauri.' },
       { id: 'antman_eg', baseHero: 'ANT_MAN', baseName: 'Homem-Formiga', name: 'Homem-Formiga (Gigante)', era: 'ENDGAME', ovr: 82, primary: 'SUP', secondary: 'OFE', stats: { ofe: 83, est: 77, sup: 86 }, mono: 'HF', emblem: 'quantum', colors: ['#991b1b', '#94a3b8'], wikiTitle: 'Ant-Man (Scott Lang)', imgUrl: '', feat: 'Salvou os heróis dos escombros, esmagou Leviatãs e viabilizou a viagem quântica.' },
       { id: 'warmachine_eg', baseHero: 'WAR_MACHINE', baseName: 'Máquina de Combate', name: 'Máquina de Combate (Patriot)', era: 'ENDGAME', ovr: 82, primary: 'OFE', secondary: 'SUP', stats: { ofe: 85, est: 78, sup: 81 }, mono: 'IP', emblem: 'target', colors: ['#1e3a8a', '#ef4444'], wikiTitle: 'James Rhodes (Marvel Cinematic Universe)', imgUrl: '', feat: 'Artilharia pesada de saturação na batalha final pelo universo.' },
-      { id: 'rocketgroot_eg', baseHero: 'ROCKET_GROOT', baseName: 'Rocket & Groot', name: 'Rocket & Groot (Dupla)', era: 'ENDGAME', ovr: 80, primary: 'EST', secondary: 'SUP', stats: { ofe: 77, est: 84, sup: 83 }, mono: 'RG', emblem: 'tech', colors: ['#78350f', '#4ade80'], wikiTitle: 'Rocket Raccoon', imgUrl: '', feat: 'Rocket engenheiro tático do túnel quântico + Groot segurando a linha de frente.' },
+      { id: 'rocketgroot_eg', baseHero: 'ROCKET_GROOT', baseName: 'Rocket & Groot', name: 'Rocket & Groot (Dupla)', era: 'ENDGAME', ovr: 80, primary: 'EST', secondary: 'SUP', hybrid: true, stats: { ofe: 77, est: 84, sup: 83 }, mono: 'RG', emblem: 'tech', colors: ['#78350f', '#4ade80'], wikiTitle: 'Rocket Raccoon', imgUrl: '', feat: 'Rocket engenheiro tático do túnel quântico + Groot segurando a linha de frente.' },
+      { id: 'nebula_eg', baseHero: 'NEBULA', baseName: 'Nebulosa', name: 'Nebulosa', era: 'ENDGAME', ovr: 82, primary: 'OFE', secondary: 'EST', hybrid: true, stats: { ofe: 85, est: 84, sup: 76 }, mono: 'NB', emblem: 'tech', colors: ['#1e3a8a', '#a78bfa'], wikiTitle: 'Nebula (Marvel Cinematic Universe)', imgUrl: '', feat: 'Ciborgue forjada por Thanos; viajou no tempo com Rocket e enfrentou a si mesma para salvar o universo.' },
 
       // --- 3. ERA DE ULTRON (2015) - 13 PERSONAGENS ---
       { id: 'vision_aou', baseHero: 'VISION', baseName: 'Visão', name: 'Visão (Joia da Mente)', era: 'ULTRON', ovr: 91, primary: 'EST', secondary: 'SUP', stats: { ofe: 89, est: 93, sup: 92 }, mono: 'VS', emblem: 'mind', colors: ['#881337', '#facc15'], wikiTitle: 'Vision (Marvel Cinematic Universe)', imgUrl: '', feat: 'Digno do Mjolnir, queimou Ultron da internet e salvou Wanda no núcleo de Sokovia.' },
@@ -583,7 +588,7 @@
       { id: 'cap_aou', baseHero: 'STEVE_ROGERS', baseName: 'Capitão América (Steve)', name: 'Capitão América (Ultron)', era: 'ULTRON', ovr: 82, primary: 'EST', secondary: 'SUP', stats: { ofe: 78, est: 88, sup: 82 }, mono: 'CA', emblem: 'shield', colors: ['#1e3a8a', '#ef4444'], wikiTitle: 'Captain America', imgUrl: '', feat: 'Liderança de campo e coordenação do resgate civil na cidade flutuante.' },
       { id: 'quicksilver_aou', baseHero: 'QUICKSILVER', baseName: 'Mercúrio', name: 'Mercúrio (Pietro)', era: 'ULTRON', ovr: 80, primary: 'SUP', secondary: 'OFE', stats: { ofe: 79, est: 74, sup: 85 }, mono: 'PM', emblem: 'bolt', colors: ['#0c4a6e', '#38bdf8'], wikiTitle: 'Quicksilver (Marvel Comics)', imgUrl: '', feat: 'Evacuação em supervelocidade de Sokovia e ataques relâmpago nos drones.' },
       { id: 'hawkeye_aou', baseHero: 'HAWKEYE', baseName: 'Gavião Arqueiro', name: 'Gavião Arqueiro (Clint)', era: 'ULTRON', ovr: 79, primary: 'EST', secondary: 'SUP', stats: { ofe: 76, est: 83, sup: 82 }, mono: 'GA', emblem: 'arrow', colors: ['#31102f', '#c084fc'], wikiTitle: 'Hawkeye (Clint Barton)', imgUrl: '', feat: 'Manteve o moral da equipe, resistiu ao controle mental e orientou Wanda.' },
-      { id: 'widow_aou', baseHero: 'NATASHA', baseName: 'Viúva Negra', name: 'Viúva Negra (Ultron)', era: 'ULTRON', ovr: 78, primary: 'SUP', secondary: 'EST', stats: { ofe: 75, est: 80, sup: 83 }, mono: 'VN', emblem: 'hourglass', colors: ['#18181b', '#f87171'], wikiTitle: 'Natasha Romanoff (Marvel Cinematic Universe)', imgUrl: '', feat: 'Acalmou o Hulk com a canção de ninar, rastreou o cetro e pilotou o Quinjet.' },
+      { id: 'widow_aou', baseHero: 'NATASHA', baseName: 'Viúva Negra', name: 'Viúva Negra (Ultron)', era: 'ULTRON', ovr: 80, primary: 'SUP', secondary: 'EST', hybrid: true, stats: { ofe: 77, est: 82, sup: 85 }, mono: 'VN', emblem: 'hourglass', colors: ['#18181b', '#f87171'], wikiTitle: 'Natasha Romanoff (Marvel Cinematic Universe)', imgUrl: '', feat: 'Acalmou o Hulk com a canção de ninar, rastreou o cetro e pilotou o Quinjet.' },
       { id: 'fury_aou', baseHero: 'NICK_FURY', baseName: 'Nick Fury', name: 'Nick Fury (Helicarrier)', era: 'ULTRON', ovr: 80, primary: 'EST', secondary: 'SUP', stats: { ofe: 72, est: 88, sup: 84 }, mono: 'NF', emblem: 'target', colors: ['#18181b', '#64748b'], wikiTitle: 'Nick Fury', imgUrl: '', feat: 'Trouxe o Helicarrier de volta no momento exato para evacuar Sokovia.' },
       { id: 'falcon_aou', baseHero: 'SAM_WILSON', baseName: 'Falcão (Sam Wilson)', name: 'Falcão (Sam Wilson)', era: 'ULTRON', ovr: 79, primary: 'SUP', secondary: 'EST', stats: { ofe: 77, est: 80, sup: 83 }, mono: 'FL', emblem: 'wings', colors: ['#7f1d1d', '#94a3b8'], wikiTitle: 'Sam Wilson (Marvel Cinematic Universe)', imgUrl: '', feat: 'Asas táticas e reconhecimento aéreo; entrou para a nova formação dos Vingadores.' },
       { id: 'warmachine_aou', baseHero: 'WAR_MACHINE', baseName: 'Máquina de Combate', name: 'Máquina de Combate (Mk II)', era: 'ULTRON', ovr: 79, primary: 'OFE', secondary: 'SUP', stats: { ofe: 82, est: 75, sup: 79 }, mono: 'MC', emblem: 'target', colors: ['#334155', '#94a3b8'], wikiTitle: 'War Machine', imgUrl: '', feat: 'Chegou com artilharia pesada na batalha final de Sokovia contra os drones de Ultron.' },
@@ -592,13 +597,13 @@
       { id: 'phoenix_xm', baseHero: 'JEAN_GREY', baseName: 'Fênix Negra', name: 'Fênix Negra (Jean Grey)', era: 'XMEN', ovr: 97, primary: 'OFE', secondary: 'SUP', stats: { ofe: 99, est: 74, sup: 90 }, mono: 'FN', emblem: 'phoenix', colors: ['#9a3412', '#facc15'], wikiTitle: 'Jean Grey', imgUrl: '', feat: 'Poder cósmico destrutivo quase incontrolável, baixa disciplina tática.' },
       { id: 'magneto_xm', baseHero: 'MAGNETO', baseName: 'Magneto', name: 'Magneto', era: 'XMEN', ovr: 92, primary: 'OFE', secondary: 'EST', stats: { ofe: 94, est: 90, sup: 85 }, mono: 'MG', emblem: 'magnet', colors: ['#7f1d1d', '#c084fc'], wikiTitle: 'Magneto (Marvel Comics)', imgUrl: '', feat: 'Manipulação eletromagnética massiva e mente estrategista de líder.' },
       { id: 'xavier_xm', baseHero: 'PROFESSOR_X', baseName: 'Professor Xavier', name: 'Professor Xavier', era: 'XMEN', ovr: 91, primary: 'EST', secondary: 'SUP', stats: { ofe: 65, est: 97, sup: 94 }, mono: 'PX', emblem: 'psi', colors: ['#1e3a8a', '#facc15'], wikiTitle: 'Professor X', imgUrl: '', feat: 'Maior mente telepática e tática; vulnerável fisicamente no ataque direto.' },
-      { id: 'storm_xm', baseHero: 'STORM', baseName: 'Tempestade', name: 'Tempestade', era: 'XMEN', ovr: 87, primary: 'SUP', secondary: 'OFE', stats: { ofe: 88, est: 80, sup: 90 }, mono: 'TP', emblem: 'bolt', colors: ['#1e293b', '#e2e8f0'], wikiTitle: 'Storm (Marvel Comics)', imgUrl: '', feat: 'Controle climático de área, cobertura aérea e dano elemental.' },
+      { id: 'storm_xm', baseHero: 'STORM', baseName: 'Tempestade', name: 'Tempestade', era: 'XMEN', ovr: 87, primary: 'SUP', secondary: 'OFE', hybrid: true, stats: { ofe: 88, est: 80, sup: 90 }, mono: 'TP', emblem: 'bolt', colors: ['#1e293b', '#e2e8f0'], wikiTitle: 'Storm (Marvel Comics)', imgUrl: '', feat: 'Controle climático de área, cobertura aérea e dano elemental.' },
       { id: 'wolverine_xm', baseHero: 'WOLVERINE', baseName: 'Wolverine', name: 'Wolverine', era: 'XMEN', ovr: 85, primary: 'OFE', secondary: 'SUP', stats: { ofe: 89, est: 74, sup: 80 }, mono: 'WV', emblem: 'claw', colors: ['#1e3a8a', '#facc15'], wikiTitle: 'Wolverine (character)', imgUrl: '', feat: 'Linha de frente imortal com adamantium; pouco perfil de comandante.' },
       { id: 'cyclops_xm', baseHero: 'CYCLOPS', baseName: 'Ciclope', name: 'Ciclope', era: 'XMEN', ovr: 84, primary: 'EST', secondary: 'OFE', stats: { ofe: 84, est: 89, sup: 78 }, mono: 'CC', emblem: 'visor', colors: ['#1d4ed8', '#ef4444'], wikiTitle: 'Cyclops (Marvel Comics)', imgUrl: '', feat: 'Líder de campo nato dos X-Men e rajadas ópticas de precisão.' },
       { id: 'mystique_xm', baseHero: 'MYSTIQUE', baseName: 'Mística', name: 'Mística', era: 'XMEN', ovr: 80, primary: 'EST', secondary: 'SUP', stats: { ofe: 75, est: 85, sup: 82 }, mono: 'MS', emblem: 'mask', colors: ['#1e40af', '#facc15'], wikiTitle: 'Mystique (character)', imgUrl: '', feat: 'Infiltração, espionagem e sabotagem de operações inimigas.' },
       { id: 'nightcrawler_xm', baseHero: 'NIGHTCRAWLER', baseName: 'Noturno', name: 'Noturno', era: 'XMEN', ovr: 79, primary: 'SUP', secondary: 'EST', stats: { ofe: 74, est: 77, sup: 85 }, mono: 'NT', emblem: 'bamf', colors: ['#312e81', '#f43f5e'], wikiTitle: 'Nightcrawler (character)', imgUrl: '', feat: 'Teletransporte tático para resgate e reposicionamento instantâneo.' },
-      { id: 'rogue_xm', baseHero: 'ROGUE', baseName: 'Vampira', name: 'Vampira (Rogue)', era: 'XMEN', ovr: 86, primary: 'OFE', secondary: 'SUP', stats: { ofe: 89, est: 78, sup: 85 }, mono: 'VP', emblem: 'fist', colors: ['#14532d', '#facc15'], wikiTitle: 'Rogue (Marvel Comics)', imgUrl: '', feat: 'Absorve poderes ao toque; voo e superforça herdados da Miss Marvel.' },
-      { id: 'gambit_xm', baseHero: 'GAMBIT', baseName: 'Gambit', name: 'Gambit', era: 'XMEN', ovr: 83, primary: 'OFE', secondary: 'EST', stats: { ofe: 86, est: 84, sup: 77 }, mono: 'GB', emblem: 'star', colors: ['#4a044e', '#f472b6'], wikiTitle: 'Gambit (Marvel Comics)', imgUrl: '', feat: 'Cartas com carga cinética e um bastão; ladino de Nova Orleans que sempre tem uma jogada guardada.' },
+      { id: 'rogue_xm', baseHero: 'ROGUE', baseName: 'Vampira', name: 'Vampira (Rogue)', era: 'XMEN', ovr: 86, primary: 'OFE', secondary: 'SUP', hybrid: true, stats: { ofe: 89, est: 78, sup: 85 }, mono: 'VP', emblem: 'fist', colors: ['#14532d', '#facc15'], wikiTitle: 'Rogue (Marvel Comics)', imgUrl: '', feat: 'Absorve poderes ao toque; voo e superforça herdados da Miss Marvel.' },
+      { id: 'gambit_xm', baseHero: 'GAMBIT', baseName: 'Gambit', name: 'Gambit', era: 'XMEN', ovr: 83, primary: 'OFE', secondary: 'EST', hybrid: true, stats: { ofe: 86, est: 84, sup: 77 }, mono: 'GB', emblem: 'star', colors: ['#4a044e', '#f472b6'], wikiTitle: 'Gambit (Marvel Comics)', imgUrl: '', feat: 'Cartas com carga cinética e um bastão; ladino de Nova Orleans que sempre tem uma jogada guardada.' },
       { id: 'beast_xm', baseHero: 'BEAST', baseName: 'Fera', name: 'Fera (Hank McCoy)', era: 'XMEN', ovr: 82, primary: 'EST', secondary: 'SUP', stats: { ofe: 79, est: 87, sup: 83 }, mono: 'FR', emblem: 'tech', colors: ['#1e3a8a', '#60a5fa'], wikiTitle: 'Beast (Marvel Comics)', imgUrl: '', feat: 'Gênio científico dos X-Men com força e agilidade felinas.' },
       { id: 'colossus_xm', baseHero: 'COLOSSUS', baseName: 'Colossus', name: 'Colossus', era: 'XMEN', ovr: 83, primary: 'SUP', secondary: 'OFE', stats: { ofe: 84, est: 72, sup: 88 }, mono: 'CL', emblem: 'shield', colors: ['#475569', '#ef4444'], wikiTitle: 'Colossus (comics)', imgUrl: '', feat: 'Pele de aço orgânico: o tanque que segura a linha de frente dos X-Men.' },
 
@@ -613,7 +618,7 @@
       { id: 'yelena_dd', baseHero: 'YELENA', baseName: 'Yelena Belova', name: 'Yelena Belova', era: 'DOOMSDAY', ovr: 80, primary: 'SUP', secondary: 'EST', stats: { ofe: 78, est: 81, sup: 83 }, mono: 'YB', emblem: 'hourglass', colors: ['#1f2937', '#34d399'], wikiTitle: 'Yelena Belova', imgUrl: '', feat: 'Operações furtivas, reconhecimento e apoio tático dos Novos Vingadores.' },
       { id: 'torch_ff', baseHero: 'HUMAN_TORCH', baseName: "Tocha Humana", name: "Johnny Storm / Tocha Humana", era: 'DOOMSDAY', ovr: 82, primary: 'OFE', secondary: 'SUP', stats: { ofe: 88, est: 80, sup: 82 }, mono: 'TH', emblem: 'phoenix', colors: ['#c2410c', '#fde047'], wikiTitle: "Human Torch", imgUrl: '', feat: "Chamas em supernova e voo veloz na linha de frente do Quarteto." },
       { id: 'thing_ff', baseHero: 'THING', baseName: "Coisa", name: "Ben Grimm / Coisa", era: 'DOOMSDAY', ovr: 82, primary: 'SUP', secondary: 'OFE', stats: { ofe: 86, est: 71, sup: 88 }, mono: 'BG', emblem: 'fist', colors: ['#9a3412', '#fdba74'], wikiTitle: "Thing (comics)", imgUrl: '', feat: "Pele de rocha que segura qualquer impacto: é hora do pau!" },
-      { id: 'shuri_dd', baseHero: 'SHURI', baseName: 'Shuri', name: 'Shuri (Pantera Negra)', era: 'DOOMSDAY', ovr: 88, primary: 'EST', secondary: 'OFE', stats: { ofe: 87, est: 91, sup: 86 }, mono: 'SP', emblem: 'claw', colors: ['#1e1b4b', '#c084fc'], wikiTitle: 'Shuri (Marvel Cinematic Universe)', imgUrl: '', feat: 'Herdou o manto do irmão com a erva sintética e lidera Wakanda como a nova Pantera Negra.' },
+      { id: 'shuri_dd', baseHero: 'SHURI', baseName: 'Shuri', name: 'Shuri (Pantera Negra)', era: 'DOOMSDAY', ovr: 88, primary: 'EST', secondary: 'OFE', hybrid: true, stats: { ofe: 87, est: 91, sup: 86 }, mono: 'SP', emblem: 'claw', colors: ['#1e1b4b', '#c084fc'], wikiTitle: 'Shuri (Marvel Cinematic Universe)', imgUrl: '', feat: 'Herdou o manto do irmão com a erva sintética e lidera Wakanda como a nova Pantera Negra.' },
       // Thunderbolts*
       { id: 'bucky_dd', baseHero: 'BUCKY', baseName: 'Soldado Invernal', name: 'Soldado Invernal (Bucky)', era: 'DOOMSDAY', ovr: 84, primary: 'OFE', secondary: 'EST', stats: { ofe: 88, est: 83, sup: 79 }, mono: 'SI', emblem: 'fist', colors: ['#1f2937', '#94a3b8'], wikiTitle: 'Bucky Barnes', imgUrl: '', feat: 'Braço de vibranium e décadas de experiência; agora o elo dos Thunderbolts com o governo.' },
       { id: 'usagent_dd', baseHero: 'US_AGENT', baseName: 'Agente Americano', name: 'Agente Americano (John Walker)', era: 'DOOMSDAY', ovr: 81, primary: 'OFE', secondary: 'SUP', stats: { ofe: 85, est: 76, sup: 80 }, mono: 'AA', emblem: 'shield', colors: ['#1e3a8a', '#dc2626'], wikiTitle: 'John Walker (Marvel Cinematic Universe)', imgUrl: '', feat: 'Soro do supersoldado e escudo na mão; força bruta sem limites morais.' },
@@ -629,22 +634,22 @@
       { id: 'antman_qm', baseHero: 'ANT_MAN', baseName: "Homem-Formiga", name: "Homem-Formiga (Quantumania)", era: 'MULTIVERSO', ovr: 78, primary: 'SUP', secondary: 'EST', stats: { ofe: 73, est: 80, sup: 82 }, mono: 'HF', emblem: 'quantum', colors: ['#991b1b', '#94a3b8'], wikiTitle: "Ant-Man (Scott Lang)", imgUrl: '', tag: 'Quantumania', feat: "Encarou Kang no Reino Quântico e liderou o levante com um exército de formigas." },
       { id: 'wasp_qm', baseHero: 'WASP', baseName: "Vespa", name: "Vespa", era: 'MULTIVERSO', ovr: 78, primary: 'SUP', secondary: 'OFE', stats: { ofe: 82, est: 77, sup: 80 }, mono: 'VP', emblem: 'wings', colors: ['#a16207', '#fde047'], wikiTitle: "Wasp (Hope van Dyne)", imgUrl: '', tag: 'Quantumania', feat: "Agilidade e rajadas de precisão; pilotou o resgate no Reino Quântico." },
       { id: 'kang_qm', baseHero: 'KANG', baseName: "Kang", name: "Kang, o Conquistador", era: 'MULTIVERSO', ovr: 91, primary: 'EST', secondary: 'SUP', stats: { ofe: 85, est: 89, sup: 87 }, mono: 'KG', emblem: 'doom', colors: ['#312e81', '#22d3ee'], wikiTitle: "Kang the Conqueror", imgUrl: '', tag: 'Quantumania', feat: "Variante exilada que conquistou impérios inteiros no Reino Quântico." },
-      { id: 'namor_wf', baseHero: 'NAMOR', baseName: "Namor", name: "Namor", era: 'MULTIVERSO', ovr: 88, primary: 'OFE', secondary: 'SUP', stats: { ofe: 90, est: 82, sup: 87 }, mono: 'NM', emblem: 'spear', colors: ['#155e75', '#34d399'], wikiTitle: "Namor", imgUrl: '', tag: 'Wakanda para Sempre', feat: "Rei de Talokan; derrubou Wakanda com um exército submarino invisível." },
+      { id: 'namor_wf', baseHero: 'NAMOR', baseName: "Namor", name: "Namor", era: 'MULTIVERSO', ovr: 88, primary: 'OFE', secondary: 'SUP', hybrid: true, stats: { ofe: 90, est: 82, sup: 87 }, mono: 'NM', emblem: 'spear', colors: ['#155e75', '#34d399'], wikiTitle: "Namor", imgUrl: '', tag: 'Wakanda para Sempre', feat: "Rei de Talokan; derrubou Wakanda com um exército submarino invisível." },
       { id: 'riri_wf', baseHero: 'RIRI', baseName: "Coração de Ferro", name: "Riri Williams / Coração de Ferro", era: 'MULTIVERSO', ovr: 79, primary: 'EST', secondary: 'OFE', stats: { ofe: 78, est: 84, sup: 78 }, mono: 'RW', emblem: 'arc', colors: ['#991b1b', '#fbbf24'], wikiTitle: "Ironheart", imgUrl: '', tag: 'Wakanda para Sempre', feat: "Gênia do MIT que construiu a própria armadura e um detector de vibranium." },
       { id: 'tobey_sm', baseHero: 'SPIDER_TOBEY', baseName: "Homem-Aranha (Tobey)", name: "Homem-Aranha (Tobey)", era: 'MULTIVERSO', ovr: 85, primary: 'SUP', secondary: 'OFE', stats: { ofe: 84, est: 79, sup: 89 }, mono: 'HA', emblem: 'web', colors: ['#991b1b', '#1d4ed8'], wikiTitle: "Spider-Man (Sam Raimi film series)", imgUrl: '', tag: 'Homem-Aranha 2002-07', feat: "Parou um trem com as próprias teias: com grandes poderes..." },
-      { id: 'andrew_asm', baseHero: 'SPIDER_ANDREW', baseName: "Homem-Aranha (Andrew)", name: "O Espetacular Homem-Aranha (Andrew)", era: 'MULTIVERSO', ovr: 85, primary: 'EST', secondary: 'SUP', stats: { ofe: 81, est: 87, sup: 85 }, mono: 'HA', emblem: 'web', colors: ['#b91c1c', '#2563eb'], wikiTitle: "The Amazing Spider-Man (film series)", imgUrl: '', tag: 'Espetacular 2012-14', feat: "Cientista inventivo com lança-teias caseiro; redenção salvando a MJ no ar." },
-      { id: 'tom_bnd', baseHero: 'SPIDER_MAN', baseName: "Homem-Aranha", name: "Homem-Aranha (Despertar Aranha)", era: 'MULTIVERSO', ovr: 87, primary: 'OFE', secondary: 'EST', stats: { ofe: 89, est: 86, sup: 84 }, mono: 'HA', emblem: 'web', colors: ['#991b1b', '#1e3a8a'], wikiTitle: "Spider-Man", imgUrl: '', tag: 'Sem Volta p/ Casa → Brand New Day', feat: "Depois de ser esquecido por todos, despertou de vez como o Aranha da vizinhança." },
-      { id: 'goblin_nwh', baseHero: 'GREEN_GOBLIN', baseName: "Duende Verde", name: "Duende Verde", era: 'MULTIVERSO', ovr: 82, primary: 'EST', secondary: 'OFE', stats: { ofe: 87, est: 80, sup: 78 }, mono: 'DV', emblem: 'mask', colors: ['#14532d', '#a855f7'], wikiTitle: "Green Goblin", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Gênio insano de bombas-abóbora e planador; o vilão que mais feriu Peter." },
-      { id: 'ock_nwh', baseHero: 'DOC_OCK', baseName: "Doutor Octopus", name: "Doutor Octopus", era: 'MULTIVERSO', ovr: 84, primary: 'EST', secondary: 'OFE', stats: { ofe: 88, est: 83, sup: 78 }, mono: 'DO', emblem: 'tech', colors: ['#3f3f46', '#f59e0b'], wikiTitle: "Doctor Octopus", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Quatro braços mecânicos guiados por uma das mentes mais brilhantes da ciência." },
+      { id: 'andrew_asm', baseHero: 'SPIDER_ANDREW', baseName: "Homem-Aranha (Andrew)", name: "O Espetacular Homem-Aranha (Andrew)", era: 'MULTIVERSO', ovr: 85, primary: 'EST', secondary: 'SUP', hybrid: true, stats: { ofe: 81, est: 87, sup: 85 }, mono: 'HA', emblem: 'web', colors: ['#b91c1c', '#2563eb'], wikiTitle: "The Amazing Spider-Man (film series)", imgUrl: '', tag: 'Espetacular 2012-14', feat: "Cientista inventivo com lança-teias caseiro; redenção salvando a MJ no ar." },
+      { id: 'tom_bnd', baseHero: 'SPIDER_MAN', baseName: "Homem-Aranha", name: "Homem-Aranha (Despertar Aranha)", era: 'MULTIVERSO', ovr: 87, primary: 'OFE', secondary: 'EST', hybrid: true, stats: { ofe: 89, est: 86, sup: 84 }, mono: 'HA', emblem: 'web', colors: ['#991b1b', '#1e3a8a'], wikiTitle: "Spider-Man", imgUrl: '', tag: 'Sem Volta p/ Casa → Brand New Day', feat: "Depois de ser esquecido por todos, despertou de vez como o Aranha da vizinhança." },
+      { id: 'goblin_nwh', baseHero: 'GREEN_GOBLIN', baseName: "Duende Verde", name: "Duende Verde", era: 'MULTIVERSO', ovr: 82, primary: 'EST', secondary: 'OFE', hybrid: true, stats: { ofe: 87, est: 80, sup: 78 }, mono: 'DV', emblem: 'mask', colors: ['#14532d', '#a855f7'], wikiTitle: "Green Goblin", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Gênio insano de bombas-abóbora e planador; o vilão que mais feriu Peter." },
+      { id: 'ock_nwh', baseHero: 'DOC_OCK', baseName: "Doutor Octopus", name: "Doutor Octopus", era: 'MULTIVERSO', ovr: 84, primary: 'EST', secondary: 'OFE', hybrid: true, stats: { ofe: 88, est: 83, sup: 78 }, mono: 'DO', emblem: 'tech', colors: ['#3f3f46', '#f59e0b'], wikiTitle: "Doctor Octopus", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Quatro braços mecânicos guiados por uma das mentes mais brilhantes da ciência." },
       { id: 'electro_nwh', baseHero: 'ELECTRO', baseName: "Electro", name: "Electro", era: 'MULTIVERSO', ovr: 80, primary: 'OFE', secondary: 'SUP', stats: { ofe: 90, est: 77, sup: 82 }, mono: 'EL', emblem: 'bolt', colors: ['#1e3a8a', '#facc15'], wikiTitle: "Electro (Marvel Comics)", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Descarga elétrica capaz de drenar a energia de uma cidade inteira." },
       { id: 'sandman_nwh', baseHero: 'SANDMAN', baseName: "Homem-Areia", name: "Homem-Areia", era: 'MULTIVERSO', ovr: 80, primary: 'SUP', secondary: 'OFE', stats: { ofe: 84, est: 73, sup: 84 }, mono: 'HR', emblem: 'bamf', colors: ['#78350f', '#fde68a'], wikiTitle: "Sandman (Marvel Comics)", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Corpo de areia que se refaz de qualquer golpe e vira tempestade de deserto." },
       { id: 'lizard_nwh', baseHero: 'LIZARD', baseName: "Lagarto", name: "Lagarto", era: 'MULTIVERSO', ovr: 75, primary: 'OFE', secondary: 'SUP', stats: { ofe: 82, est: 79, sup: 82 }, mono: 'LG', emblem: 'claw', colors: ['#166534', '#bef264'], wikiTitle: "Lizard (character)", imgUrl: '', tag: 'Sem Volta p/ Casa', feat: "Força reptiliana e regeneração; quis transformar Nova York inteira." },
       { id: 'venom_v', baseHero: 'VENOM', baseName: "Venom", name: "Venom (Eddie Brock)", era: 'MULTIVERSO', ovr: 84, primary: 'OFE', secondary: 'SUP', stats: { ofe: 91, est: 79, sup: 86 }, mono: 'VN', emblem: 'claw', colors: ['#09090b', '#e4e4e7'], wikiTitle: "Venom (character)", imgUrl: '', tag: 'Venom', feat: "Eddie e o simbionte em sintonia total: nós somos Venom." },
       { id: 'carnage_v2', baseHero: 'CARNAGE', baseName: "Carnificina", name: "Carnificina", era: 'MULTIVERSO', ovr: 84, primary: 'OFE', secondary: 'SUP', stats: { ofe: 94, est: 79, sup: 84 }, mono: 'CF', emblem: 'blade', colors: ['#7f1d1d', '#f87171'], wikiTitle: "Carnage (character)", imgUrl: '', tag: 'Venom: Tempo de Carnificina', feat: "Simbionte vermelho mais violento e instável que o próprio Venom." },
-      { id: 'jean_bnd', baseHero: 'JEAN_GREY', baseName: "Jean Grey", name: "Jean Grey (Brand New Day)", era: 'MULTIVERSO', ovr: 88, primary: 'OFE', secondary: 'SUP', stats: { ofe: 92, est: 80, sup: 90 }, mono: 'JG', emblem: 'phoenix', colors: ['#9a3412', '#22c55e'], wikiTitle: "Jean Grey", imgUrl: '', tag: 'Brand New Day', feat: "Telepatia e telecinese em escala multiversal no novo dia do Aranha." },
+      { id: 'jean_bnd', baseHero: 'JEAN_GREY', baseName: "Jean Grey", name: "Jean Grey (Brand New Day)", era: 'MULTIVERSO', ovr: 88, primary: 'OFE', secondary: 'SUP', hybrid: true, stats: { ofe: 92, est: 80, sup: 90 }, mono: 'JG', emblem: 'phoenix', colors: ['#9a3412', '#22c55e'], wikiTitle: "Jean Grey", imgUrl: '', tag: 'Brand New Day', feat: "Telepatia e telecinese em escala multiversal no novo dia do Aranha." },
       { id: 'hulk_bnd', baseHero: 'HULK', baseName: "Hulk", name: "Hulk (Brand New Day)", era: 'MULTIVERSO', ovr: 89, primary: 'OFE', secondary: 'SUP', stats: { ofe: 95, est: 74, sup: 89 }, mono: 'HK', emblem: 'fist', colors: ['#14532d', '#4ade80'], wikiTitle: "Hulk", imgUrl: '', tag: 'Brand New Day', feat: "Força máxima de volta às ruas em Brand New Day." },
       { id: 'symbiote_sm3', baseHero: 'SPIDER_TOBEY', baseName: "Homem-Aranha (Tobey)", name: "Homem-Aranha Simbionte (Tobey)", era: 'MULTIVERSO', ovr: 90, primary: 'OFE', secondary: 'SUP', stats: { ofe: 92, est: 78, sup: 90 }, mono: 'HS', emblem: 'web', colors: ['#09090b', '#94a3b8'], wikiTitle: "Spider-Man 3", imgUrl: '', tag: 'Homem-Aranha 3 (bônus)', feat: "O traje negro amplificou força e agressividade de Peter ao limite." },
-      { id: 'surfer_ff', baseHero: 'SILVER_SURFER', baseName: "Surfista Prateada", name: "Surfista Prateada (Shalla-Bal)", era: 'MULTIVERSO', ovr: 91, primary: 'OFE', secondary: 'SUP', stats: { ofe: 94, est: 85, sup: 90 }, mono: 'SS', emblem: 'star', colors: ['#475569', '#e2e8f0'], wikiTitle: "Shalla-Bal", imgUrl: '', tag: 'Quarteto Fantástico', feat: "Arauto de Galactus que chegou à Terra-828: Poder Cósmico, velocidade acima da luz e a prancha que cruza galáxias." }
+      { id: 'surfer_ff', baseHero: 'SILVER_SURFER', baseName: "Surfista Prateada", name: "Surfista Prateada (Shalla-Bal)", era: 'MULTIVERSO', ovr: 93, primary: 'OFE', secondary: 'SUP', hybrid: true, stats: { ofe: 96, est: 87, sup: 94 }, mono: 'SS', emblem: 'star', colors: ['#475569', '#e2e8f0'], wikiTitle: "Shalla-Bal", imgUrl: '', tag: 'Quarteto Fantástico', feat: "Arauto de Galactus que chegou à Terra-828: Poder Cósmico, velocidade acima da luz e a prancha que cruza galáxias." }
     ];
 
     const CHAR_MAP = Object.fromEntries(CHARACTERS.map(c => [c.id, c]));
@@ -726,6 +731,27 @@
       { id: 'irmas_romanoff', name: 'Irmãs Romanoff', icon: '⏳',
         members: [{ hero: 'NATASHA' }, { hero: 'YELENA' }],
         levels: [{ n: 2, cards: 2, team: { est: 1, sup: 2 } }] },
+      { id: 'novos_vingadores', name: 'Novos Vingadores', icon: '🅰️',
+        members: [{ hero: 'STEVE_ROGERS' }, { hero: 'NATASHA' }, { hero: 'VISION' }, { hero: 'WANDA', label: 'Wanda (qualquer versão)' }, { hero: 'SAM_WILSON', label: 'Sam Wilson (Falcão ou Capitão)' }, { hero: 'WAR_MACHINE' }],
+        levels: [{ n: 3, cards: 1, team: ALL(2) }, { n: 4, cards: 1, team: ALL(3) }, { n: 5, cards: 2, team: ALL(4) }, { n: 6, cards: 2, team: ALL(5) }] },
+      { id: 'irmas_thanos', name: 'Filhas de Thanos', icon: '🗡️',
+        members: [{ hero: 'NEBULA' }, { hero: 'GAMORA' }],
+        levels: [{ n: 2, cards: 2, team: { ofe: 2, est: 2 } }] },
+      { id: 'rhodey_tony', name: 'Rhodey e Tony', icon: '🛩️',
+        members: [{ hero: 'WAR_MACHINE' }, { hero: 'IRONMAN' }],
+        levels: [{ n: 2, cards: 2, team: { ofe: 2, est: 1, sup: 1 } }] },
+      { id: 'na_sua_esquerda', name: 'Na Sua Esquerda', icon: '🦅',
+        members: [{ hero: 'STEVE_ROGERS' }, { hero: 'SAM_WILSON', label: 'Sam Wilson (Falcão ou Capitão)' }],
+        levels: [{ n: 2, cards: 2, team: { est: 2, sup: 2 } }] },
+      { id: 'simbiontes', name: 'Simbiontes', icon: '🖤',
+        members: [{ hero: 'VENOM' }, { hero: 'CARNAGE' }],
+        levels: [{ n: 2, cards: 2, team: { ofe: 6, ovr: 1 } }] },
+      { id: 'mente_maquina', name: 'Mente e Máquina', icon: '💠',
+        members: [{ hero: 'VISION' }, { hero: 'ULTRON' }],
+        levels: [{ n: 2, cards: 2, team: { est: 6, ovr: 1 } }] },
+      { id: 'tony_pepper', name: 'Tony e Pepper', icon: '❤️',
+        members: [{ hero: 'IRONMAN' }, { hero: 'RESCUE' }],
+        levels: [{ n: 2, cards: 2, team: { sup: 3, est: 1, ovr: 1 } }] },
       { id: 'thunderbolts', name: 'Thunderbolts*', icon: '⚡',
         members: [{ hero: 'YELENA' }, { hero: 'BUCKY' }, { hero: 'US_AGENT' }, { hero: 'GHOST' }, { hero: 'RED_GUARDIAN' }, { hero: 'SENTRY' }],
         levels: [{ n: 2, cards: 1, team: { est: 1, sup: 1 } }, { n: 3, cards: 1, team: ALL(2) }, { n: 4, cards: 1, team: ALL(3) }, { n: 5, cards: 2, team: ALL(4) }, { n: 6, cards: 2, team: ALL(5) }] }
@@ -1178,6 +1204,11 @@
         mult = 1.0;
         fitLabel = '100% Ideal';
         fitBadgeClass = 'bg-emerald-500/25 text-emerald-200 border-emerald-500/50';
+      } else if (char.secondary === slotRole && char.hybrid) {
+        // Híbrido (v1.10.0): a posição secundária também rende 100%
+        mult = 1.0;
+        fitLabel = '100% Híbrido';
+        fitBadgeClass = 'bg-fuchsia-500/25 text-fuchsia-200 border-fuchsia-500/50';
       } else if (char.secondary === slotRole) {
         mult = 0.9;
         fitLabel = '90% Secundária';
@@ -1309,7 +1340,7 @@
           </defs>
           <rect width="200" height="260" fill="url(#grad-${char.id})" />
           <circle cx="100" cy="95" r="46" fill="none" stroke="${c2}" stroke-width="3" stroke-opacity="0.7" />
-          <text x="100" y="106" text-anchor="middle" fill="${c2}" font-family="Orbitron, sans-serif" font-weight="900" font-size="30">${char.mono || 'MV'}</text>
+          <text x="100" y="106" text-anchor="middle" fill="${c2}" font-family="'Exo 2', sans-serif" font-weight="900" font-size="30">${char.mono || 'MV'}</text>
         </svg>
       `;
     }
@@ -1360,7 +1391,10 @@
               </div>
               <div class="flex items-center gap-1.5 mt-1">
                 <span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${roleP.bg} ${roleP.color}">★ ${roleP.short} (100%)</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-900/80 border border-slate-700 text-[10px] font-bold text-slate-300">${roleS.short} (90%)</span>
+                ${char.hybrid
+                  ? `<span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${roleS.bg} ${roleS.color}">★ ${roleS.short} (100%)</span>
+                     <span class="px-1.5 py-0.5 rounded-md bg-fuchsia-500/25 border border-fuchsia-400/60 text-[10px] font-extrabold text-fuchsia-200" title="Híbrido: rende 100% nas duas posições">⚡ HÍBRIDO</span>`
+                  : `<span class="px-2 py-0.5 rounded-md bg-slate-900/80 border border-slate-700 text-[10px] font-bold text-slate-300">${roleS.short} (90%)</span>`}
               </div>
             </div>
 
@@ -2771,7 +2805,7 @@
         roomCode: code,
         isOnlineHost: true,
         hostId: localSessionId,
-        settings: { pickSeconds: 20 },
+        settings: { pickSeconds: 20, speed: 'NORMAL' },
         phase: 'LOBBY',
         participants,
         rounds: [],
@@ -3117,6 +3151,42 @@
         }
       }
 
+      syncTournamentRoomToCloud();
+      render();
+    }
+
+    // v1.10.0: a rodada inteira começa de uma vez (sem botão). Cada jogador assiste ao próprio confronto
+    // ao vivo e, quando ele termina, vê os resultados dos outros — todos em sincronia.
+    function simulateTournamentRound(roundIdx) {
+      const t = state.tournament;
+      const round = t.rounds[roundIdx];
+      if (t.phase !== 'BRACKET' || !round || round.every(m => !!m.winner)) return;
+      const now = Date.now();
+      const isBot = p => !!p && (p.occupantType === 'BOT' || p.isAI);
+      round.forEach(match => {
+        if (match.winner || !match.p1?.squad || !match.p2?.squad) return;
+        const botOnly = isBot(match.p1) && isBot(match.p2);
+        const seed = botOnly
+          ? hashSeed(`${t.roomCode}|${match.id}|${getSquadTotals(match.p1.squad).ovr}|${getSquadTotals(match.p2.squad).ovr}`)
+          : newBattleSeed();
+        const res = simulateFullBattleActs(match.p1.squad, match.p2.squad, seed);
+        match.winner = res.winner === 1 ? match.p1 : match.p2;
+        match.scoreText = `${res.score1} x ${res.score2}`;
+        match.seed = seed;
+        match.startedAt = now;
+        if (botOnly) match.botOnly = true;
+      });
+      if (round.every(m => !!m.winner)) {
+        if (round.length === 1) {
+          t.champion = round[0].winner;
+        } else {
+          const next = [];
+          for (let i = 0; i < round.length; i += 2) {
+            next.push({ id: `R${roundIdx + 1}-M${i / 2}`, p1: round[i].winner, p2: round[i + 1].winner, winner: null, scoreText: '' });
+          }
+          t.rounds.push(next);
+        }
+      }
       syncTournamentRoomToCloud();
       render();
     }
@@ -3788,7 +3858,7 @@
         return;
       }
       const list = CHARACTERS.filter(c => {
-        const matchEra = eraFilter === 'ALL' || c.era === eraFilter;
+        const matchEra = eraFilter === 'ALL' || c.era === eraFilter || (eraFilter === 'HYBRID' && c.hybrid);
         const matchText = !query || c.name.toLowerCase().includes(query) || c.feat.toLowerCase().includes(query) || (c.tag || '').toLowerCase().includes(query);
         return matchEra && matchText;
       });
@@ -3971,7 +4041,7 @@
       if (window.ArenaTorneio) window.ArenaTorneio.afterRender();
     }
 
-    if (window.ArenaTorneio) window.ArenaTorneio.init({ state, render, showToast, localSessionId, CHAR_MAP, ERAS, getSquadTotals, getSquadCombos, computeSlotEffectiveStats, getCardLockReason, dealDraftOptionsForEra, spinEraRoulette, assignSelectedCardToSlot, simulateFullBattleActs, analyzeMatchup, renderSquareSquadCard, simulateTournamentMatch, isRoomHost, syncRoom: syncTournamentRoomToCloud, launchDrafts: launchSimultaneousTournamentDrafts });
+    if (window.ArenaTorneio) window.ArenaTorneio.init({ state, render, showToast, localSessionId, simulateTournamentRound, CHAR_MAP, ERAS, getSquadTotals, getSquadCombos, computeSlotEffectiveStats, getCardLockReason, dealDraftOptionsForEra, spinEraRoulette, assignSelectedCardToSlot, simulateFullBattleActs, analyzeMatchup, renderSquareSquadCard, simulateTournamentMatch, isRoomHost, syncRoom: syncTournamentRoomToCloud, launchDrafts: launchSimultaneousTournamentDrafts });
 
     Object.assign(window, {
       goHome,
