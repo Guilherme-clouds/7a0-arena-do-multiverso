@@ -33,19 +33,23 @@ Para chamar amigos, use o botão **🔗 Convidar Amigos** no topo do jogo — el
 | Duelo Rápido contra a IA | Você contra um esquadrão montado pela IA |
 | Duelo Local (1v1) | Dois jogadores no mesmo dispositivo. Draft **alternado** (vez a vez, cada um com sua roleta) ou um time de cada vez |
 | Duelo Online 1v1 | Crie um duelo e mande o código `DL-...` (ou o link) para um amigo. Draft alternado (vez a vez) ou simultâneo, cada um no seu aparelho (card do rival fica bloqueado), e assistem juntos ao mesmo duelo. Revanche na mesma sala |
-| Copa do Multiverso | Mata-mata de 4 ou 8 times: lobby (só o dono da sala inicia, quando todos estiverem prontos; botão de jogar novamente na mesma sala), chaveamento sorteado em árvore estilo arcade, drafts simultâneos com tempo por escolha de **20 s, 30 s ou ilimitado** (o dono da sala define; o reroll reinicia o tempo) e batalhas **ao vivo** que todos na sala acompanham. Confrontos só de bots vão direto ao resultado, selado até cada jogador revelar |
+| Copa do Multiverso | Mata-mata de 4 ou 8 times: lobby (só o dono da sala inicia, quando todos estiverem prontos; botão de jogar novamente na mesma sala), chaveamento sorteado em árvore estilo arcade, drafts simultâneos com tempo por escolha de **20 s, 30 s ou ilimitado** (o dono da sala define; o reroll reinicia o tempo) e rodadas **automáticas e sincronizadas**: todos os confrontos da rodada começam juntos, sem botão; cada jogador assiste ao seu ao vivo, ato por ato, depois vê os resultados dos outros, e a próxima rodada começa sozinha. O dono da sala escolhe a velocidade das batalhas (normal ou lenta) |
 
 **Regras de draft entre players:** um card já escolhido por outro player fica bloqueado para os demais, e um mesmo personagem não pode aparecer em duas versões no mesmo time (ex.: dois Homens de Ferro).
 
 ## 🔗 Combos
 
-Personagens que lutaram juntos ativam bônus quando estão no mesmo time (ex.: Deadpool + Wolverine, Guardiões da Galáxia, Sexteto Sinistro, Primeira Família, Thunderbolts*, Vampira e Gambit). São 23 combos; alguns têm níveis conforme o número de membros. O bônus vai para os cards do combo e/ou para o total do time, com teto de **+4 por card** e **+12 por atributo**. Os combos contam o herói, não a versão. Quando você já tem um membro, os parceiros aparecem com mais frequência no draft. A lista completa está no jogo, em **Catálogo → 🔗 Combos**, e os valores ficam em `index.html` (seção *2b. COMBOS*).
+Personagens que lutaram juntos ativam bônus quando estão no mesmo time (ex.: Deadpool + Wolverine, Guardiões da Galáxia, Sexteto Sinistro, Primeira Família, Thunderbolts*, Simbiontes, Mente e Máquina, Novos Vingadores). São 30 combos; alguns têm níveis conforme o número de membros. O bônus vai para os cards do combo e/ou para o total do time, com teto de **+4 por card** e **+12 por atributo**. Os combos contam o herói, não a versão. Quando você já tem um membro, os parceiros aparecem com mais frequência no draft. A lista completa está no jogo, em **Catálogo → 🔗 Combos**, e os valores ficam em `index.html` (seção *2b. COMBOS*).
+
+## ⚡ Híbridos
+
+Alguns personagens (17 cards, a maioria com OVR 88 ou menos) são **híbridos**: rendem **100%** tanto na posição primária quanto na secundária, em vez dos 90% normais da secundária. Eles têm o selo ⚡ HÍBRIDO no card e um filtro próprio no Catálogo. Para marcar outro personagem como híbrido, basta colocar `hybrid: true` no cadastro dele em `index.html`.
 
 ## 🗂️ Catálogo
 
 Os cards usam artes originais em **pixel art** geradas pelo próprio jogo (`assets/js/pixel-art.js`): cada personagem tem um símbolo genérico ligado ao seu estilo (raio, martelo, chama, ímã...), sem logos ou fotos oficiais. Cada jogador pode colocar imagens próprias em **⚙️ Dev / Imagens** — elas ficam salvas só no navegador dele.
 
-93 cards de 6 obras: *Vingadores: Guerra Infinita*, *Vingadores: Ultimato*, *Vingadores: Era de Ultron*, *X-Men*, *Vingadores: Doomsday* e a *Saga do Multiverso* (cada card dela mostra o filme de origem como tag).
+94 cards de 6 obras: *Vingadores: Guerra Infinita*, *Vingadores: Ultimato*, *Vingadores: Era de Ultron*, *X-Men*, *Vingadores: Doomsday* e a *Saga do Multiverso* (cada card dela mostra o filme de origem como tag).
 
 ## 🧱 Estrutura do repositório
 
